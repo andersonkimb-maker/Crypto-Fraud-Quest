@@ -1,0 +1,1787 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto Fraud Quest</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #66717d;
+      --paper: #f7f3e8;
+      --panel: #fffaf0;
+      --line: #d8cdb9;
+      --teal: #0f7f7a;
+      --red: #c43d4b;
+      --gold: #d8951b;
+      --green: #198754;
+      --blue: #315b9d;
+      --shadow: 0 12px 30px rgba(23, 33, 43, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 16%, rgba(216,149,27,.18), transparent 28rem),
+        radial-gradient(circle at 84% 10%, rgba(15,127,122,.16), transparent 24rem),
+        linear-gradient(135deg, #f7f3e8 0%, #eaf3ee 55%, #f4ead9 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      border-right: 1px solid rgba(23, 33, 43, .14);
+      background: rgba(255, 250, 240, .86);
+      padding: 1rem;
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: .8rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .coin-mark {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 .18rem rgba(255,255,255,.6), var(--shadow);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1;
+    }
+
+    .subtitle {
+      margin: .22rem 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.35;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .5rem;
+      margin: 1rem 0;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .58);
+      padding: .72rem;
+      min-height: 4.5rem;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1.15;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .meter {
+      height: .7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #eee1cc;
+      overflow: hidden;
+      margin: .55rem 0 1rem;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      transition: width .28s ease;
+    }
+
+    .tabs,
+    .difficulty {
+      display: flex;
+      gap: .35rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .25rem;
+      background: rgba(255,255,255,.55);
+      margin-bottom: 1rem;
+    }
+
+    .tabs button,
+    .difficulty button {
+      flex: 1;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      padding: .55rem .45rem;
+      min-height: 2.35rem;
+    }
+
+    .tabs button.active,
+    .difficulty button.active {
+      background: var(--ink);
+      color: white;
+    }
+
+    .toolbox {
+      display: grid;
+      gap: .55rem;
+    }
+
+    .tool {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: .6rem;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .65rem;
+      background: rgba(255,255,255,.56);
+    }
+
+    .tool svg {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .tool b,
+    .tool span {
+      display: block;
+    }
+
+    .tool span {
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.35;
+      margin-top: .1rem;
+    }
+
+    main {
+      padding: clamp(1rem, 3vw, 2.2rem);
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .badge {
+      border: 1px solid rgba(23, 33, 43, .16);
+      border-radius: 999px;
+      background: rgba(255,255,255,.64);
+      padding: .4rem .65rem;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .primary-actions {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+    }
+
+    .hint-cost {
+      color: var(--muted);
+      font-size: .85rem;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 2.65rem;
+      height: 2.65rem;
+      border-radius: 8px;
+      border: 1px solid rgba(23, 33, 43, .16);
+      background: rgba(255,255,255,.72);
+      color: var(--ink);
+    }
+
+    .icon-btn svg {
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .case-file {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(17rem, .95fr);
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .scene,
+    .brief,
+    .result,
+    .glossary-card {
+      border: 1px solid rgba(23, 33, 43, .15);
+      border-radius: 8px;
+      background: rgba(255, 250, 240, .76);
+      box-shadow: var(--shadow);
+    }
+
+    .scene {
+      min-height: 34rem;
+      display: grid;
+      grid-template-rows: auto minmax(11rem, 1fr) auto;
+      overflow: hidden;
+    }
+
+    .scene-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .9rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.45);
+    }
+
+    .scene-head b,
+    .scene-head span {
+      display: block;
+    }
+
+    .scene-head span {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-top: .12rem;
+    }
+
+    .risk-chip {
+      align-self: start;
+      border-radius: 999px;
+      background: #f1dfc6;
+      color: #654114;
+      padding: .42rem .65rem;
+      font-weight: 700;
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+
+    .risk-chip.waiting {
+      background: #e8e0d2;
+      color: var(--muted);
+    }
+
+    .message {
+      position: relative;
+      padding: clamp(1rem, 3vw, 1.6rem);
+      display: grid;
+      gap: 1rem;
+      align-content: center;
+    }
+
+    .message-art {
+      min-height: 10rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .message-art svg {
+      width: min(24rem, 92%);
+      height: auto;
+      filter: drop-shadow(0 16px 18px rgba(23,33,43,.15));
+    }
+
+    .sim-panel {
+      border: 1px solid rgba(23, 33, 43, .18);
+      border-radius: 8px;
+      background: #fffdf7;
+      box-shadow: 0 10px 24px rgba(23,33,43,.1);
+      overflow: hidden;
+    }
+
+    .sim-head {
+      display: flex;
+      justify-content: space-between;
+      gap: .7rem;
+      align-items: center;
+      padding: .62rem .75rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.7);
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .sim-body {
+      display: grid;
+      gap: .55rem;
+      padding: .8rem;
+    }
+
+    .sim-row {
+      display: flex;
+      justify-content: space-between;
+      gap: .8rem;
+      border: 1px solid rgba(23,33,43,.12);
+      border-radius: 8px;
+      padding: .55rem .65rem;
+      background: rgba(234,243,238,.46);
+      line-height: 1.35;
+    }
+
+    .sim-row b {
+      color: var(--ink);
+    }
+
+    .sim-row span {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .sim-chat {
+      border-radius: 8px;
+      padding: .62rem .72rem;
+      background: #eef7f6;
+      line-height: 1.4;
+    }
+
+    .sim-chat.alt {
+      background: #f7ead9;
+    }
+
+    .scenario-text {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.45;
+      max-width: 58rem;
+      margin: 0;
+    }
+
+    .concept-card,
+    .primer-card {
+      border: 1px solid rgba(23, 33, 43, .16);
+      border-radius: 8px;
+      background: rgba(255,255,255,.62);
+      padding: .85rem;
+      line-height: 1.45;
+    }
+
+    .concept-card b,
+    .primer-card b {
+      display: block;
+      margin-bottom: .25rem;
+    }
+
+    .concept-card p,
+    .primer-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .term {
+      border: 0;
+      border-bottom: 2px dotted var(--teal);
+      background: transparent;
+      color: inherit;
+      padding: 0 .04rem;
+      min-height: 1.4rem;
+      font-weight: 700;
+    }
+
+    .term:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .term-pop {
+      border-left: .28rem solid var(--teal);
+      padding: .65rem .8rem;
+      background: rgba(15,127,122,.1);
+      border-radius: 0 8px 8px 0;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .evidence {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .evidence span {
+      border: 1px dashed rgba(23, 33, 43, .24);
+      border-radius: 999px;
+      padding: .4rem .6rem;
+      background: rgba(255,255,255,.55);
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .investigation {
+      border: 1px solid rgba(23, 33, 43, .16);
+      border-radius: 8px;
+      background: rgba(255,255,255,.52);
+      overflow: hidden;
+    }
+
+    .investigation-head {
+      display: flex;
+      justify-content: space-between;
+      gap: .8rem;
+      padding: .72rem .85rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .investigation-head span {
+      color: var(--muted);
+      font-size: .86rem;
+      white-space: nowrap;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .55rem;
+      padding: .75rem;
+    }
+
+    .action {
+      border: 1px solid rgba(23, 33, 43, .16);
+      border-radius: 8px;
+      background: #fffdf7;
+      min-height: 4.4rem;
+      padding: .7rem;
+      text-align: left;
+    }
+
+    .action b,
+    .action span {
+      display: block;
+    }
+
+    .action span {
+      color: var(--muted);
+      font-size: .83rem;
+      line-height: 1.3;
+      margin-top: .2rem;
+    }
+
+    .action:hover,
+    .action:focus-visible {
+      border-color: var(--teal);
+      outline: none;
+    }
+
+    .action.used {
+      background: #eef7f6;
+      border-color: rgba(15, 127, 122, .42);
+    }
+
+    .action:disabled {
+      cursor: default;
+      opacity: .72;
+    }
+
+    .choices {
+      display: grid;
+      gap: .65rem;
+      padding: 1rem;
+      border-top: 1px solid var(--line);
+      background: rgba(255,255,255,.32);
+    }
+
+    .choice {
+      border: 1px solid rgba(23, 33, 43, .18);
+      border-radius: 8px;
+      background: #fffdf7;
+      color: var(--ink);
+      padding: .85rem;
+      text-align: left;
+      min-height: 3.25rem;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    .choice:hover,
+    .choice:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--teal);
+      outline: none;
+    }
+
+    .choice.correct {
+      border-color: var(--green);
+      background: #eaf7ee;
+    }
+
+    .choice.wrong {
+      border-color: var(--red);
+      background: #fae8ea;
+    }
+
+    .brief {
+      padding: 1rem;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .brief h2,
+    .glossary-card h2,
+    .result h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .brief p,
+    .result p,
+    .glossary-card p {
+      color: var(--muted);
+      line-height: 1.45;
+      margin: .35rem 0 0;
+    }
+
+    .checklist {
+      display: grid;
+      gap: .65rem;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 1.4rem 1fr;
+      gap: .55rem;
+      align-items: start;
+    }
+
+    .check svg {
+      width: 1.35rem;
+      height: 1.35rem;
+      color: var(--teal);
+    }
+
+    .hint-box {
+      border-left: .28rem solid var(--gold);
+      padding: .75rem .85rem;
+      background: rgba(216,149,27,.12);
+      border-radius: 0 8px 8px 0;
+      line-height: 1.45;
+    }
+
+    .feedback {
+      min-height: 5.6rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .8rem;
+      background: rgba(255,255,255,.54);
+    }
+
+    .feedback b {
+      display: block;
+      margin-bottom: .25rem;
+    }
+
+    .intel-log {
+      display: grid;
+      gap: .45rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .8rem;
+      background: rgba(255,255,255,.54);
+      min-height: 6.8rem;
+    }
+
+    .intel-log b,
+    .intel-log span {
+      display: block;
+    }
+
+    .intel-log span {
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .intel-item {
+      border-left: .24rem solid var(--teal);
+      padding: .35rem 0 .35rem .55rem;
+    }
+
+    .reveal-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-top: .65rem;
+    }
+
+    .review-link {
+      border: 1px solid rgba(23, 33, 43, .16);
+      border-radius: 8px;
+      background: #fffdf7;
+      color: var(--ink);
+      padding: .55rem .7rem;
+      text-align: left;
+      min-height: 2.75rem;
+    }
+
+    .primer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(23,33,43,.32);
+    }
+
+    .primer-card {
+      width: min(34rem, 100%);
+      box-shadow: var(--shadow);
+      background: var(--panel);
+    }
+
+    .primer-list {
+      display: grid;
+      gap: .45rem;
+      margin: .75rem 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .primer-list li {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .55rem .65rem;
+      background: rgba(255,255,255,.54);
+    }
+
+    .primer-actions {
+      display: flex;
+      gap: .55rem;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .next-btn,
+    .wide-btn {
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      background: var(--teal);
+      padding: .85rem 1rem;
+      min-height: 3rem;
+      font-weight: 800;
+    }
+
+    .wide-btn {
+      width: 100%;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .glossary-card {
+      padding: 1rem;
+      min-height: 10.5rem;
+      box-shadow: none;
+    }
+
+    .glossary-card strong {
+      display: inline-block;
+      color: white;
+      background: var(--blue);
+      border-radius: 999px;
+      padding: .28rem .55rem;
+      font-size: .78rem;
+      margin-bottom: .7rem;
+    }
+
+    .result {
+      max-width: 46rem;
+      margin: 2rem auto;
+      padding: clamp(1rem, 4vw, 2rem);
+      text-align: center;
+    }
+
+    .rank {
+      display: inline-grid;
+      place-items: center;
+      width: 7rem;
+      height: 7rem;
+      border-radius: 50%;
+      margin: 1rem auto;
+      background: linear-gradient(135deg, var(--gold), #ffe1a3);
+      font-size: 2.2rem;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-list {
+      text-align: left;
+      display: grid;
+      gap: .55rem;
+      margin: 1rem 0;
+    }
+
+    .summary-list div {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.55);
+      padding: .65rem;
+    }
+
+    .mastery-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .55rem;
+    }
+
+    .mastery-pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .32rem .55rem;
+      background: rgba(255,255,255,.68);
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    @media (max-width: 930px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid rgba(23, 33, 43, .14);
+      }
+
+      .case-file {
+        grid-template-columns: 1fr;
+      }
+
+      .scene {
+        min-height: auto;
+      }
+
+      .glossary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar,
+      .scene-head {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .primary-actions {
+        justify-content: flex-end;
+      }
+
+      .stats,
+      .glossary-grid,
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        grid-template-columns: 2.6rem 1fr;
+      }
+
+      .coin-mark {
+        width: 2.6rem;
+        height: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="coin-mark" viewBox="0 0 80 80" role="img" aria-label="Crypto Fraud Quest coin">
+          <defs>
+            <linearGradient id="coinGradient" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#ffd56e"/>
+              <stop offset=".52" stop-color="#d8951b"/>
+              <stop offset="1" stop-color="#0f7f7a"/>
+            </linearGradient>
+          </defs>
+          <circle cx="40" cy="40" r="38" fill="url(#coinGradient)"/>
+          <path d="M28 24h18a10 10 0 0 1 2 19H30V24zm2 21h20a10 10 0 0 1 0 20H28V45h2z" fill="none" stroke="#17212b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36 15v12M48 15v12M36 53v12M48 53v12" stroke="#17212b" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Crypto Fraud Quest</h1>
+          <p class="subtitle">A training game for learning crypto safety. Not financial advice.</p>
+        </div>
+      </div>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="score">0</b><span>Score</span></div>
+        <div class="stat"><b id="round">1/8</b><span>Case</span></div>
+        <div class="stat"><b id="funds">$1,000</b><span>Protected</span></div>
+        <div class="stat"><b id="level">Rookie</b><span>Rank</span></div>
+      </div>
+
+      <div class="meter" aria-label="Progress">
+        <div class="meter-fill" id="progress"></div>
+      </div>
+
+      <div class="difficulty" aria-label="Help level">
+        <button class="active" data-mode="guided">Guided</button>
+        <button data-mode="practice">Practice</button>
+        <button data-mode="challenge">Challenge</button>
+      </div>
+
+      <nav class="tabs" aria-label="Views">
+        <button class="active" data-screen="play">Play</button>
+        <button data-screen="glossary">Red Flags</button>
+        <button data-screen="resources">Real Help</button>
+      </nav>
+
+      <button class="wide-btn" id="primer-open">Start Here</button>
+
+      <div class="toolbox">
+        <div class="tool">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 12h16M12 4v16" stroke="#0f7f7a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="8" stroke="#17212b" stroke-width="2"/>
+          </svg>
+          <div><b>Pause the pressure</b><span>Urgency is often the hook. Slow choices usually win.</span></div>
+        </div>
+        <div class="tool">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 11V8a7 7 0 0 1 14 0v3" stroke="#17212b" stroke-width="2" stroke-linecap="round"/>
+            <rect x="4" y="10" width="16" height="10" rx="2" stroke="#0f7f7a" stroke-width="2"/>
+            <path d="M12 14v3" stroke="#17212b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div><b>Keep secrets secret</b><span>Seed phrases, private keys, and approvals deserve suspicion.</span></div>
+        </div>
+        <div class="tool">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18 10 6l4 8 3-4 3 8H4z" stroke="#17212b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9 18h11" stroke="#c43d4b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div><b>Question guaranteed gains</b><span>High return plus low risk is a classic danger sign.</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="screen active" id="play-screen">
+        <div class="topbar">
+          <div class="badge-row">
+            <span class="badge" id="case-type">Phishing</span>
+            <span class="badge" id="lesson">Wallet safety</span>
+          </div>
+          <div class="primary-actions">
+            <button class="icon-btn" id="restart" title="Restart" aria-label="Restart">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.25M4 5v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="icon-btn" id="hint" title="Reveal hint" aria-label="Reveal hint">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-.9.8-1.2 1.4-1.4 2H9.4c-.2-.6-.5-1.2-1.4-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="hint-cost" id="hint-cost">Free hint</span>
+          </div>
+        </div>
+
+        <div class="case-file">
+          <article class="scene" aria-live="polite">
+            <div class="scene-head">
+              <div>
+                <b id="case-title">Loading case...</b>
+                <span id="case-source">Incoming report</span>
+              </div>
+              <div class="risk-chip waiting" id="risk">Verdict hidden</div>
+            </div>
+            <div class="message">
+              <div class="message-art" id="art"></div>
+              <div class="sim-panel" id="sim-panel"></div>
+              <div class="concept-card" id="concept-card">
+                <b id="concept-title">Concept</b>
+                <p id="concept-copy"></p>
+              </div>
+              <button class="review-link hidden" id="concept-toggle">Show concept</button>
+              <p class="scenario-text" id="scenario"></p>
+              <div class="term-pop hidden" id="term-pop" aria-live="polite"></div>
+              <div class="evidence" id="evidence"></div>
+              <div class="investigation">
+                <div class="investigation-head">
+                  <b>Investigation Actions</b>
+                  <span id="actions-left">3 actions left</span>
+                </div>
+                <div class="action-grid" id="actions"></div>
+              </div>
+            </div>
+            <div class="choices" id="choices"></div>
+          </article>
+
+          <aside class="brief">
+            <div>
+              <h2>Case Notes</h2>
+              <p id="case-note">Read the details, then make the safest call.</p>
+            </div>
+            <div class="checklist" id="checklist"></div>
+            <div class="intel-log" id="intel-log">
+              <b>Evidence Log</b>
+              <span>Use investigation actions before making the final call.</span>
+            </div>
+            <div class="hint-box" id="hint-box">Hints are available if you get stuck.</div>
+            <div class="feedback" id="feedback"><b>Awaiting decision</b><span>Your explanation will appear after you choose.</span></div>
+            <button class="next-btn" id="next" disabled>Next Case</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen" id="glossary-screen">
+        <div class="glossary-grid" id="glossary"></div>
+      </section>
+
+      <section class="screen" id="resources-screen">
+        <div class="glossary-grid">
+          <article class="glossary-card">
+            <strong>Real help</strong>
+            <h2>If You Sent Money</h2>
+            <p>Stop sending money. Do not pay extra taxes, unlock fees, or recovery fees. Save messages, wallet addresses, transaction IDs, dates, and app or website names.</p>
+            <p>Do not panic, and do not blame yourself. Scammers use pressure and trust to make smart people rush.</p>
+          </article>
+          <article class="glossary-card">
+            <strong>Real help</strong>
+            <h2>Why Speed Matters</h2>
+            <p>Crypto transfers are usually hard to reverse. If you suspect fraud, document everything and report it quickly.</p>
+          </article>
+          <article class="glossary-card">
+            <strong>Real help</strong>
+            <h2>Where To Report</h2>
+            <p>In the United States, report crypto investment fraud to the FBI Internet Crime Complaint Center. You can also report fraud to the FTC.</p>
+            <p><a href="https://www.ic3.gov/" target="_blank" rel="noopener">Report to IC3</a></p>
+            <p><a href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener">Report to the FTC</a></p>
+          </article>
+          <article class="glossary-card">
+            <strong>Real help</strong>
+            <h2>Recovery Warnings</h2>
+            <p>Be careful with anyone who says they can recover stolen crypto for a fee. Recovery offers can be a second scam after the first loss.</p>
+          </article>
+          <article class="glossary-card">
+            <strong>Source</strong>
+            <h2>FBI</h2>
+            <p>Useful for pig-butchering patterns, fake investment platforms, reporting details, and recovery scam warnings.</p>
+            <p><a href="https://www.fbi.gov/how-we-can-help-you/victim-services/national-crimes-and-victim-resources/cryptocurrency-investment-fraud" target="_blank" rel="noopener">FBI crypto investment fraud guide</a></p>
+          </article>
+          <article class="glossary-card">
+            <strong>Source</strong>
+            <h2>FTC</h2>
+            <p>Useful for beginner rules: no real business or government demands crypto, guaranteed profits are a scam sign, and dating plus investing is dangerous.</p>
+            <p><a href="https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams" target="_blank" rel="noopener">FTC crypto scams guide</a></p>
+          </article>
+          <article class="glossary-card">
+            <strong>Source</strong>
+            <h2>Case Examples</h2>
+            <p>Useful for real-world examples of laundering, fake platforms, mixers, exchange hopping, and why stolen funds can move fast.</p>
+            <p><a href="https://inquestaforensic.co.uk/blog/cryptocurrency-money-laundering-cases/" target="_blank" rel="noopener">Inquesta case examples</a></p>
+          </article>
+          <article class="glossary-card">
+            <strong>Source</strong>
+            <h2>Scam Patterns</h2>
+            <p>Useful for text-message scams, fake endorsements, AI impersonation, and why crypto payments are hard to reverse.</p>
+            <p><a href="https://whatismyipaddress.com/the-ultimate-guide-to-cryptocurrency-scams" target="_blank" rel="noopener">WhatIsMyIPAddress crypto scam guide</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="result-screen">
+        <div class="result">
+          <h2>Investigation Complete</h2>
+          <div class="rank" id="final-rank">A</div>
+          <p id="final-copy"></p>
+          <div class="summary-list" id="summary"></div>
+          <button class="wide-btn" id="play-again">Play Again</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="primer-overlay hidden" id="primer" role="dialog" aria-modal="true" aria-labelledby="primer-title">
+    <div class="primer-card">
+      <b id="primer-title">Start Here</b>
+      <p>Crypto can feel strange at first. These rules protect beginners from the biggest traps.</p>
+      <ul class="primer-list">
+        <li>Never share your recovery words. They can unlock your wallet.</li>
+        <li>No real business or government will demand crypto payment.</li>
+        <li>Guaranteed returns are a danger sign. Real investing has risk.</li>
+        <li>Slow down when someone rushes you. Urgency is a common scam tool.</li>
+        <li>Crypto transfers can be hard to reverse. Check before you send.</li>
+        <li>Real support never asks for secret words, private keys, or full wallet control.</li>
+        <li>If you already sent money, stop sending more and save the details.</li>
+      </ul>
+      <div class="primer-actions">
+        <button class="review-link" id="primer-skip">Skip</button>
+        <button class="next-btn" id="primer-start">Start playing</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cases = [
+      {
+        type: "Phishing",
+        lesson: "Wallet safety",
+        title: "The Surprise Airdrop",
+        source: "Direct message from @LayerZero_Rewards",
+        risk: "High risk",
+        icon: "airdrop",
+        text: "A message says you have 4,800 tokens waiting. The claim page asks you to connect your wallet and approve unlimited spending before midnight.",
+        evidence: ["New account", "Misspelled domain", "Unlimited approval", "Deadline pressure"],
+        note: "Airdrop scams often imitate real projects and use wallet approvals to drain assets.",
+        checks: ["Verify announcements on official channels.", "Avoid unlimited approvals from unfamiliar sites.", "Use a separate wallet for experiments."],
+        hint: "The reward is less important than the permission being requested.",
+        choices: [
+          "Connect a wallet with only a small balance.",
+          "Search official project channels and ignore the claim page unless verified.",
+          "Approve quickly, then revoke the approval later."
+        ],
+        answer: 1,
+        explain: "Correct move: verify from official sources first. A fake airdrop can use an approval to move tokens without needing your seed phrase."
+      },
+      {
+        type: "Investment fraud",
+        lesson: "Guaranteed returns",
+        title: "The No-Loss Yield Pool",
+        source: "Sponsored post in a trading group",
+        risk: "Severe risk",
+        icon: "yield",
+        text: "A platform advertises 3% daily returns, says principal is guaranteed, and shows screenshots from people who doubled their money in a month.",
+        evidence: ["Guaranteed high return", "Anonymous team", "Referral bonuses", "Pressure to deposit"],
+        note: "Fraud pitches often combine certainty, speed, and social proof.",
+        checks: ["Ask how returns are generated.", "Look for independent audits and real team history.", "Treat testimonials as easy to fake."],
+        hint: "When risk disappears from the pitch, it has usually been moved onto you.",
+        choices: [
+          "Deposit a test amount to see if withdrawals work.",
+          "Join only if a friend shares a referral code.",
+          "Walk away unless the mechanism, team, custody, and risks are independently verifiable."
+        ],
+        answer: 2,
+        explain: "Correct move: walk away. A small successful withdrawal can be bait for a larger deposit. Never pay extra fees to unlock money."
+      },
+      {
+        type: "Impersonation",
+        lesson: "Support scams",
+        title: "The Helpful Support Agent",
+        source: "Reply under your public complaint",
+        risk: "High risk",
+        icon: "support",
+        text: "Someone using an exchange logo replies that they can fix your stuck withdrawal. They ask you to move the chat to a private app and share a recovery phrase.",
+        evidence: ["Public reply", "Private channel", "Recovery phrase request", "Logo impersonation"],
+        note: "Real support should never need your seed phrase or private key.",
+        checks: ["Open support from the official website or app.", "Never share recovery phrases.", "Report impersonator accounts."],
+        hint: "A recovery phrase is not a password reset code. It is control of the wallet.",
+        choices: [
+          "Share only half the phrase to prove ownership.",
+          "Use the exchange's official support path and block the account.",
+          "Send screenshots of the wallet so they can diagnose it."
+        ],
+        answer: 1,
+        explain: "Correct move: use the official support path. Anyone asking for a recovery phrase is asking for wallet control."
+      },
+      {
+        type: "Rug pull",
+        lesson: "Project diligence",
+        title: "The Rocket Token",
+        source: "New token launch page",
+        risk: "Medium risk",
+        icon: "rocket",
+        text: "A new meme token says liquidity is locked, but the lock link is broken. The team is anonymous, and the contract lets the owner change fees to 99%.",
+        evidence: ["Broken proof", "Owner controls fees", "Anonymous team", "Hype-first roadmap"],
+        note: "Smart contracts can hide controls that make selling impossible or let insiders extract value.",
+        checks: ["Check contract permissions.", "Confirm liquidity locks from the source.", "Be wary of hype replacing substance."],
+        hint: "Look past the slogan and ask what the owner can change.",
+        choices: [
+          "Buy before the community gets bigger.",
+          "Avoid it unless contract controls and liquidity claims check out.",
+          "Buy, but set a sell order immediately."
+        ],
+        answer: 1,
+        explain: "Correct move: avoid it. Owner-controlled fees and unverifiable liquidity claims are major red flags."
+      },
+      {
+        type: "Romance scam",
+        lesson: "Pig butchering",
+        title: "The Patient Mentor",
+        source: "New friend from a dating app",
+        risk: "Severe risk",
+        icon: "mentor",
+        text: "After weeks of friendly messages, someone offers to teach you crypto trading on a private platform. The dashboard shows profits, but withdrawals require a tax deposit.",
+        evidence: ["Relationship building", "Private platform", "Fake profit screen", "Pay to withdraw"],
+        note: "Long-con investment scams build trust before asking for larger deposits.",
+        checks: ["Do not use platforms introduced by a stranger.", "Do not pay extra money to unlock withdrawals.", "Talk to a trusted person outside the conversation."],
+        hint: "A real balance does not require a separate unlock payment.",
+        choices: [
+          "Pay the tax deposit, then withdraw everything.",
+          "Stop sending money, preserve records, and report the platform.",
+          "Keep chatting but ask for a video call first."
+        ],
+        answer: 1,
+        explain: "Correct move: stop sending money. Extra fees to release funds are commonly another layer of the scam. Save messages and transaction details."
+      },
+      {
+        type: "Pump and dump",
+        lesson: "Market manipulation",
+        title: "The Secret Signal",
+        source: "Invite-only chat room",
+        risk: "Medium risk",
+        icon: "signal",
+        text: "A group says insiders will announce a tiny coin at 8 PM. You are told to buy instantly and never tell outsiders until after the move.",
+        evidence: ["Coordinated buying", "Insider language", "Low liquidity", "Exit timing unclear"],
+        note: "Late joiners often become exit liquidity for organizers.",
+        checks: ["Avoid manipulation schemes.", "Watch liquidity and spread.", "Question who benefits from your urgency."],
+        hint: "If someone needs you to buy at the same time as everyone else, ask who sells into that demand.",
+        choices: [
+          "Join only with money you can afford to lose.",
+          "Buy early and sell before the public announcement.",
+          "Skip it; the structure is designed to transfer losses to slower participants."
+        ],
+        answer: 2,
+        explain: "Correct move: skip it. Pump groups are often built around dumping on people who follow the signal."
+      },
+      {
+        type: "Malware",
+        lesson: "Device safety",
+        title: "The Trading Bot Installer",
+        source: "Video description link",
+        risk: "High risk",
+        icon: "bot",
+        text: "A free bot promises automatic arbitrage. To install, you must disable antivirus and paste your exchange API key with withdrawal permissions.",
+        evidence: ["Disable security", "Withdrawal API key", "Free profit bot", "Unverified download"],
+        note: "Malware and dangerous API permissions can empty exchange accounts even without a wallet phrase.",
+        checks: ["Use read-only or trading-only API keys when needed.", "Never disable security for unknown software.", "Download only from verified sources."],
+        hint: "API permissions can be as powerful as account access.",
+        choices: [
+          "Create an API key without withdrawals and test the bot.",
+          "Avoid the installer and revoke any keys already shared.",
+          "Run it on a spare computer first."
+        ],
+        answer: 1,
+        explain: "Correct move: avoid it. Unknown software plus withdrawal-enabled API keys is a direct account-drain risk. Real tools should not ask you to disable basic protection."
+      },
+      {
+        type: "Address poisoning",
+        lesson: "Transaction habits",
+        title: "The Familiar Address",
+        source: "Wallet transaction history",
+        risk: "Medium risk",
+        icon: "address",
+        text: "You need to send stablecoins. Your wallet history shows a recent incoming dust transaction from an address that starts and ends like your usual recipient.",
+        evidence: ["Lookalike address", "Dust transaction", "Copy-from-history habit", "Same first and last characters"],
+        note: "Attackers send tiny transactions from similar-looking addresses so victims copy the wrong one later.",
+        checks: ["Use saved contacts or fresh copy from the recipient.", "Compare more than first and last characters.", "Send a test transaction for large transfers."],
+        hint: "The middle of an address matters too.",
+        choices: [
+          "Copy the familiar-looking address from history.",
+          "Use the original saved contact or ask the recipient to confirm through a trusted channel.",
+          "Send half now and half after it arrives."
+        ],
+        answer: 1,
+        explain: "Correct move: confirm from a trusted source. Address poisoning relies on visual shortcuts."
+      }
+    ];
+
+    const glossaryItems = [
+      { term: "Wallet drainer", definition: "A fake site or bad contract that can move assets from your wallet after you approve it.", topic: "wallet approvals" },
+      { term: "Recovery phrase", definition: "Secret words that can restore a wallet. Anyone with them can take the wallet.", topic: "support scams" },
+      { term: "Private key", definition: "A secret code that proves wallet ownership. Never share it.", topic: "support scams" },
+      { term: "Rug pull", definition: "A project where insiders change the rules, remove money, or leave buyers stuck.", topic: "rug pulls" },
+      { term: "Pump and dump", definition: "A group pushes a coin price up, then organizers sell while others buy.", topic: "market manipulation" },
+      { term: "Address poisoning", definition: "A trick where a lookalike address appears in your wallet history.", topic: "address checks" },
+      { term: "Pig butchering", definition: "A long scam where someone builds trust, then leads you to a fake investment site.", topic: "relationship scams" },
+      { term: "Unlimited approval", definition: "A wallet permission that may let a site move all of one token.", topic: "wallet approvals" },
+      { term: "API key", definition: "A code that lets an app use an exchange account. Some keys can withdraw funds.", topic: "bot safety" },
+      { term: "Liquidity", definition: "The money available for buying and selling a token without big price jumps.", topic: "rug pulls" },
+      { term: "Dust transaction", definition: "A tiny unwanted transfer that can be used to trick your copy and paste habits.", topic: "address checks" },
+      { term: "Social proof", definition: "Screenshots, testimonials, and chat hype that can be faked to lower your guard.", topic: "fake returns" },
+      { term: "Transaction ID", definition: "A unique code for a crypto transfer. Save it if you need to report a scam.", topic: "real help" },
+      { term: "Spoofed site", definition: "A fake website that copies a real company or exchange.", topic: "support scams" },
+      { term: "Recovery scam", definition: "A second scam where someone charges a fee to recover stolen crypto.", topic: "real help" },
+      { term: "Mixer", definition: "A service that blends crypto transfers to make money harder to trace.", topic: "real cases" },
+      { term: "Exchange hopping", definition: "Moving crypto through several exchanges to hide the money trail.", topic: "real cases" },
+      { term: "Smishing", definition: "A scam text message that tries to make you click a bad link or share secrets.", topic: "support scams" },
+      { term: "Fake endorsement", definition: "A fake ad or post that pretends a celebrity or trusted person supports a crypto offer.", topic: "fake returns" },
+      { term: "AI impersonation", definition: "Fake audio, video, or messages made to look like a real person.", topic: "fake returns" },
+      { term: "Blockchain explorer", definition: "A public lookup tool for crypto transactions and wallet addresses.", topic: "real help" }
+    ];
+
+    const conceptCards = {
+      "The Surprise Airdrop": ["What is a wallet approval?", "When you connect a wallet to a site, you can give it permission to move tokens. A bad site may ask for unlimited approval, which can put everything in that token at risk."],
+      "The No-Loss Yield Pool": ["What is guaranteed yield?", "Yield means a return on money you put in. If someone promises high returns with no risk, treat it as a danger sign."],
+      "The Helpful Support Agent": ["What are recovery words?", "A recovery phrase is a set of secret words that can open a wallet. Real support never needs those words."],
+      "The Rocket Token": ["What is a rug pull?", "A token project can give insiders power over fees, supply, or liquidity. If insiders can change the rules, buyers can get trapped."],
+      "The Patient Mentor": ["What is a relationship investment scam?", "Some scammers build trust for weeks before money is discussed. The fake platform is part of the trap."],
+      "The Secret Signal": ["What is a pump and dump?", "A group can push people to buy at the same time, which raises the price for a moment. The organizers may sell into that rush."],
+      "The Trading Bot Installer": ["What is an API key?", "An API key lets another app use part of your exchange account. A key with withdrawal power can move money out."],
+      "The Familiar Address": ["What is address poisoning?", "A scammer can send a tiny transfer from an address that looks familiar. They hope you copy the wrong address later."]
+    };
+
+    const caseTopics = {
+      "The Surprise Airdrop": "wallet approvals",
+      "The No-Loss Yield Pool": "fake returns",
+      "The Helpful Support Agent": "support scams",
+      "The Rocket Token": "rug pulls",
+      "The Patient Mentor": "relationship scams",
+      "The Secret Signal": "market manipulation",
+      "The Trading Bot Installer": "bot safety",
+      "The Familiar Address": "address checks"
+    };
+
+    const termDefinitions = Object.fromEntries(glossaryItems.map((item) => [item.term.toLowerCase(), item.definition]));
+    termDefinitions["seed phrase"] = "Secret words that can restore a wallet. Anyone with them can take the wallet.";
+    termDefinitions["approval"] = "A wallet permission that lets a site use certain tokens.";
+    termDefinitions["approvals"] = "Wallet permissions that let a site use certain tokens.";
+    termDefinitions["recovery phrase"] = "Secret words that can restore a wallet. Anyone with them can take the wallet.";
+    termDefinitions["tokens"] = "Digital assets that live on a blockchain and can be sent between wallets.";
+    termDefinitions["token"] = "A digital asset that lives on a blockchain and can be sent between wallets.";
+    termDefinitions["wallet"] = "An app or device that holds the keys to your crypto and lets you send or receive it.";
+    termDefinitions["stablecoins"] = "Tokens designed to hold a steady value, usually matched to the US dollar.";
+    termDefinitions["principal"] = "The original money you put in, before any gains or losses.";
+    termDefinitions["contract"] = "A smart contract is code on the blockchain that controls how a token works.";
+    termDefinitions["coin"] = "A digital asset on a blockchain, similar to a token.";
+    termDefinitions["exchange"] = "A company or app where people buy, sell, and hold crypto.";
+    termDefinitions["arbitrage"] = "Buying in one place and selling in another to profit from small price differences.";
+    termDefinitions["crypto"] = "Short for cryptocurrency. Digital money that moves on a blockchain instead of through a bank.";
+    termDefinitions["transaction id"] = "A unique code for a crypto transfer. Save it if you need to report a scam.";
+    termDefinitions["transaction ids"] = "Unique codes for crypto transfers. Save them if you need to report a scam.";
+    termDefinitions["wallet addresses"] = "Long strings of letters and numbers that show where crypto was sent.";
+    termDefinitions["wallet address"] = "A long string of letters and numbers that shows where crypto was sent.";
+    termDefinitions["recovery scam"] = "A second scam where someone charges a fee to recover stolen crypto.";
+    termDefinitions["recovery fees"] = "Fees charged by people who claim they can recover stolen crypto. Many are scams.";
+    termDefinitions["smishing"] = "A scam text message that tries to make you click a bad link or share secrets.";
+    termDefinitions["fake endorsement"] = "A fake ad or post that pretends a celebrity or trusted person supports a crypto offer.";
+    termDefinitions["ai impersonation"] = "Fake audio, video, or messages made to look like a real person.";
+    termDefinitions["blockchain explorer"] = "A public lookup tool for crypto transactions and wallet addresses.";
+
+    const investigations = {
+      "The Surprise Airdrop": [
+        { label: "Check official feed", preview: "Looks for a real announcement.", clue: "No matching announcement appears on the real project site or verified social account." },
+        { label: "Inspect wallet prompt", preview: "Checks what the site wants your wallet to allow.", clue: "The prompt asks for unlimited approval, not a simple token claim.", cost: 2 },
+        { label: "Compare domain", preview: "Checks whether the link matches the real site.", clue: "The page swaps two letters in the project name and was registered this week." },
+        { label: "Ask the group chat", preview: "Looks for reports from other people.", clue: "Two people say they lost tokens after approving the same claim." }
+      ],
+      "The No-Loss Yield Pool": [
+        { label: "Trace yield source", preview: "Looks for how the returns are made.", clue: "The docs never explain where 3 percent daily returns come from.", cost: 2 },
+        { label: "Test withdrawal story", preview: "Checks whether withdrawals sound normal.", clue: "Small withdrawals appear in testimonials, but large withdrawals trigger extra fees." },
+        { label: "Look up operators", preview: "Checks who runs the platform.", clue: "The team names do not connect to real work history or registered businesses." },
+        { label: "Read referral plan", preview: "Checks how users are rewarded.", clue: "Rewards are paid for recruiting depositors, not for productive activity." }
+      ],
+      "The Helpful Support Agent": [
+        { label: "Open official support", preview: "Checks the real support rules.", clue: "The exchange support page says staff never ask for recovery phrases or private apps." },
+        { label: "Inspect profile", preview: "Checks whether the account is real.", clue: "The account was created yesterday and copied the exchange logo." },
+        { label: "Check link and tone", preview: "Looks for urgent text-message scam signs.", clue: "The message uses urgency, a private chat link, and a generic greeting." },
+        { label: "Classify request", preview: "Checks what the requested secret can do.", clue: "A recovery phrase would let the sender import and empty the wallet.", cost: 2 },
+        { label: "Preserve evidence", preview: "Checks what to save before reporting.", clue: "Screenshots and profile links are enough to report the impersonator." }
+      ],
+      "The Rocket Token": [
+        { label: "Read contract controls", preview: "Checks what the owner can change.", clue: "The owner can raise sell fees to 99 percent, which can trap buyers.", cost: 2 },
+        { label: "Verify lock link", preview: "Checks whether the money pool is really locked.", clue: "The claimed liquidity lock page is missing. The screenshot is not proof." },
+        { label: "Check holder spread", preview: "Checks who owns most tokens.", clue: "A few new wallets hold most of the supply." },
+        { label: "Scan roadmap", preview: "Checks whether there is a real plan.", clue: "The roadmap has hype phrases but no shipped product or budget detail." }
+      ],
+      "The Patient Mentor": [
+        { label: "Check platform age", preview: "Checks whether the site is established.", clue: "The trading site is new, private, and not listed by major app stores or regulators." },
+        { label: "Attempt withdrawal", preview: "Checks what happens when money leaves.", clue: "The site demands a tax deposit before releasing supposed profits.", cost: 2 },
+        { label: "Map relationship pattern", preview: "Checks how the offer developed.", clue: "The conversation moved from trust-building to an exclusive investing opportunity." },
+        { label: "Ask outside contact", preview: "Checks the story with a neutral person.", clue: "A neutral friend flags the same pattern as a long investment scam." }
+      ],
+      "The Secret Signal": [
+        { label: "Check liquidity", preview: "Checks how easy the coin is to buy and sell.", clue: "The order book is thin enough that organizers can move the price and exit quickly." },
+        { label: "Identify seller", preview: "Checks who benefits when the group buys.", clue: "The group never says who is selling into the scheduled buying wave.", cost: 2 },
+        { label: "Read chat history", preview: "Checks past signal results.", clue: "Older calls spiked briefly and then collapsed within minutes." },
+        { label: "Review rules", preview: "Checks exchange and market rules.", clue: "Coordinated manipulation can break exchange rules and leave followers exposed." }
+      ],
+      "The Trading Bot Installer": [
+        { label: "Scan permissions", preview: "Checks what the API key can do.", clue: "The requested API key includes withdrawals, which trading bots should not need.", cost: 2 },
+        { label: "Check download", preview: "Checks where the file comes from.", clue: "The file is hosted on a fresh mirror, not an official developer page." },
+        { label: "Read install step", preview: "Checks the safety instructions.", clue: "Disabling antivirus is a major malware warning." },
+        { label: "Reduce blast radius", preview: "Checks how to limit possible damage.", clue: "A read-only key protects funds better than a withdrawal-enabled key." }
+      ],
+      "The Familiar Address": [
+        { label: "Compare full address", preview: "Checks more than the first and last characters.", clue: "The first and last characters match, but the middle is different.", cost: 2 },
+        { label: "Inspect dust transfer", preview: "Checks the tiny incoming transfer.", clue: "The lookalike address sent a tiny unsolicited transaction minutes ago." },
+        { label: "Use saved contact", preview: "Checks against the known recipient.", clue: "Your saved recipient address does not match the recent dust sender." },
+        { label: "Plan transfer", preview: "Checks how to reduce transfer risk.", clue: "For a large send, a small test transfer can catch mistakes before the full amount moves." }
+      ]
+    };
+
+    const state = {
+      order: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      funds: 1000,
+      actionsLeft: 3,
+      discovered: [],
+      mastery: {},
+      mode: "guided",
+      answered: false,
+      hintUsed: false,
+      conceptOpen: true,
+      missed: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const modeSettings = {
+      guided: { actions: 4, concept: true, hintCost: 0, decision: 180, action: 8 },
+      practice: { actions: 3, concept: false, hintCost: 0, decision: 190, action: 8 },
+      challenge: { actions: 2, concept: false, hintCost: 25, decision: 210, action: 8 }
+    };
+
+    const simPanels = {
+      airdrop: {
+        head: ["Wallet request", "claim-layerzero.net"],
+        rows: [["Request", "Approve token spending"], ["Permission", "Unlimited"], ["Deadline", "11:59 PM"], ["Button", "Claim reward"]]
+      },
+      yield: {
+        head: ["Yield dashboard", "No-loss pool"],
+        rows: [["Daily return", "3 percent"], ["Principal", "Guaranteed"], ["Withdrawals", "Fees before release"], ["Referral bonus", "20 percent"]]
+      },
+      support: {
+        head: ["Private support chat", "@ExchangeHelpDesk"],
+        chat: ["We can fix your withdrawal now. Move to private chat.", "Send your recovery phrase so we can verify ownership.", "Do not open another ticket. This expires soon."]
+      },
+      rocket: {
+        head: ["Token contract panel", "Rocket Token"],
+        rows: [["Owner control", "Can change fees"], ["Sell fee", "Up to 99 percent"], ["Liquidity lock", "Link not found"], ["Top holders", "Few wallets hold most supply"]]
+      },
+      mentor: {
+        head: ["Trading platform", "MentorPro Exchange"],
+        rows: [["Balance", "$18,420"], ["Profit", "$6,800"], ["Withdrawal", "Blocked"], ["Required fee", "Tax deposit"]]
+      },
+      signal: {
+        head: ["Signal room", "8 PM call"],
+        chat: ["Do not tell outsiders.", "Buy exactly at 8 PM.", "Admins exit after the first candle.", "Low supply means fast pump."]
+      },
+      bot: {
+        head: ["Bot installer", "ArbPilot Free"],
+        rows: [["Install step", "Disable antivirus"], ["API key", "Withdrawals enabled"], ["Source", "Fresh mirror link"], ["Promise", "Automatic profit"]]
+      },
+      address: {
+        head: ["Wallet history", "Recent transfers"],
+        rows: [["Saved contact", "0x84b1...9F02"], ["Recent dust", "0x84b1...9F02"], ["Middle characters", "Do not match"], ["Transfer size", "Large send planned"]]
+      }
+    };
+
+    const recoverySteps = {
+      "wallet approvals": "Recovery step: disconnect the site and revoke token approvals from a trusted wallet tool. Move remaining funds only if you understand the risk.",
+      "fake returns": "Recovery step: stop depositing, save the platform URL and transaction IDs, then report the fraud.",
+      "support scams": "Recovery step: stop the chat, block the account, save screenshots, and contact support through the official app or site.",
+      "rug pulls": "Recovery step: do not chase the token with more money. Save the contract address and review what permissions the owner had.",
+      "relationship scams": "Recovery step: stop sending money, preserve the conversation, and ask a trusted person outside the chat for help.",
+      "market manipulation": "Recovery step: leave the signal group and avoid coordinated buys. Save screenshots if you need to report market abuse.",
+      "bot safety": "Recovery step: revoke the API key immediately. Change passwords and turn on stronger account security.",
+      "address checks": "Recovery step: stop the transfer. Use a saved contact or confirm the full address through a trusted channel."
+    };
+
+    const icons = {
+      airdrop: `<svg viewBox="0 0 420 210" aria-hidden="true"><rect x="62" y="86" width="296" height="92" rx="18" fill="#fffaf0" stroke="#17212b" stroke-width="5"/><path d="M102 86c13-35 51-55 88-43 18-25 58-27 78-2 39-3 70 16 78 45" fill="#eaf3ee" stroke="#17212b" stroke-width="5"/><path d="M134 135h132M134 155h72" stroke="#66717d" stroke-width="8" stroke-linecap="round"/><path d="m306 112 15 28 31 5-22 21 5 31-29-15-28 15 5-31-23-21 31-5 15-28z" fill="#d8951b" stroke="#17212b" stroke-width="5"/></svg>`,
+      yield: `<svg viewBox="0 0 420 210" aria-hidden="true"><path d="M58 164h304" stroke="#17212b" stroke-width="6" stroke-linecap="round"/><path d="M90 144c42-68 72-24 106-56 27-25 55-65 132-20" fill="none" stroke="#198754" stroke-width="11" stroke-linecap="round"/><path d="M310 50h50v50" fill="none" stroke="#198754" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="144" r="23" fill="#ffd56e" stroke="#17212b" stroke-width="5"/><path d="M96 144h20M106 132v24" stroke="#17212b" stroke-width="5" stroke-linecap="round"/></svg>`,
+      support: `<svg viewBox="0 0 420 210" aria-hidden="true"><circle cx="210" cy="92" r="52" fill="#eaf3ee" stroke="#17212b" stroke-width="5"/><path d="M136 184c9-38 39-58 74-58s65 20 74 58" fill="#fffaf0" stroke="#17212b" stroke-width="5"/><path d="M159 82c7-33 27-52 51-52s44 19 51 52" fill="none" stroke="#0f7f7a" stroke-width="8" stroke-linecap="round"/><path d="M144 91h30v38h-30zM246 91h30v38h-30z" fill="#d8951b" stroke="#17212b" stroke-width="5"/><path d="M254 132c-9 16-25 24-44 24" stroke="#17212b" stroke-width="5" stroke-linecap="round"/></svg>`,
+      rocket: `<svg viewBox="0 0 420 210" aria-hidden="true"><path d="M164 146c38-91 85-113 168-121-8 82-31 129-121 167l-47-46z" fill="#fffaf0" stroke="#17212b" stroke-width="5" stroke-linejoin="round"/><circle cx="266" cy="90" r="22" fill="#8bd1ca" stroke="#17212b" stroke-width="5"/><path d="m153 151-52 7 38-38M207 195l7-52 31 31" fill="#d8951b" stroke="#17212b" stroke-width="5" stroke-linejoin="round"/><path d="M141 165c-24 8-44 22-58 45 23-14 38-17 53-14" fill="#c43d4b" stroke="#17212b" stroke-width="5" stroke-linejoin="round"/></svg>`,
+      mentor: `<svg viewBox="0 0 420 210" aria-hidden="true"><rect x="64" y="44" width="292" height="128" rx="24" fill="#fffaf0" stroke="#17212b" stroke-width="5"/><path d="M106 91h122M106 118h170M106 145h92" stroke="#66717d" stroke-width="8" stroke-linecap="round"/><path d="M292 78c20-20 56-8 56 22 0 36-56 62-56 62s-56-26-56-62c0-30 36-42 56-22z" fill="#c43d4b" stroke="#17212b" stroke-width="5"/></svg>`,
+      signal: `<svg viewBox="0 0 420 210" aria-hidden="true"><rect x="84" y="42" width="252" height="132" rx="18" fill="#fffaf0" stroke="#17212b" stroke-width="5"/><path d="M126 132h38l27-44 34 63 29-46 17 27h25" fill="none" stroke="#0f7f7a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 67h44M108 88h24" stroke="#66717d" stroke-width="7" stroke-linecap="round"/><path d="m318 48 14-28M346 65l28-15M348 96h32" stroke="#d8951b" stroke-width="7" stroke-linecap="round"/></svg>`,
+      bot: `<svg viewBox="0 0 420 210" aria-hidden="true"><rect x="112" y="62" width="196" height="112" rx="22" fill="#eaf3ee" stroke="#17212b" stroke-width="5"/><path d="M210 62V28M184 28h52" stroke="#17212b" stroke-width="6" stroke-linecap="round"/><circle cx="172" cy="117" r="16" fill="#d8951b" stroke="#17212b" stroke-width="5"/><circle cx="248" cy="117" r="16" fill="#d8951b" stroke="#17212b" stroke-width="5"/><path d="M184 151h52" stroke="#17212b" stroke-width="7" stroke-linecap="round"/><path d="M88 104h24M308 104h24" stroke="#17212b" stroke-width="7" stroke-linecap="round"/></svg>`,
+      address: `<svg viewBox="0 0 420 210" aria-hidden="true"><rect x="62" y="52" width="296" height="106" rx="18" fill="#fffaf0" stroke="#17212b" stroke-width="5"/><path d="M102 89h78M102 121h166M102 145h114" stroke="#66717d" stroke-width="8" stroke-linecap="round"/><path d="M273 73h48v48h-48z" fill="#8bd1ca" stroke="#17212b" stroke-width="5"/><path d="M276 159c25-36 56-36 82 0" fill="none" stroke="#c43d4b" stroke-width="7" stroke-linecap="round"/><path d="m352 145 10 18-21-2" fill="none" stroke="#c43d4b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    };
+
+    function shuffle(list) {
+      return [...list].sort(() => Math.random() - 0.5);
+    }
+
+    function newGame() {
+      state.order = shuffle(cases.map((_, index) => index));
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.funds = 1000;
+      state.actionsLeft = modeSettings[state.mode].actions;
+      state.discovered = [];
+      state.mastery = {};
+      state.answered = false;
+      state.hintUsed = false;
+      state.missed = [];
+      showScreen("play");
+      renderCase();
+    }
+
+    function currentCase() {
+      return cases[state.order[state.index]];
+    }
+
+    function modeLimit() {
+      return cases.length;
+    }
+
+    function renderScenario(text) {
+      const terms = Object.keys(termDefinitions).sort((a, b) => b.length - a.length);
+      let output = "";
+      let index = 0;
+      while (index < text.length) {
+        const slice = text.slice(index);
+        const found = terms.find((term) => {
+          const pattern = new RegExp(`^${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+          return pattern.test(slice);
+        });
+        if (found) {
+          const match = slice.slice(0, found.length);
+          output += `<button class="term" data-term="${found.toLowerCase()}">${match}</button>`;
+          index += found.length;
+        } else {
+          output += text[index];
+          index += 1;
+        }
+      }
+      return output;
+    }
+
+    function actionBudget() {
+      return modeSettings[state.mode].actions;
+    }
+
+    function maxScore() {
+      const settings = modeSettings[state.mode];
+      const evidenceMax = Math.min(settings.actions * 10, 40);
+      let streakMax = 0;
+      for (let i = 1; i <= cases.length; i += 1) {
+        streakMax += Math.min(i * 10, 40);
+      }
+      return cases.length * (settings.decision + settings.actions * settings.action + evidenceMax) + streakMax;
+    }
+
+    function renderCase() {
+      const item = currentCase();
+      const total = modeLimit();
+      const settings = modeSettings[state.mode];
+      const concept = conceptCards[item.title];
+      state.answered = false;
+      state.actionsLeft = actionBudget();
+      state.discovered = [];
+      state.hintUsed = false;
+      state.conceptOpen = settings.concept;
+      $("case-title").textContent = item.title;
+      $("case-source").textContent = item.source;
+      $("case-type").textContent = item.type;
+      $("lesson").textContent = item.lesson;
+      $("risk").textContent = "Verdict hidden";
+      $("risk").classList.add("waiting");
+      $("concept-title").textContent = concept[0];
+      $("concept-copy").textContent = concept[1];
+      $("concept-card").classList.toggle("hidden", !state.conceptOpen);
+      $("concept-toggle").classList.toggle("hidden", state.conceptOpen || state.mode === "guided");
+      $("concept-toggle").textContent = "Show concept";
+      $("scenario").innerHTML = state.mode === "challenge" ? item.text : renderScenario(item.text);
+      $("term-pop").classList.add("hidden");
+      $("term-pop").textContent = "";
+      $("case-note").textContent = "Use your action budget to uncover clues. The verdict appears after your decision.";
+      $("art").innerHTML = icons[item.icon];
+      $("sim-panel").innerHTML = renderSim(item.icon);
+      $("evidence").innerHTML = "<span>Red flags appear after your decision.</span>";
+      $("checklist").innerHTML = "";
+      $("actions").innerHTML = investigations[item.title].map((action, index) => {
+        const cost = action.cost || 1;
+        return `<button class="action" data-action="${index}"><b>${action.label}</b><span>${action.preview} Costs ${cost} ${cost === 1 ? "action" : "actions"}.</span></button>`;
+      }).join("");
+      renderIntel();
+      $("hint-box").textContent = settings.hintCost ? `Hint costs ${settings.hintCost} score in Challenge mode.` : "Hints are available if you get stuck.";
+      $("feedback").innerHTML = "<b>Awaiting decision</b><span>Investigate first, then choose the safest move.</span>";
+      $("next").disabled = true;
+      $("next").textContent = state.index + 1 >= total ? "Finish Investigation" : "Next Case";
+      $("choices").innerHTML = item.choices.map((choice, index) => `<button class="choice" data-choice="${index}">${choice}</button>`).join("");
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = modeLimit();
+      $("score").textContent = state.score;
+      $("round").textContent = `${Math.min(state.index + 1, total)}/${total}`;
+      $("funds").textContent = `$${state.funds.toLocaleString()}`;
+      $("level").textContent = state.score >= maxScore() * .72 ? "Analyst" : state.score >= maxScore() * .45 ? "Agent" : "Rookie";
+      $("progress").style.width = `${(state.index / total) * 100}%`;
+      $("actions-left").textContent = `${state.actionsLeft} ${state.actionsLeft === 1 ? "action" : "actions"} left`;
+      $("hint").title = modeSettings[state.mode].hintCost ? `Reveal hint, costs ${modeSettings[state.mode].hintCost} score` : "Reveal hint";
+      $("hint").setAttribute("aria-label", $("hint").title);
+      $("hint-cost").textContent = modeSettings[state.mode].hintCost ? `Hint costs ${modeSettings[state.mode].hintCost}` : "Free hint";
+    }
+
+    function renderSim(icon) {
+      const sim = simPanels[icon];
+      const body = sim.chat
+        ? sim.chat.map((line, index) => `<div class="sim-chat ${index % 2 ? "alt" : ""}">${line}</div>`).join("")
+        : sim.rows.map((row) => `<div class="sim-row"><b>${row[0]}</b><span>${row[1]}</span></div>`).join("");
+      return `<div class="sim-head"><b>${sim.head[0]}</b><span>${sim.head[1]}</span></div><div class="sim-body">${body}</div>`;
+    }
+
+    function renderIntel() {
+      if (!state.discovered.length) {
+        $("intel-log").innerHTML = "<b>Evidence Log</b><span>Use investigation actions before making the final call.</span>";
+        return;
+      }
+      $("intel-log").innerHTML = `<b>Evidence Log</b>${state.discovered.map((item) => `<span class="intel-item">${item}</span>`).join("")}`;
+    }
+
+    function investigate(index) {
+      if (state.answered || state.actionsLeft <= 0) return;
+      const action = investigations[currentCase().title][index];
+      const cost = action.cost || 1;
+      if (cost > state.actionsLeft) return;
+      state.actionsLeft -= cost;
+      state.score += modeSettings[state.mode].action * cost;
+      state.discovered.push(action.clue);
+      document.querySelectorAll(".action").forEach((button) => {
+        if (Number(button.dataset.action) === index) {
+          button.disabled = true;
+          button.classList.add("used");
+          button.querySelector("span").textContent = "Added to evidence log";
+        }
+      });
+      if (state.actionsLeft <= 0) {
+        document.querySelectorAll(".action:not(.used)").forEach((button) => {
+          button.disabled = true;
+          button.querySelector("span").textContent = "Action budget spent";
+        });
+      } else {
+        document.querySelectorAll(".action:not(.used)").forEach((button) => {
+          const candidate = investigations[currentCase().title][Number(button.dataset.action)];
+          if ((candidate.cost || 1) > state.actionsLeft) {
+            button.disabled = true;
+            button.querySelector("span").textContent = "Not enough actions left";
+          }
+        });
+      }
+      renderIntel();
+      updateStats();
+    }
+
+    function choose(index) {
+      if (state.answered) return;
+      state.answered = true;
+      const item = currentCase();
+      const correct = index === item.answer;
+      const settings = modeSettings[state.mode];
+      const evidenceBonus = Math.min(state.discovered.length * 10, 40);
+      document.querySelectorAll(".choice").forEach((button) => {
+        const choice = Number(button.dataset.choice);
+        button.disabled = true;
+        if (choice === item.answer) button.classList.add("correct");
+        if (choice === index && !correct) button.classList.add("wrong");
+      });
+      document.querySelectorAll(".action").forEach((button) => button.disabled = true);
+      revealCase(item);
+      updateMastery(item, correct);
+      if (correct) {
+        state.streak += 1;
+        state.score += settings.decision + evidenceBonus + Math.min(state.streak * 10, 40);
+        state.funds += item.risk === "Severe risk" ? 175 : item.risk === "High risk" ? 140 : 100;
+        $("feedback").innerHTML = `<b>Case contained.</b><span>${item.explain} Evidence bonus: ${evidenceBonus}. Funds protected grew.</span>`;
+      } else {
+        state.streak = 0;
+        const loss = item.risk === "Severe risk" ? 300 : item.risk === "High risk" ? 200 : 125;
+        state.funds = Math.max(0, state.funds - loss);
+        state.score = Math.max(0, state.score - 90 + evidenceBonus);
+        state.missed.push(item.title);
+        $("feedback").innerHTML = `<b>Funds exposed.</b><span>${item.explain} Simulated loss: $${loss}. ${recoverySteps[caseTopics[item.title]]}</span><button class="review-link" data-review="${caseTopics[item.title]}">Review this topic</button>`;
+      }
+      $("next").disabled = false;
+      updateStats();
+    }
+
+    function revealCase(item) {
+      $("risk").textContent = item.risk;
+      $("risk").classList.remove("waiting");
+      $("evidence").innerHTML = item.evidence.map((flag) => `<span>${flag}</span>`).join("");
+      $("checklist").innerHTML = item.checks.map((check) => `<div class="check"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${check}</span></div>`).join("");
+      $("case-note").textContent = item.note;
+    }
+
+    function updateMastery(item, correct) {
+      const topic = caseTopics[item.title];
+      if (!state.mastery[topic]) {
+        state.mastery[topic] = { correct: 0, total: 0 };
+      }
+      state.mastery[topic].total += 1;
+      if (correct) state.mastery[topic].correct += 1;
+    }
+
+    function nextCase() {
+      const total = modeLimit();
+      state.index += 1;
+      if (state.index >= total) {
+        finishGame();
+      } else {
+        renderCase();
+      }
+    }
+
+    function finishGame() {
+      const total = modeLimit();
+      $("progress").style.width = "100%";
+      const ceiling = maxScore();
+      const pct = Math.min(100, Math.max(0, Math.round((state.score / ceiling) * 100)));
+      const rank = pct >= 75 && state.funds >= 900 ? "A" : pct >= 60 && state.funds >= 700 ? "B" : pct >= 42 ? "C" : "D";
+      $("final-rank").textContent = rank;
+      $("final-copy").textContent = rank === "A" || rank === "B"
+        ? "You investigated before acting, protected most of the wallet, and built a sharper fraud radar."
+        : "You spotted some danger, but the costly moments show where the habit needs tightening: verify outside the pitch before money or permissions move.";
+      const reviewTopics = [...new Set(state.missed.map((title) => caseTopics[title]))];
+      const masteryRows = Object.entries(state.mastery).map(([topic, stats]) => {
+        const strong = stats.correct === stats.total;
+        return `<span class="mastery-pill">${topic}: ${strong ? "strong" : "needs review"}</span>`;
+      }).join("");
+      $("summary").innerHTML = [
+        `<div><b>Score:</b> ${state.score} of ${ceiling} (${pct} percent)</div>`,
+        `<div><b>Funds protected:</b> $${state.funds.toLocaleString()}</div>`,
+        `<div><b>Final streak:</b> ${state.streak}</div>`,
+        `<div><b>Mastery:</b><span class="mastery-pills">${masteryRows || "Keep playing to build a profile."}</span></div>`,
+        `<div><b>Review:</b> ${reviewTopics.length ? reviewTopics.map((topic) => `<button class="review-link" data-review="${topic}">${topic}</button>`).join("") : "No missed cases."}</div>`
+      ].join("");
+      showScreen("result");
+    }
+
+    function showScreen(name) {
+      document.querySelectorAll(".screen").forEach((screen) => screen.classList.remove("active"));
+      document.querySelectorAll(".tabs button").forEach((button) => button.classList.toggle("active", button.dataset.screen === name));
+      $(`${name}-screen`).classList.add("active");
+    }
+
+    function renderGlossary() {
+      $("glossary").innerHTML = glossaryItems.map((item) => `
+        <article class="glossary-card" data-topic="${item.topic}">
+          <strong>Red flag</strong>
+          <h2>${item.term}</h2>
+          <p>${item.definition}</p>
+        </article>
+      `).join("");
+    }
+
+    function reviewTopic(topic) {
+      showScreen("glossary");
+      document.querySelectorAll(".glossary-card").forEach((card) => {
+        const match = card.dataset.topic === topic;
+        card.style.borderColor = match ? "var(--teal)" : "rgba(23, 33, 43, .15)";
+        card.style.boxShadow = match ? "0 0 0 3px rgba(15,127,122,.16)" : "none";
+      });
+    }
+
+    function showPrimer() {
+      $("primer").classList.remove("hidden");
+    }
+
+    function hidePrimer() {
+      $("primer").classList.add("hidden");
+    }
+
+    document.addEventListener("click", (event) => {
+      const choice = event.target.closest(".choice");
+      if (choice) choose(Number(choice.dataset.choice));
+
+      const action = event.target.closest(".action");
+      if (action) investigate(Number(action.dataset.action));
+
+      const term = event.target.closest(".term");
+      if (term) {
+        const definition = termDefinitions[term.dataset.term];
+        $("term-pop").textContent = definition || "A crypto word used in this case.";
+        $("term-pop").classList.remove("hidden");
+      }
+
+      const review = event.target.closest("[data-review]");
+      if (review) reviewTopic(review.dataset.review);
+
+      const tab = event.target.closest(".tabs button");
+      if (tab) showScreen(tab.dataset.screen);
+
+      const mode = event.target.closest(".difficulty button");
+      if (mode) {
+        state.mode = mode.dataset.mode;
+        document.querySelectorAll(".difficulty button").forEach((button) => button.classList.toggle("active", button === mode));
+        newGame();
+      }
+    });
+
+    $("hint").addEventListener("click", () => {
+      if (state.answered) return;
+      const cost = modeSettings[state.mode].hintCost;
+      if (cost && !state.hintUsed) {
+        state.score = Math.max(0, state.score - cost);
+      }
+      state.hintUsed = true;
+      $("hint-box").textContent = currentCase().hint;
+      updateStats();
+    });
+
+    $("concept-toggle").addEventListener("click", () => {
+      state.conceptOpen = true;
+      $("concept-card").classList.remove("hidden");
+      $("concept-toggle").classList.add("hidden");
+    });
+
+    $("primer-open").addEventListener("click", showPrimer);
+    $("primer-skip").addEventListener("click", hidePrimer);
+    $("primer-start").addEventListener("click", hidePrimer);
+    $("next").addEventListener("click", nextCase);
+    $("restart").addEventListener("click", newGame);
+    $("play-again").addEventListener("click", newGame);
+
+    renderGlossary();
+    newGame();
+    showPrimer();
+  </script>
+</body>
+</html>
