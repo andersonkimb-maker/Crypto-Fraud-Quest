@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Crypto Fraud Quest</title>
+  <title>Crypto Scam Investigator</title>
   <style>
     :root {
       --ink: #17212b;
@@ -11,11 +11,11 @@
       --paper: #f7f3e8;
       --panel: #fffaf0;
       --line: #d8cdb9;
-      --teal: #0f7f7a;
+      --purple: #76558f;
       --red: #c43d4b;
       --gold: #d8951b;
       --green: #198754;
-      --blue: #315b9d;
+      --purple-dark: #5a3f70;
       --shadow: 0 12px 30px rgba(23, 33, 43, .14);
     }
 
@@ -29,8 +29,8 @@
       color: var(--ink);
       background:
         radial-gradient(circle at 12% 16%, rgba(216,149,27,.18), transparent 28rem),
-        radial-gradient(circle at 84% 10%, rgba(15,127,122,.16), transparent 24rem),
-        linear-gradient(135deg, #f7f3e8 0%, #eaf3ee 55%, #f4ead9 100%);
+        radial-gradient(circle at 84% 10%, rgba(117,85,143,.16), transparent 24rem),
+        linear-gradient(135deg, #f7f3e8 0%, #f0edf4 55%, #f4ead9 100%);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       letter-spacing: 0;
     }
@@ -126,7 +126,7 @@
     .meter-fill {
       height: 100%;
       width: 0%;
-      background: var(--teal);
+      background: var(--purple);
       transition: width .28s ease;
     }
 
@@ -260,6 +260,223 @@
       display: none !important;
     }
 
+    .landing {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .landing-hero {
+      border: 1px solid rgba(23, 33, 43, .1);
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(47, 38, 56, .94), rgba(91, 48, 68, .92)),
+        #2f2638;
+      color: #fff;
+      padding: clamp(1.2rem, 4vw, 2.6rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(17rem, .9fr);
+      gap: clamp(1rem, 3vw, 2rem);
+      align-items: end;
+      overflow: hidden;
+    }
+
+    .landing-hero h2 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1;
+      max-width: 12ch;
+    }
+
+    .landing-hero p {
+      color: rgba(255,255,255,.78);
+      line-height: 1.55;
+      max-width: 42rem;
+    }
+
+    .landing-path {
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      padding: 1rem;
+      display: grid;
+      gap: .65rem;
+    }
+
+    .landing-path > strong {
+      color: #ffd56e;
+      font-size: .76rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .landing-path div {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: .7rem;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      padding-bottom: .6rem;
+      color: rgba(255,255,255,.74);
+      font-size: .9rem;
+    }
+
+    .landing-path div:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .landing-path div > b {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: #f0b44c;
+      color: #20160b;
+    }
+
+    .landing-path span {
+      display: grid;
+      gap: .1rem;
+    }
+
+    .landing-path span strong {
+      color: #fff;
+    }
+
+    .landing-path small {
+      color: rgba(255,255,255,.65);
+      font-size: .78rem;
+    }
+
+    .landing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85rem;
+    }
+
+    .landing-card {
+      border: 1px solid rgba(23, 33, 43, .1);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 1rem;
+      display: grid;
+      gap: .55rem;
+      min-height: 11rem;
+      align-content: start;
+      box-shadow: 0 1px 2px rgba(23, 33, 43, .08);
+    }
+
+    .landing-card.featured {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      min-height: 0;
+      border: 2px solid #d89b30;
+      border-left: 7px solid #d89b30;
+      background: #fff9e9;
+      padding: 1.2rem;
+      box-shadow: 0 7px 18px rgba(79, 58, 24, .12);
+    }
+
+    .landing-card.featured strong,
+    .landing-card.featured h3,
+    .landing-card.featured p {
+      grid-column: 1;
+    }
+
+    .landing-card.featured button {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      margin-left: 1rem;
+      min-width: 7rem;
+    }
+
+    .landing-card.featured > strong {
+      justify-self: start;
+      border-radius: 4px;
+      background: #8b4661;
+      color: #fff;
+      padding: .35rem .5rem;
+    }
+
+    .landing-card.featured h3 {
+      font-size: 1.4rem;
+    }
+
+    .landing-card strong {
+      color: #8b4661;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .landing-card-labels {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+
+    .landing-card-labels .recommended-label {
+      border: 1px solid rgba(90, 63, 112, .2);
+      border-radius: 999px;
+      background: #f5e8b9;
+      color: var(--purple-dark);
+      padding: .2rem .45rem;
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .landing-card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .landing-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .landing-card button {
+      justify-self: start;
+      align-self: end;
+      border: 0;
+      border-radius: 8px;
+      background: var(--purple-dark);
+      color: #fff;
+      padding: .68rem .85rem;
+      min-height: 2.6rem;
+      font-weight: 800;
+    }
+
+    .landing-reference {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(23, 33, 43, .12);
+      padding-top: .9rem;
+    }
+
+    .landing-reference strong {
+      margin-right: auto;
+      color: var(--ink);
+    }
+
+    .landing-reference button {
+      border: 1px solid var(--purple-dark);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--purple-dark);
+      padding: .62rem .78rem;
+      min-height: 2.5rem;
+      font-weight: 800;
+    }
+
     .case-file {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(17rem, .95fr);
@@ -328,18 +545,6 @@
       align-content: center;
     }
 
-    .message-art {
-      min-height: 10rem;
-      display: grid;
-      place-items: center;
-    }
-
-    .message-art svg {
-      width: min(24rem, 92%);
-      height: auto;
-      filter: drop-shadow(0 16px 18px rgba(23,33,43,.15));
-    }
-
     .sim-panel {
       border: 1px solid rgba(23, 33, 43, .18);
       border-radius: 8px;
@@ -386,10 +591,25 @@
       text-align: right;
     }
 
+    .wallet-code {
+      cursor: help;
+      color: var(--ink);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: .9em;
+      text-decoration: underline dotted rgba(117, 85, 143, .75);
+      text-underline-offset: .18rem;
+    }
+
+    .wallet-code:focus-visible {
+      outline: 2px solid var(--purple);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
     .sim-chat {
       border-radius: 8px;
       padding: .62rem .72rem;
-      background: #eef7f6;
+      background: #f2ecf6;
       line-height: 1.4;
     }
 
@@ -402,6 +622,20 @@
       line-height: 1.45;
       max-width: 58rem;
       margin: 0;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: .98rem;
+    }
+
+    .step-title span {
+      color: var(--muted);
+      font-weight: 700;
     }
 
     .concept-card,
@@ -427,7 +661,7 @@
 
     .term {
       border: 0;
-      border-bottom: 2px dotted var(--teal);
+      border-bottom: 2px dotted var(--purple);
       background: transparent;
       color: inherit;
       padding: 0 .04rem;
@@ -436,15 +670,15 @@
     }
 
     .term:focus-visible {
-      outline: 2px solid var(--teal);
+      outline: 2px solid var(--purple);
       outline-offset: 2px;
       border-radius: 4px;
     }
 
     .term-pop {
-      border-left: .28rem solid var(--teal);
+      border-left: .28rem solid var(--purple);
       padding: .65rem .8rem;
-      background: rgba(15,127,122,.1);
+      background: rgba(117,85,143,.1);
       border-radius: 0 8px 8px 0;
       line-height: 1.4;
       color: var(--ink);
@@ -486,6 +720,10 @@
       white-space: nowrap;
     }
 
+    .actions-status.hidden {
+      display: none;
+    }
+
     .action-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -503,11 +741,43 @@
     }
 
     .action b,
-    .action span {
+    .action > span {
       display: block;
     }
 
-    .action span {
+    .action-heading {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: .45rem;
+      min-width: 0;
+    }
+
+    .action-heading b {
+      min-width: 0;
+    }
+
+    .action .work-term {
+      display: inline-flex;
+      flex: 0 1 auto;
+      align-items: center;
+      justify-content: center;
+      max-width: 52%;
+      border: 1px solid rgba(117, 85, 143, .34);
+      border-radius: 999px;
+      background: #f3edf7;
+      color: var(--purple-dark);
+      padding: .15rem .38rem;
+      font-size: .68rem;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+      cursor: help;
+      text-decoration: underline dotted rgba(90, 63, 112, .58);
+      text-underline-offset: .12rem;
+    }
+
+    .action-detail {
       color: var(--muted);
       font-size: .83rem;
       line-height: 1.3;
@@ -516,13 +786,13 @@
 
     .action:hover,
     .action:focus-visible {
-      border-color: var(--teal);
+      border-color: var(--purple);
       outline: none;
     }
 
     .action.used {
-      background: #eef7f6;
-      border-color: rgba(15, 127, 122, .42);
+      background: #f1ebf6;
+      border-color: rgba(117, 85, 143, .42);
     }
 
     .action:disabled {
@@ -536,6 +806,25 @@
       padding: 1rem;
       border-top: 1px solid var(--line);
       background: rgba(255,255,255,.32);
+    }
+
+    .choice-lock {
+      border: 1px dashed rgba(117, 85, 143, .5);
+      border-radius: 8px;
+      padding: .85rem;
+      background: rgba(117, 85, 143, .08);
+      color: var(--ink);
+    }
+
+    .choice-lock b,
+    .choice-lock span {
+      display: block;
+    }
+
+    .choice-lock span {
+      margin-top: .25rem;
+      color: var(--muted);
+      font-size: .9rem;
     }
 
     .choice {
@@ -552,7 +841,7 @@
     .choice:hover,
     .choice:focus-visible {
       transform: translateY(-1px);
-      border-color: var(--teal);
+      border-color: var(--purple);
       outline: none;
     }
 
@@ -603,7 +892,7 @@
     .check svg {
       width: 1.35rem;
       height: 1.35rem;
-      color: var(--teal);
+      color: var(--purple);
     }
 
     .hint-box {
@@ -648,8 +937,65 @@
     }
 
     .intel-item {
-      border-left: .24rem solid var(--teal);
+      border-left: .24rem solid var(--purple);
       padding: .35rem 0 .35rem .55rem;
+    }
+
+    .guided-clue {
+      border: 1px solid #d8cbe3;
+      border-left: .28rem solid var(--purple);
+      border-radius: 6px;
+      background: #faf7fc;
+      overflow: hidden;
+    }
+
+    .guided-clue summary {
+      display: grid;
+      gap: .28rem;
+      cursor: pointer;
+      padding: .65rem .7rem;
+      list-style: none;
+    }
+
+    .guided-clue summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .guided-clue summary::after {
+      content: "Open reasoning";
+      color: var(--purple-dark);
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .guided-clue[open] summary {
+      border-bottom: 1px solid #e3d9ea;
+    }
+
+    .guided-clue[open] summary::after {
+      content: "Hide reasoning";
+    }
+
+    .guided-clue summary b {
+      color: var(--purple-dark);
+      font-size: .9rem;
+    }
+
+    .guided-clue span {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.38;
+    }
+
+    .guided-clue-body {
+      display: grid;
+      gap: .38rem;
+      padding: .65rem .7rem;
+    }
+
+    .guided-clue span strong {
+      display: inline;
+      color: var(--ink);
     }
 
     .reveal-flags {
@@ -712,7 +1058,7 @@
       border: 0;
       border-radius: 8px;
       color: white;
-      background: var(--teal);
+      background: var(--purple-dark);
       padding: .85rem 1rem;
       min-height: 3rem;
       font-weight: 800;
@@ -728,6 +1074,66 @@
       gap: .8rem;
     }
 
+    .guide-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .guide-search {
+      flex: 1 1 16rem;
+    }
+
+    .guide-search input {
+      width: 100%;
+      min-height: 2.7rem;
+      border: 1px solid rgba(23, 33, 43, .18);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      padding: .65rem .75rem;
+      font: inherit;
+    }
+
+    .guide-search input:focus-visible {
+      border-color: var(--purple);
+      outline: 2px solid rgba(117,85,143,.2);
+      outline-offset: 1px;
+    }
+
+    .guide-filters {
+      display: flex;
+      gap: .35rem;
+      flex-wrap: wrap;
+    }
+
+    .guide-filters button {
+      min-height: 2.45rem;
+      border: 1px solid var(--purple-dark);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--purple-dark);
+      padding: .55rem .7rem;
+      font-weight: 800;
+    }
+
+    .guide-filters button.active {
+      background: var(--purple-dark);
+      color: #fff;
+    }
+
+    .glossary-empty {
+      border: 1px dashed rgba(23, 33, 43, .22);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--muted);
+      padding: 1rem;
+      text-align: center;
+    }
+
     .glossary-card {
       padding: 1rem;
       min-height: 10.5rem;
@@ -737,11 +1143,15 @@
     .glossary-card strong {
       display: inline-block;
       color: white;
-      background: var(--blue);
+      background: var(--purple-dark);
       border-radius: 999px;
       padding: .28rem .55rem;
       font-size: .78rem;
       margin-bottom: .7rem;
+    }
+
+    .glossary-card strong.know-this {
+      background: var(--purple);
     }
 
     .result {
@@ -843,18 +1253,365 @@
         height: 2.6rem;
       }
     }
+
+    .queue-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .65rem;
+      margin: .85rem 0 1rem;
+    }
+
+    .queue-strip div {
+      border: 1px solid rgba(23, 33, 43, .12);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: .7rem .8rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      min-height: 3.25rem;
+    }
+
+    .queue-strip b {
+      display: inline-grid;
+      place-items: center;
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 999px;
+      background: var(--purple);
+      color: white;
+      font-size: .82rem;
+    }
+
+    .queue-strip span {
+      color: var(--ink);
+      font-weight: 800;
+      font-size: .9rem;
+    }
+
+    body {
+      background: #f3f1ea;
+    }
+
+    .app {
+      display: block;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(14rem, 1.25fr) minmax(18rem, 1fr) minmax(18rem, 1.1fr) auto;
+      grid-template-areas:
+        "brand stats difficulty help"
+        "brand meter tabs help";
+      gap: .8rem;
+      align-items: center;
+      border-right: 0;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+      background: #2f2638;
+      color: white;
+      padding: .75rem clamp(1rem, 2vw, 1.5rem);
+      backdrop-filter: none;
+    }
+
+    .brand {
+      grid-area: brand;
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin: 0;
+    }
+
+    .coin-mark {
+      display: none;
+    }
+
+    h1 {
+      font-size: 1.05rem;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      color: rgba(255,255,255,.68);
+      font-size: .78rem;
+      max-width: 30rem;
+    }
+
+    .stats {
+      grid-area: stats;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .35rem;
+      margin: 0;
+    }
+
+    .stat {
+      min-height: 3rem;
+      border-color: rgba(255,255,255,.12);
+      background: rgba(255,255,255,.08);
+      padding: .45rem .55rem;
+    }
+
+    .stat b {
+      color: white;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stat span {
+      color: rgba(255,255,255,.58);
+      font-size: .6rem;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    #funds {
+      font-size: clamp(.78rem, 1.25vw, 1rem);
+    }
+
+    .meter {
+      grid-area: meter;
+      height: .34rem;
+      margin: -.2rem 0 0;
+      border: 0;
+      background: rgba(255,255,255,.16);
+    }
+
+    .meter-fill {
+      background: var(--purple);
+    }
+
+    .difficulty,
+    .tabs {
+      margin: 0;
+      border-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+    }
+
+    .difficulty {
+      grid-area: difficulty;
+    }
+
+    .tabs {
+      grid-area: tabs;
+    }
+
+    .difficulty button,
+    .tabs button {
+      color: rgba(255,255,255,.72);
+      min-height: 2.2rem;
+      font-size: .84rem;
+    }
+
+    .difficulty button.active,
+    .tabs button.active {
+      background: #ffffff;
+      color: #2f2638;
+    }
+
+    .wide-btn {
+      grid-area: help;
+      white-space: nowrap;
+      min-height: 2.7rem;
+      padding: .72rem .95rem;
+      background: #f0b44c;
+      color: #20160b;
+    }
+
+    .home-view .sidebar {
+      grid-template-columns: minmax(14rem, 1fr) minmax(24rem, auto) auto;
+      grid-template-areas: "brand tabs help";
+    }
+
+    .home-view .stats,
+    .home-view .meter,
+    .home-view .difficulty {
+      display: none;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(1rem, 2vw, 1.6rem);
+    }
+
+    .topbar {
+      padding: 0 0 .35rem;
+    }
+
+    .badge {
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .icon-btn {
+      background: #ffffff;
+      border-color: rgba(23, 33, 43, .12);
+    }
+
+    .hint-cost {
+      color: #635b68;
+    }
+
+    .case-file {
+      grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+      gap: .9rem;
+      align-items: start;
+    }
+
+    .scene,
+    .brief,
+    .result,
+    .glossary-card {
+      border-color: rgba(23, 33, 43, .1);
+      border-radius: 6px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(23, 33, 43, .08);
+    }
+
+    .scene {
+      min-height: 0;
+      grid-template-rows: auto auto auto;
+    }
+
+    .scene-head {
+      background: #ffffff;
+      border-bottom: 1px solid rgba(23, 33, 43, .1);
+      padding: .95rem 1rem;
+    }
+
+    .scene-head b {
+      font-size: 1.25rem;
+    }
+
+    .risk-chip {
+      border-radius: 6px;
+      background: #f2e5c8;
+    }
+
+    .message {
+      align-content: start;
+      padding: 1rem;
+      gap: .85rem;
+    }
+
+    .scenario-text {
+      font-size: 1rem;
+      max-width: 72rem;
+    }
+
+    .concept-card {
+      background: #f7f2fa;
+      border-color: rgba(117,85,143,.32);
+    }
+
+    .step-title {
+      border-bottom: 1px solid rgba(23, 33, 43, .1);
+      padding-bottom: .4rem;
+    }
+
+    .sim-panel {
+      box-shadow: none;
+      background: #fbfaf6;
+      border-color: rgba(23, 33, 43, .12);
+    }
+
+    .sim-head {
+      background: #2f2638;
+      color: rgba(255,255,255,.82);
+      border-bottom: 0;
+    }
+
+    .sim-row {
+      border-radius: 4px;
+      background: #ffffff;
+    }
+
+    .investigation {
+      background: #fbfaf6;
+      border-color: rgba(23, 33, 43, .12);
+    }
+
+    .action,
+    .choice {
+      background: #ffffff;
+      border-radius: 6px;
+    }
+
+    .choices {
+      background: #fbfaf6;
+    }
+
+    .brief {
+      position: sticky;
+      top: 6.4rem;
+      box-shadow: none;
+    }
+
+    .brief h2 {
+      margin-top: 0;
+    }
+
+    @media (max-width: 980px) {
+      .sidebar {
+        position: static;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "brand"
+          "stats"
+          "meter"
+          "difficulty"
+          "tabs"
+          "help";
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .case-file,
+      .queue-strip,
+      .landing-hero,
+      .landing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-card.featured {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-card.featured button {
+        grid-column: 1;
+        grid-row: auto;
+        margin-left: 0;
+      }
+
+      .home-view .sidebar {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "brand"
+          "tabs"
+          "help";
+      }
+
+      .brief {
+        position: static;
+      }
+    }
   </style>
 </head>
-<body>
+<body class="home-view">
   <div class="app">
     <aside class="sidebar">
       <div class="brand">
-        <svg class="coin-mark" viewBox="0 0 80 80" role="img" aria-label="Crypto Fraud Quest coin">
+        <svg class="coin-mark" viewBox="0 0 80 80" role="img" aria-label="Crypto Scam Investigator coin">
           <defs>
             <linearGradient id="coinGradient" x1="0" x2="1" y1="0" y2="1">
               <stop stop-color="#ffd56e"/>
               <stop offset=".52" stop-color="#d8951b"/>
-              <stop offset="1" stop-color="#0f7f7a"/>
+              <stop offset="1" stop-color="#76558f"/>
             </linearGradient>
           </defs>
           <circle cx="40" cy="40" r="38" fill="url(#coinGradient)"/>
@@ -862,68 +1619,91 @@
           <path d="M36 15v12M48 15v12M36 53v12M48 53v12" stroke="#17212b" stroke-width="5" stroke-linecap="round"/>
         </svg>
         <div>
-          <h1>Crypto Fraud Quest</h1>
-          <p class="subtitle">A training game for learning crypto safety. Not financial advice.</p>
+          <h1>Crypto Scam Investigator</h1>
+          <p class="subtitle">Alert triage training for new crypto fraud investigators. Simplified for learning, always follow your institution's actual procedures.</p>
         </div>
       </div>
 
       <div class="stats" aria-live="polite">
-        <div class="stat"><b id="score">0</b><span>Score</span></div>
-        <div class="stat"><b id="round">1/8</b><span>Case</span></div>
-        <div class="stat"><b id="funds">$1,000</b><span>Protected</span></div>
-        <div class="stat"><b id="level">Rookie</b><span>Rank</span></div>
+        <div class="stat full-stat hidden"><b id="score">0</b><span>Score</span></div>
+        <div class="stat"><b id="round">1 of 8</b><span>Case</span></div>
+        <div class="stat"><b id="funds">$0</b><span>Funds Protected</span></div>
+        <div class="stat full-stat hidden"><b id="level">Trainee</b><span>Rank</span></div>
       </div>
 
       <div class="meter" aria-label="Progress">
         <div class="meter-fill" id="progress"></div>
       </div>
 
-      <div class="difficulty" aria-label="Help level">
+      <div class="difficulty" aria-label="Training stage">
         <button class="active" data-mode="guided">Guided</button>
         <button data-mode="practice">Practice</button>
         <button data-mode="challenge">Challenge</button>
       </div>
 
       <nav class="tabs" aria-label="Views">
-        <button class="active" data-screen="play">Play</button>
-        <button data-screen="glossary">Red Flags</button>
+        <button class="active" data-screen="home">Home</button>
+        <button data-screen="play">Play</button>
+        <button data-screen="glossary">Field Guide</button>
         <button data-screen="resources">Real Help</button>
       </nav>
 
-      <button class="wide-btn" id="primer-open">Start Here</button>
-
-      <div class="toolbox">
-        <div class="tool">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 12h16M12 4v16" stroke="#0f7f7a" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="12" cy="12" r="8" stroke="#17212b" stroke-width="2"/>
-          </svg>
-          <div><b>Pause the pressure</b><span>Urgency is often the hook. Slow choices usually win.</span></div>
-        </div>
-        <div class="tool">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 11V8a7 7 0 0 1 14 0v3" stroke="#17212b" stroke-width="2" stroke-linecap="round"/>
-            <rect x="4" y="10" width="16" height="10" rx="2" stroke="#0f7f7a" stroke-width="2"/>
-            <path d="M12 14v3" stroke="#17212b" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <div><b>Keep secrets secret</b><span>Seed phrases, private keys, and approvals deserve suspicion.</span></div>
-        </div>
-        <div class="tool">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 18 10 6l4 8 3-4 3 8H4z" stroke="#17212b" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M9 18h11" stroke="#c43d4b" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <div><b>Question guaranteed gains</b><span>High return plus low risk is a classic danger sign.</span></div>
-        </div>
-      </div>
+      <button class="wide-btn" id="primer-open">How this works</button>
     </aside>
 
     <main>
-      <section class="screen active" id="play-screen">
+      <section class="screen active" id="home-screen">
+        <div class="landing">
+          <section class="landing-hero">
+            <div>
+              <h2>Train like a crypto scam investigator.</h2>
+              <p>Build the core skills: understand wallets and permissions, trace transactions, recognize fraud patterns, weigh customer and technical evidence, and choose a well-supported disposition.</p>
+            </div>
+            <div class="landing-path" aria-label="Three-stage training path">
+              <strong>Three-stage training</strong>
+              <div><b>1</b><span><strong>Guided</strong><small>8 foundation cases</small></span></div>
+              <div><b>2</b><span><strong>Practice</strong><small>10 different applied cases</small></span></div>
+              <div><b>3</b><span><strong>Challenge</strong><small>8 new judgment cases</small></span></div>
+            </div>
+          </section>
+
+          <section class="landing-grid" aria-label="Choose where to begin">
+            <article class="landing-card featured">
+              <div class="landing-card-labels">
+                <strong>Stage 1: 8 foundation cases</strong>
+                <span class="recommended-label">Recommended starting point</span>
+              </div>
+              <h3>Guided Training</h3>
+              <p>Learn one investigator skill at a time with all four checks available, plain-language concepts, and immediate explanations. These 8 cases appear only in Guided.</p>
+              <button data-start-mode="guided">Start</button>
+            </article>
+            <article class="landing-card">
+              <strong>Stage 2: 10 unique cases</strong>
+              <h3>Practice</h3>
+              <p>Apply the basics to new fraud and false-positive cases. Choose three of four checks before deciding. Stronger evidence improves your score.</p>
+              <button data-start-mode="practice">Start</button>
+            </article>
+            <article class="landing-card">
+              <strong>Stage 3: 8 unique cases</strong>
+              <h3>Challenge</h3>
+              <p>Investigate ambiguous new cases with competing explanations. Choose your two checks carefully, with no concept card and a cost for hints.</p>
+              <button data-start-mode="challenge">Start</button>
+            </article>
+            <div class="landing-reference" aria-label="References and help">
+              <strong>Need a reference before you begin?</strong>
+              <button data-go-screen="glossary">Open Field Guide</button>
+              <button data-go-screen="resources">Reporting and Support</button>
+              <button id="home-primer">View Flow</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="screen" id="play-screen">
         <div class="topbar">
           <div class="badge-row">
-            <span class="badge" id="case-type">Phishing</span>
-            <span class="badge" id="lesson">Wallet safety</span>
+            <span class="badge hidden" id="case-type">Typology</span>
+            <span class="badge hidden" id="lesson">Skill</span>
           </div>
           <div class="primary-actions">
             <button class="icon-btn" id="restart" title="Restart" aria-label="Restart">
@@ -936,6 +1716,12 @@
           </div>
         </div>
 
+        <div class="queue-strip" aria-label="Case workflow">
+          <div><b>1</b><span>Read alert</span></div>
+          <div><b>2</b><span>Run checks</span></div>
+          <div><b>3</b><span>Choose disposition</span></div>
+        </div>
+
         <div class="case-file">
           <article class="scene" aria-live="polite">
             <div class="scene-head">
@@ -943,23 +1729,23 @@
                 <b id="case-title">Loading case...</b>
                 <span id="case-source">Incoming report</span>
               </div>
-              <div class="risk-chip waiting" id="risk">Verdict hidden</div>
+              <div class="risk-chip waiting" id="risk">Under review</div>
             </div>
             <div class="message">
-              <div class="message-art" id="art"></div>
-              <div class="sim-panel" id="sim-panel"></div>
               <div class="concept-card" id="concept-card">
                 <b id="concept-title">Concept</b>
                 <p id="concept-copy"></p>
               </div>
               <button class="review-link hidden" id="concept-toggle">Show concept</button>
+              <div class="step-title">Step 1 <span>What happened</span></div>
               <p class="scenario-text" id="scenario"></p>
               <div class="term-pop hidden" id="term-pop" aria-live="polite"></div>
+              <div class="sim-panel" id="sim-panel"></div>
               <div class="evidence" id="evidence"></div>
               <div class="investigation">
                 <div class="investigation-head">
-                  <b>Investigation Actions</b>
-                  <span id="actions-left">3 actions left</span>
+                  <b>Step 2: Check the clues</b>
+                  <span class="actions-status hidden" id="actions-left">3 checks left</span>
                 </div>
                 <div class="action-grid" id="actions"></div>
               </div>
@@ -969,13 +1755,13 @@
 
           <aside class="brief">
             <div>
-              <h2>Case Notes</h2>
-              <p id="case-note">Read the details, then make the safest call.</p>
+              <h2>Investigator Notes</h2>
+              <p id="case-note">Read what happened, check the clues, then choose the safest move.</p>
             </div>
             <div class="checklist" id="checklist"></div>
             <div class="intel-log" id="intel-log">
-              <b>Evidence Log</b>
-              <span>Use investigation actions before making the final call.</span>
+              <b>Clue Log</b>
+              <span>Use checks before making the final call.</span>
             </div>
             <div class="hint-box" id="hint-box">Hints are available if you get stuck.</div>
             <div class="feedback" id="feedback"><b>Awaiting decision</b><span>Your explanation will appear after you choose.</span></div>
@@ -985,7 +1771,19 @@
       </section>
 
       <section class="screen" id="glossary-screen">
+        <div class="guide-tools">
+          <label class="guide-search">
+            <input id="glossary-search" type="search" placeholder="Search the Field Guide" aria-label="Search the Field Guide">
+          </label>
+          <div class="guide-filters" id="glossary-filters" aria-label="Field Guide categories">
+            <button class="active" data-glossary-filter="all">All</button>
+            <button data-glossary-filter="crypto">Crypto Basics</button>
+            <button data-glossary-filter="investigation">Investigation</button>
+            <button data-glossary-filter="scams">Scam Patterns</button>
+          </div>
+        </div>
         <div class="glossary-grid" id="glossary"></div>
+        <p class="glossary-empty hidden" id="glossary-empty">No matching Field Guide terms.</p>
       </section>
 
       <section class="screen" id="resources-screen">
@@ -1027,22 +1825,28 @@
           </article>
           <article class="glossary-card">
             <strong>Source</strong>
-            <h2>Case Examples</h2>
-            <p>Useful for real-world examples of laundering, fake platforms, mixers, exchange hopping, and why stolen funds can move fast.</p>
-            <p><a href="https://inquestaforensic.co.uk/blog/cryptocurrency-money-laundering-cases/" target="_blank" rel="noopener">Inquesta case examples</a></p>
+            <h2>CFTC</h2>
+            <p>Useful for customer warnings about virtual currency fraud, fake trading platforms, and common pressure tactics.</p>
+            <p><a href="https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/index.htm" target="_blank" rel="noopener">CFTC customer advisories</a></p>
           </article>
           <article class="glossary-card">
             <strong>Source</strong>
-            <h2>Scam Patterns</h2>
-            <p>Useful for text-message scams, fake endorsements, AI impersonation, and why crypto payments are hard to reverse.</p>
-            <p><a href="https://whatismyipaddress.com/the-ultimate-guide-to-cryptocurrency-scams" target="_blank" rel="noopener">WhatIsMyIPAddress crypto scam guide</a></p>
+            <h2>SEC</h2>
+            <p>Useful for investor alerts about crypto asset offers, fake endorsements, and promises that sound too certain.</p>
+            <p><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins" target="_blank" rel="noopener">SEC investor alerts</a></p>
+          </article>
+          <article class="glossary-card">
+            <strong>Source</strong>
+            <h2>FinCEN</h2>
+            <p>Official red-flag advisories that fraud and AML teams use, including alerts on scam typologies.</p>
+            <p><a href="https://www.fincen.gov/resources/advisories" target="_blank" rel="noopener">FinCEN advisories and alerts</a></p>
           </article>
         </div>
       </section>
 
       <section class="screen" id="result-screen">
         <div class="result">
-          <h2>Investigation Complete</h2>
+          <h2>Training Complete</h2>
           <div class="rank" id="final-rank">A</div>
           <p id="final-copy"></p>
           <div class="summary-list" id="summary"></div>
@@ -1054,20 +1858,17 @@
 
   <div class="primer-overlay hidden" id="primer" role="dialog" aria-modal="true" aria-labelledby="primer-title">
     <div class="primer-card">
-      <b id="primer-title">Start Here</b>
-      <p>Crypto can feel strange at first. These rules protect beginners from the biggest traps.</p>
+      <b id="primer-title">How this works</b>
+      <p>You are a new fraud analyst. Read the alert, run checks, then choose what should happen to the case.</p>
       <ul class="primer-list">
-        <li>Never share your recovery words. They can unlock your wallet.</li>
-        <li>No real business or government will demand crypto payment.</li>
-        <li>Guaranteed returns are a danger sign. Real investing has risk.</li>
-        <li>Slow down when someone rushes you. Urgency is a common scam tool.</li>
-        <li>Crypto transfers can be hard to reverse. Check before you send.</li>
-        <li>Real support never asks for secret words, private keys, or full wallet control.</li>
-        <li>If you already sent money, stop sending more and save the details.</li>
+        <li><b>Step 1:</b> Read what happened.</li>
+        <li><b>Step 2:</b> Check clues before deciding.</li>
+        <li><b>Step 3:</b> Make the disposition call.</li>
       </ul>
+      <p class="primer-foot">Guided, Practice, and Challenge each use different cases. Guided teaches the foundations, Practice applies them, and Challenge tests judgment with less help.</p>
+      <p class="primer-foot">The customer may be a victim, a mule, or innocent. Never promise recovery or tell someone they are under investigation.</p>
       <div class="primer-actions">
-        <button class="review-link" id="primer-skip">Skip</button>
-        <button class="next-btn" id="primer-start">Start playing</button>
+        <button class="next-btn" id="primer-start">Got it</button>
       </div>
     </div>
   </div>
@@ -1075,297 +1876,996 @@
   <script>
     const cases = [
       {
-        type: "Phishing",
-        lesson: "Wallet safety",
-        title: "The Surprise Airdrop",
-        source: "Direct message from @LayerZero_Rewards",
-        risk: "High risk",
-        icon: "airdrop",
-        text: "A message says you have 4,800 tokens waiting. The claim page asks you to connect your wallet and approve unlimited spending before midnight.",
-        evidence: ["New account", "Misspelled domain", "Unlimited approval", "Deadline pressure"],
-        note: "Airdrop scams often imitate real projects and use wallet approvals to drain assets.",
-        checks: ["Verify announcements on official channels.", "Avoid unlimited approvals from unfamiliar sites.", "Use a separate wallet for experiments."],
-        hint: "The reward is less important than the permission being requested.",
+        type: "Crypto basics",
+        lesson: "Wallet and address basics",
+        title: "First Wallet Review",
+        source: "Training queue: beginner foundation",
+        risk: "Low risk",
+        icon: "walletbasics",
+        mode: "guided",
+        foundation: true,
+        text: "A new analyst sees a customer's first crypto withdrawal request. The destination is an external wallet address, and the customer says it is their own wallet. Your job is to understand what a wallet address means before deciding.",
+        evidence: ["External wallet address", "Saved recipient flow", "Clean screening", "Customer-owned destination"],
+        note: "A wallet is not a bank account. For casework, treat the address as a destination that needs context and screening.",
+        checks: ["Confirm what address is being used.", "Screen the address for known risk.", "Compare the activity to the customer profile.", "Document why the alert is expected or risky."],
+        hint: "A wallet address is a destination on a blockchain. It does not automatically tell you who controls it.",
         choices: [
-          "Connect a wallet with only a small balance.",
-          "Search official project channels and ignore the claim page unless verified.",
-          "Approve quickly, then revoke the approval later."
+          "Document the clean address screening and profile fit, then close as expected activity.",
+          "Escalate because every first wallet withdrawal is suspicious.",
+          "Tell the customer to prove the wallet is theirs by sending secret words."
         ],
-        answer: 1,
-        explain: "Correct move: verify from official sources first. A fake airdrop can use an approval to move tokens without needing your seed phrase."
+        answer: 0,
+        loss: 0,
+        lossPrevented: 0,
+        explain: "Correct disposition: document the clean facts and close. A wallet address needs context, but clean first-use activity is not automatically fraud."
       },
       {
-        type: "Investment fraud",
-        lesson: "Guaranteed returns",
-        title: "The No-Loss Yield Pool",
-        source: "Sponsored post in a trading group",
-        risk: "Severe risk",
-        icon: "yield",
-        text: "A platform advertises 3% daily returns, says principal is guaranteed, and shows screenshots from people who doubled their money in a month.",
-        evidence: ["Guaranteed high return", "Anonymous team", "Referral bonuses", "Pressure to deposit"],
-        note: "Fraud pitches often combine certainty, speed, and social proof.",
-        checks: ["Ask how returns are generated.", "Look for independent audits and real team history.", "Treat testimonials as easy to fake."],
-        hint: "When risk disappears from the pitch, it has usually been moved onto you.",
+        type: "Crypto basics",
+        lesson: "Token permission basics",
+        title: "Permission Prompt",
+        source: "Training queue: beginner foundation",
+        risk: "High risk",
+        icon: "permission",
+        mode: "guided",
+        foundation: true,
+        text: "A customer says a rewards site asked them to approve token access before claiming a bonus. The prompt requested unlimited permission for a valuable token. The customer is asking whether this matters.",
+        evidence: ["Unlimited token permission", "Unknown rewards site", "Valuable token approval", "Revocation still possible"],
+        note: "Token permission can let a contract move tokens later. Unlimited approvals deserve careful review.",
+        checks: ["Identify which token was approved.", "Check whether the approval is unlimited.", "Screen the contract address.", "Guide revocation if the approval is risky."],
+        hint: "A token permission is like giving a contract power to move a specific token from the wallet.",
         choices: [
-          "Deposit a test amount to see if withdrawals work.",
-          "Join only if a friend shares a referral code.",
-          "Walk away unless the mechanism, team, custody, and risks are independently verifiable."
+          "Ignore it because no funds have moved yet.",
+          "Explain the permission risk, screen the contract, guide revocation if risky, and document the case.",
+          "Tell the customer the tokens will be recovered if anything happens later."
+        ],
+        answer: 1,
+        loss: 4200,
+        lossPrevented: 4200,
+        explain: "Correct disposition: explain, screen, guide, and document. Stopping a risky permission before funds move is prevention."
+      },
+      {
+        type: "Crypto tracing",
+        lesson: "Asset, chain, and transaction ID",
+        title: "Trace Setup",
+        source: "Training queue: beginner foundation",
+        risk: "Medium risk",
+        icon: "tracebasics",
+        mode: "guided",
+        foundation: true,
+        text: "A customer provides a transaction ID after sending crypto to an external wallet. The receipt shows a stablecoin transfer, but the alert does not list which blockchain carried it. Before tracing, you need the asset, chain, time, sender, and receiver.",
+        evidence: ["Transaction ID provided", "Stablecoin asset", "Blockchain missing", "Exchange label unverified"],
+        note: "A trace starts with the right transaction details. Explorer labels can help, but they are leads to verify, not final proof.",
+        checks: ["Identify the crypto asset.", "Confirm the blockchain used.", "Record sender, receiver, time, and amount.", "Treat exchange-wallet labels as needing verification."],
+        hint: "The same token can exist on more than one blockchain, so the chain matters.",
+        choices: [
+          "Start tracing only after confirming the asset, blockchain, transaction ID, time, sender, and receiver.",
+          "Trace any matching transaction amount because stablecoins are interchangeable.",
+          "Treat the explorer's exchange label as confirmed ownership and close the case."
+        ],
+        answer: 0,
+        loss: 0,
+        lossPrevented: 0,
+        explain: "Correct disposition: build the trace from verified transaction facts. The asset, blockchain, timing, and wallet direction all matter."
+      },
+      {
+        type: "Wallet drainer",
+        lesson: "Approval screening",
+        title: "Approval Trail",
+        source: "Escalation: customer report",
+        risk: "High risk",
+        icon: "drainer",
+        mode: "guided",
+        text: "A MeridianX customer reports that tokens vanished after claiming a free airdrop from NovaBridge Rewards. The customer says they did not understand the wallet prompt. Your queue asks whether this is expected activity or a third-party scam.",
+        evidence: ["Unlimited approval", "Known drainer contract", "Rapid fund movement", "Peer reports match"],
+        note: "This is a wallet-drainer case. Authorization obtained by deception can still be a scam.",
+        checks: ["Document the approval transaction.", "Flag the drainer and aggregation addresses.", "Guide the customer to revoke remaining approvals and report to IC3.", "Escalate per your institution's procedures."],
+        hint: "A signed transaction can still be part of a scam if the customer was deceived.",
+        choices: [
+          "Close as customer-authorized activity after noting the approval transaction.",
+          "Treat as a third-party scam, document the trail, flag the addresses, guide approval revocation, and escalate per procedure.",
+          "Mark as unauthorized account access and tell the customer recovery starts after the report."
+        ],
+        answer: 1,
+        loss: 12400,
+        lossPrevented: 12400,
+        explain: "Correct disposition: document, flag, guide, and escalate. Do not promise recovery, and do not treat deception as expected activity."
+      },
+      {
+        type: "Pig butchering",
+        lesson: "Scam-intervention conversation",
+        title: "The Mentor Script",
+        source: "Alert: escalating crypto purchases",
+        risk: "Severe risk",
+        icon: "coached",
+        mode: "guided",
+        text: "A 67-year-old customer with a quiet account is making larger crypto purchases each week. The funds all move to one new external wallet. Session data shows long pauses and remote-access software during the purchase flow.",
+        evidence: ["Escalating purchases", "Remote-access software", "Trading mentor note", "Unregistered platform wallet"],
+        note: "This is a coached-customer intervention case. Accusations can push victims closer to the scammer.",
+        checks: ["Pause the pending transfer when policy allows.", "Use a trained, non-accusatory scam conversation.", "Document the customer's answers.", "Escalate per your institution's procedures."],
+        hint: "Victims may be coached to repeat a script. The conversation should lower pressure, not create more.",
+        choices: [
+          "Process the transfers after documenting that the customer confirmed authorization.",
+          "Pause the pending transfer, use a non-accusatory scam conversation, document answers, and escalate per procedure.",
+          "Freeze the account and tell the customer the mentor may be part of the investigation."
+        ],
+        answer: 1,
+        loss: 9000,
+        lossPrevented: 9000,
+        explain: "Correct disposition: pause, talk carefully, document, and escalate. Never accuse the customer or reveal investigative suspicions."
+      },
+      {
+        type: "Money mule",
+        lesson: "Mule pattern review",
+        title: "The Fast-Moving Account",
+        source: "Alert: new account velocity",
+        risk: "High risk",
+        icon: "mule",
+        mode: "practice",
+        text: "An account opened three weeks ago receives many small transfers from unrelated people. The account converts the funds to crypto and sends them out the same day. The onboarding note says the customer receives payments for online work.",
+        evidence: ["Unrelated incoming senders", "Same-day crypto conversion", "Linked outbound wallet", "Shared device pattern"],
+        note: "This is a money-mule pattern. Some mules are recruited victims, but warning them can tip off the network.",
+        checks: ["Document the incoming sender pattern.", "Record the outbound wallet link.", "Review onboarding notes.", "Escalate for compliance review per procedure."],
+        hint: "Buying crypto is legal. The pattern around the account is the issue.",
+        choices: [
+          "Document the activity and close because the profile mentions payments for online work.",
+          "Request general source-of-funds information but leave the account unrestricted without linking the wallet pattern.",
+          "Restrict per procedure, document the sender and wallet pattern, and escalate for compliance review."
         ],
         answer: 2,
-        explain: "Correct move: walk away. A small successful withdrawal can be bait for a larger deposit. Never pay extra fees to unlock money."
+        loss: 6800,
+        lossPrevented: 6800,
+        explain: "Correct disposition: restrict, document, and escalate. Do not tip off a possible mule or network."
       },
       {
-        type: "Impersonation",
-        lesson: "Support scams",
-        title: "The Helpful Support Agent",
-        source: "Reply under your public complaint",
-        risk: "High risk",
-        icon: "support",
-        text: "Someone using an exchange logo replies that they can fix your stuck withdrawal. They ask you to move the chat to a private app and share a recovery phrase.",
-        evidence: ["Public reply", "Private channel", "Recovery phrase request", "Logo impersonation"],
-        note: "Real support should never need your seed phrase or private key.",
-        checks: ["Open support from the official website or app.", "Never share recovery phrases.", "Report impersonator accounts."],
-        hint: "A recovery phrase is not a password reset code. It is control of the wallet.",
+        type: "False positive",
+        lesson: "Expected-activity documentation",
+        title: "The Larger Purchase",
+        source: "Alert: purchase above normal",
+        risk: "Low risk",
+        icon: "bonus",
+        mode: "guided",
+        text: "A customer's monthly crypto purchase is three times larger than usual. A salary bonus posted one week earlier. The withdrawal address matches the customer's two-year saved address.",
+        evidence: ["Documented bonus deposit", "Known saved address", "Clean screening", "Fits profile"],
+        note: "This is expected activity. Closing a false positive with a clear rationale is real analyst work.",
+        checks: ["Document the bonus deposit.", "Confirm the saved withdrawal address.", "Record the clean screening result.", "Close with a written rationale."],
+        hint: "A larger transaction is not enough by itself. Look for a clean explanation.",
         choices: [
-          "Share only half the phrase to prove ownership.",
-          "Use the exchange's official support path and block the account.",
-          "Send screenshots of the wallet so they can diagnose it."
+          "Document the bonus, known address, clean screening, and close as expected activity.",
+          "Escalate because the purchase is larger than the customer's usual amount.",
+          "Hold the account until the customer gives a second explanation for the purchase."
         ],
-        answer: 1,
-        explain: "Correct move: use the official support path. Anyone asking for a recovery phrase is asking for wallet control."
-      },
-      {
-        type: "Rug pull",
-        lesson: "Project diligence",
-        title: "The Rocket Token",
-        source: "New token launch page",
-        risk: "Medium risk",
-        icon: "rocket",
-        text: "A new meme token says liquidity is locked, but the lock link is broken. The team is anonymous, and the contract lets the owner change fees to 99%.",
-        evidence: ["Broken proof", "Owner controls fees", "Anonymous team", "Hype-first roadmap"],
-        note: "Smart contracts can hide controls that make selling impossible or let insiders extract value.",
-        checks: ["Check contract permissions.", "Confirm liquidity locks from the source.", "Be wary of hype replacing substance."],
-        hint: "Look past the slogan and ask what the owner can change.",
-        choices: [
-          "Buy before the community gets bigger.",
-          "Avoid it unless contract controls and liquidity claims check out.",
-          "Buy, but set a sell order immediately."
-        ],
-        answer: 1,
-        explain: "Correct move: avoid it. Owner-controlled fees and unverifiable liquidity claims are major red flags."
-      },
-      {
-        type: "Romance scam",
-        lesson: "Pig butchering",
-        title: "The Patient Mentor",
-        source: "New friend from a dating app",
-        risk: "Severe risk",
-        icon: "mentor",
-        text: "After weeks of friendly messages, someone offers to teach you crypto trading on a private platform. The dashboard shows profits, but withdrawals require a tax deposit.",
-        evidence: ["Relationship building", "Private platform", "Fake profit screen", "Pay to withdraw"],
-        note: "Long-con investment scams build trust before asking for larger deposits.",
-        checks: ["Do not use platforms introduced by a stranger.", "Do not pay extra money to unlock withdrawals.", "Talk to a trusted person outside the conversation."],
-        hint: "A real balance does not require a separate unlock payment.",
-        choices: [
-          "Pay the tax deposit, then withdraw everything.",
-          "Stop sending money, preserve records, and report the platform.",
-          "Keep chatting but ask for a video call first."
-        ],
-        answer: 1,
-        explain: "Correct move: stop sending money. Extra fees to release funds are commonly another layer of the scam. Save messages and transaction details."
-      },
-      {
-        type: "Pump and dump",
-        lesson: "Market manipulation",
-        title: "The Secret Signal",
-        source: "Invite-only chat room",
-        risk: "Medium risk",
-        icon: "signal",
-        text: "A group says insiders will announce a tiny coin at 8 PM. You are told to buy instantly and never tell outsiders until after the move.",
-        evidence: ["Coordinated buying", "Insider language", "Low liquidity", "Exit timing unclear"],
-        note: "Late joiners often become exit liquidity for organizers.",
-        checks: ["Avoid manipulation schemes.", "Watch liquidity and spread.", "Question who benefits from your urgency."],
-        hint: "If someone needs you to buy at the same time as everyone else, ask who sells into that demand.",
-        choices: [
-          "Join only with money you can afford to lose.",
-          "Buy early and sell before the public announcement.",
-          "Skip it; the structure is designed to transfer losses to slower participants."
-        ],
-        answer: 2,
-        explain: "Correct move: skip it. Pump groups are often built around dumping on people who follow the signal."
-      },
-      {
-        type: "Malware",
-        lesson: "Device safety",
-        title: "The Trading Bot Installer",
-        source: "Video description link",
-        risk: "High risk",
-        icon: "bot",
-        text: "A free bot promises automatic arbitrage. To install, you must disable antivirus and paste your exchange API key with withdrawal permissions.",
-        evidence: ["Disable security", "Withdrawal API key", "Free profit bot", "Unverified download"],
-        note: "Malware and dangerous API permissions can empty exchange accounts even without a wallet phrase.",
-        checks: ["Use read-only or trading-only API keys when needed.", "Never disable security for unknown software.", "Download only from verified sources."],
-        hint: "API permissions can be as powerful as account access.",
-        choices: [
-          "Create an API key without withdrawals and test the bot.",
-          "Avoid the installer and revoke any keys already shared.",
-          "Run it on a spare computer first."
-        ],
-        answer: 1,
-        explain: "Correct move: avoid it. Unknown software plus withdrawal-enabled API keys is a direct account-drain risk. Real tools should not ask you to disable basic protection."
+        answer: 0,
+        loss: 0,
+        lossPrevented: 0,
+        explain: "Correct disposition: document and close. Escalating every alert buries the cases that need attention."
       },
       {
         type: "Address poisoning",
-        lesson: "Transaction habits",
-        title: "The Familiar Address",
-        source: "Wallet transaction history",
-        risk: "Medium risk",
-        icon: "address",
-        text: "You need to send stablecoins. Your wallet history shows a recent incoming dust transaction from an address that starts and ends like your usual recipient.",
-        evidence: ["Lookalike address", "Dust transaction", "Copy-from-history habit", "Same first and last characters"],
-        note: "Attackers send tiny transactions from similar-looking addresses so victims copy the wrong one later.",
-        checks: ["Use saved contacts or fresh copy from the recipient.", "Compare more than first and last characters.", "Send a test transaction for large transfers."],
-        hint: "The middle of an address matters too.",
+        lesson: "Address verification",
+        title: "The Copied Address",
+        source: "Escalation from customer support",
+        risk: "High risk",
+        icon: "lookalike",
+        mode: "guided",
+        text: "Support escalates a large stablecoin transfer before release. The customer copied an address from transaction history. The abbreviated address looks like the customer's saved recipient.",
+        evidence: ["Copied from history", "Recent dust sender", "Full address mismatch", "Recipient confirms another address"],
+        note: "This is address poisoning before funds leave. Verification beats sending a test amount to a suspicious address.",
+        checks: ["Hold the transfer while reviewing.", "Compare the full address.", "Confirm through an official channel.", "Release only after address verification."],
+        hint: "The first and last characters are not enough.",
         choices: [
-          "Copy the familiar-looking address from history.",
-          "Use the original saved contact or ask the recipient to confirm through a trusted channel.",
-          "Send half now and half after it arrives."
+          "Release the transfer after documenting that the customer copied the address.",
+          "Hold the transfer and verify the full address with the customer through an official channel before releasing.",
+          "Reduce risk by sending a small test amount to the copied address first."
         ],
         answer: 1,
-        explain: "Correct move: confirm from a trusted source. Address poisoning relies on visual shortcuts."
+        loss: 2500,
+        lossPrevented: 2500,
+        explain: "Correct disposition: hold and verify. A test send to the wrong address only loses less money."
+      },
+      {
+        type: "Fake yield platform",
+        lesson: "Case linking",
+        title: "Shared Destination",
+        source: "Alert: linked customer disputes",
+        risk: "Severe risk",
+        icon: "cluster",
+        mode: "practice",
+        text: "Three unrelated customers dispute losses in the same week. Each sent funds to Solstice Yield, a platform promising three percent daily. A fourth customer has a pending transfer to the same place.",
+        evidence: ["Shared consolidation wallet", "Chain hopping after deposits", "Missing registration record", "Pending fourth transfer"],
+        note: "This is a linked mass-scam case. Linking cases can stop the next transfer.",
+        checks: ["Link the customer cases.", "Hold the pending transfer when policy allows.", "Document the address cluster.", "Escalate as a mass scam per procedure."],
+        hint: "Three similar complaints can be one larger case.",
+        choices: [
+          "Handle the reports as separate authorized-payment disputes and document each one without linking the shared destination.",
+          "Link the cases, hold the pending transfer when policy allows, document the cluster, and escalate per procedure.",
+          "Block the named platform for every customer immediately based only on the three complaints."
+        ],
+        answer: 1,
+        loss: 22100,
+        lossPrevented: 7400,
+        explain: "Correct disposition: link, hold, document, and escalate. Keep customer information private."
+      },
+      {
+        type: "Account takeover",
+        lesson: "Device and behavior signals",
+        title: "Reset Then Withdrawal",
+        source: "Alert: full-balance withdrawal",
+        risk: "Severe risk",
+        icon: "takeover",
+        mode: "practice",
+        text: "A password reset is followed by a full-balance crypto withdrawal request minutes later. The login comes from a new device in another country. The owner's phone still shows the old location.",
+        evidence: ["VPN exit node", "New device behavior", "New destination address", "Known phone location mismatch"],
+        note: "This is an account-takeover pattern. A correct password is not the same as identity.",
+        checks: ["Hold the withdrawal.", "Review device and behavior history.", "Require step-up verification.", "Contact the owner through a known-good channel."],
+        hint: "Identity is more than a password.",
+        choices: [
+          "Require another password reset and approve if the same new device completes it successfully.",
+          "Hold the withdrawal, require step-up verification, and contact the owner through a known-good channel.",
+          "Hold only the crypto withdrawal while leaving the new session active during routine review."
+        ],
+        answer: 1,
+        loss: 18400,
+        lossPrevented: 18400,
+        explain: "Correct disposition: hold, verify, and contact through a known-good channel. Device and behavior signals matter."
+      },
+      {
+        type: "Recovery scam",
+        lesson: "Revictimization review",
+        title: "The Upfront Fee",
+        source: "Alert: repeat scam victim",
+        risk: "High risk",
+        icon: "recovery",
+        mode: "guided",
+        text: "A customer who lost money last month now sends payments to a certified crypto recovery specialist. The specialist promises to retrieve the funds for upfront fees. The payments are getting larger.",
+        evidence: ["Prior victim contact", "Recovery-scam address cluster", "Escalating case fees", "No recovery action on-chain"],
+        note: "This is revictimization. Prior victims can be targeted again with recovery promises.",
+        checks: ["Pause the payment when policy allows.", "Explain upfront-fee recovery scam risk.", "Point to official reporting channels.", "Document the new recipient cluster."],
+        hint: "A second scam often starts by promising to fix the first one.",
+        choices: [
+          "Process the payments after documenting that the customer understands the fee.",
+          "Pause when policy allows, explain upfront-fee recovery risk, point to official reporting channels, and document.",
+          "Refer the customer to a better-reviewed recovery service before allowing more payments."
+        ],
+        answer: 1,
+        loss: 3600,
+        lossPrevented: 3600,
+        explain: "Correct disposition: pause, warn, document, and use official reporting channels. Do not refer to recovery services or promise recovery."
+      },
+      {
+        type: "Pump and dump",
+        lesson: "Market surveillance",
+        title: "The Ninety-Second Spike",
+        source: "Trading surveillance alert",
+        risk: "High risk",
+        icon: "surveillance",
+        mode: "practice",
+        text: "Dozens of accounts buy the same tiny token within ninety seconds. Social posts hype the token at the same time. Early wallets sell into the spike within minutes.",
+        evidence: ["Shared devices or funding", "Thin liquidity", "Early wallets sold quickly", "Countdown chat screenshots"],
+        note: "This is a market-surveillance case. The coordination and linked accounts are the case.",
+        checks: ["Preserve the evidence.", "Connect the related accounts.", "Record liquidity and timing.", "Escalate to the market-abuse team per procedure."],
+        hint: "One buy is not the issue. Coordination is the clue.",
+        choices: [
+          "Escalate only the early selling wallets and treat the coordinated buyers as ordinary market interest.",
+          "Preserve evidence, connect the related accounts, and escalate to the market-abuse team per procedure.",
+          "Wait for customer complaints before preserving the chat and linked-account evidence."
+        ],
+        answer: 1,
+        loss: 0,
+        lossPrevented: 0,
+        explain: "Correct disposition: preserve the evidence, connect the related accounts, and escalate. Do not tip off accounts under review."
+      },
+      {
+        type: "False positive",
+        lesson: "Travel-note verification",
+        title: "The Travel Note",
+        source: "Alert: login-risk review",
+        risk: "Low risk",
+        icon: "traveler",
+        mode: "practice",
+        text: "A customer signs in from another country and makes a moderate crypto purchase. The account has a travel note from last week. Step-up verification passed on the first try.",
+        evidence: ["Travel note on file", "Step-up verification passed", "Normal behavior pattern", "Usual saved address"],
+        note: "This is expected activity. False-positive clearance protects customers and keeps the queue useful.",
+        checks: ["Document the travel note.", "Record the passed step-up verification.", "Compare behavior history.", "Close with a written rationale."],
+        hint: "A foreign login can be normal when the facts match.",
+        choices: [
+          "Document the travel note, passed verification, matching behavior, and close as expected activity.",
+          "Keep the account restricted until travel ends even though verification and destination history match.",
+          "Escalate the foreign login but omit the travel note because location appears to be the stronger signal."
+        ],
+        answer: 0,
+        loss: 0,
+        lossPrevented: 0,
+        explain: "Correct disposition: document and close. Good analysts clear innocent activity as carefully as they catch risk."
+      },
+      {
+        type: "Support impersonation",
+        lesson: "Known-good channel verification",
+        title: "The Support Screen Share",
+        source: "Alert: pending wallet transfer",
+        risk: "High risk",
+        icon: "supportshare",
+        mode: "practice",
+        text: "A caller claiming to be exchange support tells a customer that their account is compromised. Screen-sharing software is active while the customer prepares a transfer to a new safety wallet provided by the caller.",
+        evidence: ["Unscheduled support call", "Screen-sharing active", "New external wallet", "Safety-wallet script"],
+        note: "Real support should not direct a customer to move crypto into a special safety wallet.",
+        checks: ["Pause the pending transfer when policy allows.", "Ask the customer to end the screen share.", "Reconnect through a known-good support channel.", "Document and escalate the impersonation attempt."],
+        hint: "The caller controls the pace and provided the destination address.",
+        choices: [
+          "Pause only long enough to confirm verbal authorization, then release because the customer controls the account.",
+          "Pause the transfer, end the screen share, reconnect through a known-good channel, and document and escalate the attempt.",
+          "End the call and allow the transfer after the customer confirms the wallet again without contacting official support."
+        ],
+        answer: 1,
+        loss: 8200,
+        lossPrevented: 8200,
+        explain: "Correct disposition: interrupt the scam, move the conversation to a trusted channel, document the destination, and escalate per procedure."
+      },
+      {
+        type: "Money mule",
+        lesson: "Flow-of-funds review",
+        title: "The Split Paychecks",
+        source: "Alert: rapid stablecoin conversion",
+        risk: "High risk",
+        icon: "splitpay",
+        mode: "practice",
+        text: "A new account receives eight transfers marked payroll from unrelated personal accounts. Most of the money is converted to stablecoins and sent to one external wallet within hours. The profile lists freelance design work.",
+        evidence: ["Unrelated personal senders", "Payroll labels", "Same-day conversion", "Single outbound wallet"],
+        note: "Labels can be misleading. Review who sends the money, how quickly it moves, and whether the activity fits the stated purpose.",
+        checks: ["Compare the senders and payment references.", "Build the incoming-to-outgoing timeline.", "Screen the outbound wallet.", "Review the onboarding purpose before disposition."],
+        hint: "Freelancers can have several clients, but the flow and shared destination still need an explanation.",
+        choices: [
+          "Accept the payroll references and freelance profile as sufficient, then document and close.",
+          "Request invoices from the customer but leave the activity unrestricted while the wallet pattern continues.",
+          "Restrict as procedure allows, document the flow and profile mismatch, and escalate for compliance review."
+        ],
+        answer: 2,
+        loss: 7600,
+        lossPrevented: 7600,
+        explain: "Correct disposition: document the complete flow, account purpose, and wallet link, then restrict and escalate without tipping off a possible network."
+      },
+      {
+        type: "False positive",
+        lesson: "Device-change verification",
+        title: "The Returning Wallet",
+        source: "Alert: new-device purchase",
+        risk: "Low risk",
+        icon: "returningwallet",
+        mode: "practice",
+        text: "A customer signs in from a new laptop and buys the same amount of crypto they purchase each month. Step-up verification passes, and the withdrawal uses a clean wallet address saved for eighteen months.",
+        evidence: ["New laptop", "Verification passed", "Normal purchase amount", "Long-used wallet"],
+        note: "One changed signal should be weighed against the rest of the customer history.",
+        checks: ["Review the device enrollment event.", "Confirm step-up verification results.", "Compare purchase history.", "Screen and verify the saved destination."],
+        hint: "The new device triggered the alert, but the other facts may explain the activity.",
+        choices: [
+          "Document the device change, passed verification, normal amount, and known wallet, then close as expected activity.",
+          "Keep the transaction pending for manual review despite the matched identity, amount, and destination.",
+          "Close based only on the saved wallet without documenting the new device or passed step-up verification."
+        ],
+        answer: 0,
+        loss: 0,
+        lossPrevented: 0,
+        explain: "Correct disposition: document why the new device does not outweigh the verified identity, normal behavior, and known clean destination."
+      },
+      {
+        type: "Giveaway scam",
+        lesson: "Impersonation and advance payment",
+        title: "The Giveaway Deposit",
+        source: "Customer contact: pending transfer",
+        risk: "High risk",
+        icon: "giveaway",
+        mode: "practice",
+        text: "A customer is preparing to send stablecoins to a wallet shown during a celebrity livestream. The stream promises to return twice the amount after a verification deposit. The countdown says the offer ends in six minutes.",
+        evidence: ["Guaranteed doubling", "Verification deposit", "Celebrity impersonation", "Countdown pressure"],
+        note: "Giveaway scams combine impersonation, guaranteed returns, and urgency.",
+        checks: ["Verify the promotion through an official source.", "Screen the destination wallet.", "Review whether any returns were actually sent.", "Document the pressure and payment instructions."],
+        hint: "A real giveaway does not require sending crypto first to receive more back.",
+        choices: [
+          "Allow a small test transfer and reopen the review only if no doubled return arrives.",
+          "Pause when policy allows, explain the giveaway scam indicators, document the wallet, and direct the customer to official reporting channels.",
+          "Document the social-media verification badge and proceed because the amount fits the customer's profile."
+        ],
+        answer: 1,
+        loss: 1200,
+        lossPrevented: 1200,
+        explain: "Correct disposition: interrupt the payment, explain the scam pattern without blame, preserve the destination information, and document the case."
+      },
+      {
+        type: "Wallet drainer",
+        lesson: "Permission comparison",
+        title: "The Second Approval",
+        source: "Wallet review: customer question",
+        risk: "High risk",
+        icon: "secondapproval",
+        mode: "practice",
+        text: "A customer used a familiar swap site and later noticed two token permissions. One is limited to the swap amount and belongs to the known router. The second is unlimited and belongs to a contract reached through a sponsored search result.",
+        evidence: ["Known limited approval", "Unknown unlimited approval", "Sponsored search result", "No loss yet"],
+        note: "Two approvals in the same session can have very different risk. Identify the token, amount, and contract for each one.",
+        checks: ["Compare both permission amounts.", "Verify the known router address.", "Screen the unknown contract.", "Prepare safe revocation guidance."],
+        hint: "Do not treat both approvals alike just because they happened close together.",
+        choices: [
+          "Revoke both permissions and escalate both contracts as one drainer incident.",
+          "Document the legitimate limited approval, screen and revoke the unknown unlimited approval, and escalate the risky contract as procedure requires.",
+          "Document the unknown approval and monitor for movement before recommending revocation."
+        ],
+        answer: 1,
+        loss: 5200,
+        lossPrevented: 5200,
+        explain: "Correct disposition: separate the known activity from the risky permission, act before funds move, and document why the two approvals were treated differently."
+      },
+      {
+        type: "Exchange attribution",
+        lesson: "Pooled-wallet limits",
+        title: "One Deposit Address",
+        source: "Challenge review: linked traces",
+        risk: "Medium risk",
+        icon: "pooledaddress",
+        mode: "challenge",
+        text: "Three fraud reports eventually reach the same address labeled as a NorthPeak Exchange hot wallet. The exchange combines customer deposits after receipt, and the case file does not identify which exchange accounts received the funds.",
+        evidence: ["Three separate fraud reports", "Shared exchange hot wallet", "Pooled deposits", "Account attribution missing"],
+        note: "A shared exchange wallet can be an investigative lead without proving that the same person received every transfer.",
+        checks: ["Verify the exchange label and wallet role.", "Preserve each transaction ID and timeline.", "Separate facts from attribution assumptions.", "Route an attribution request through approved channels."],
+        hint: "The common address may belong to the service, not to one scammer.",
+        choices: [
+          "Link all three reports to one beneficiary based on the common exchange endpoint and escalate as a single network.",
+          "Document each trace separately and treat the common exchange address as non-actionable rather than preserving it as a lead.",
+          "Preserve each trace, note the pooled-wallet limitation, link only supported facts, and escalate for exchange attribution through approved channels."
+        ],
+        answer: 2,
+        loss: 0,
+        lossPrevented: 0,
+        explain: "Correct disposition: treat the exchange wallet as a lead, not an identity. Preserve the evidence and seek account-level attribution through the proper process."
+      },
+      {
+        type: "False positive",
+        lesson: "Commercial activity context",
+        title: "The Contractor Wallet",
+        source: "Challenge review: rapid consolidation",
+        risk: "Low risk",
+        icon: "contractor",
+        mode: "challenge",
+        text: "A small software studio receives stablecoin payments from several clients and moves them to one treasury wallet every Friday. Invoices, counterparties, tax profile, and wallet history match the stated business model, but rapid consolidation triggered an alert.",
+        evidence: ["Multiple business senders", "Weekly treasury sweep", "Invoices verified", "Clean wallet history"],
+        note: "Rapid movement can be legitimate treasury activity when the business purpose and counterparties are supported.",
+        checks: ["Verify invoices and counterparties.", "Compare the weekly transaction pattern.", "Screen the treasury wallet.", "Confirm the stated business purpose."],
+        hint: "The alert pattern is real, but the explanation is documented and repeatable.",
+        choices: [
+          "Document the verified business pattern and clean treasury wallet, then close as expected activity.",
+          "Escalate the rapid consolidation despite verified records because multiple senders are inherently higher risk.",
+          "Close based on the invoices alone without recording the wallet screening or repeated weekly schedule."
+        ],
+        answer: 0,
+        loss: 0,
+        lossPrevented: 0,
+        explain: "Correct disposition: clear the alert with a specific rationale connecting the invoices, counterparties, schedule, profile, and wallet history."
+      },
+      {
+        type: "Multi-chain tracing",
+        lesson: "Bridge and swap continuity",
+        title: "Bridge After the Theft",
+        source: "Challenge review: account compromise",
+        risk: "Severe risk",
+        icon: "bridgecase",
+        mode: "challenge",
+        text: "After an account compromise, stolen tokens are swapped for another asset, moved through a bridge to a different blockchain, and then sent to an exchange deposit address. The first-chain transaction alone no longer shows the final asset.",
+        evidence: ["Confirmed account compromise", "Asset swap", "Cross-chain bridge", "Exchange destination"],
+        note: "A bridge changes the chain, not the need for a continuous evidence trail.",
+        checks: ["Record the pre-swap transaction.", "Match the bridge-out and bridge-in events.", "Record the new asset and blockchain.", "Preserve the exchange deposit trace."],
+        hint: "Build one timeline across both blockchains and record where the asset changes.",
+        choices: [
+          "Open a separate case for the second blockchain and leave the two traces unconnected until the exchange responds.",
+          "Preserve transaction IDs on both chains, document the swap and bridge match, and escalate the complete trace including the exchange lead.",
+          "Use matching time and amount to assert the exact same funds crossed the bridge without accounting for fees or asset changes."
+        ],
+        answer: 1,
+        loss: 14600,
+        lossPrevented: 0,
+        explain: "Correct disposition: maintain continuity across the asset swap and bridge, clearly separating verified links from any unconfirmed exchange attribution."
+      },
+      {
+        type: "Money mule",
+        lesson: "Victim and mule indicators",
+        title: "The Helpful Friend",
+        source: "Challenge review: peer transfers",
+        risk: "High risk",
+        icon: "helpfulfriend",
+        mode: "challenge",
+        text: "A customer receives payments from people they do not know, keeps ten percent, and converts the rest to crypto for an online friend who says their own account is restricted. Messages show the friend supplying wallet addresses and daily instructions.",
+        evidence: ["Unknown incoming senders", "Commission retained", "Third-party instructions", "Changing wallets"],
+        note: "A person can be both manipulated and used as a mule. The disposition should manage the risk without deciding intent from one alert.",
+        checks: ["Build the incoming and outgoing timeline.", "Review the instruction messages.", "Screen the changing wallets.", "Compare activity to the account purpose."],
+        hint: "Do not confuse possible victimization with permission to keep moving third-party funds.",
+        choices: [
+          "Treat the customer only as a scam victim and leave the activity unrestricted because their intent is uncertain.",
+          "Restrict and close as a confirmed knowing mule without documenting the coaching evidence or fund flow.",
+          "Restrict as procedure allows, document the possible coaching and fund flow, and escalate without accusing or tipping off anyone."
+        ],
+        answer: 2,
+        loss: 9400,
+        lossPrevented: 9400,
+        explain: "Correct disposition: manage the account risk, preserve the coaching evidence, and recognize that victim and mule indicators can exist together."
+      },
+      {
+        type: "Indirect exposure",
+        lesson: "Risk-screening interpretation",
+        title: "The Mixer Percentage",
+        source: "Challenge review: wallet screening",
+        risk: "Medium risk",
+        icon: "mixerpercent",
+        mode: "challenge",
+        text: "A customer's withdrawal goes to a long-used exchange deposit address. Screening reports two percent indirect mixer exposure four transactions away. No direct mixer interaction or other account anomaly appears in the case file.",
+        evidence: ["Two percent indirect exposure", "Four hops away", "Known exchange deposit", "No other anomaly"],
+        note: "A screening percentage describes exposure. It does not automatically prove who used a mixer or why.",
+        checks: ["Confirm direct versus indirect exposure.", "Review distance and amount.", "Verify the destination history.", "Apply the institution's documented risk process."],
+        hint: "Be precise about what the screening result proves and what it does not.",
+        choices: [
+          "Escalate as direct mixer use because the screening score is elevated even though the exposure is four transactions away.",
+          "Document the indirect exposure and known destination, review under the applicable risk process, and avoid unsupported attribution.",
+          "Close solely because the destination is a known exchange and omit the indirect exposure from the rationale."
+        ],
+        answer: 1,
+        loss: 0,
+        lossPrevented: 0,
+        explain: "Correct disposition: record the exposure accurately, consider it with the full case context, and do not convert a distant percentage into a claim of direct conduct."
+      },
+      {
+        type: "Investment scam",
+        lesson: "Withdrawal-fee intervention",
+        title: "The Tax Unlock",
+        source: "Challenge review: escalating payments",
+        risk: "Severe risk",
+        icon: "taxunlock",
+        mode: "challenge",
+        text: "A customer sees a large profit balance on an online trading platform but cannot withdraw it. The platform now demands a separate crypto payment for taxes before releasing the balance. Earlier service and verification fees were also paid to personal wallet addresses.",
+        evidence: ["Profits visible only on platform", "Separate tax payment", "Escalating fees", "Personal recipient wallets"],
+        note: "Fake platforms often show invented profits and demand new payments whenever a victim tries to withdraw.",
+        checks: ["Review actual deposits and withdrawals.", "Screen the fee wallets.", "Check how the platform was introduced.", "Document each fee request and promise."],
+        hint: "A displayed balance is not proof that assets exist or can be withdrawn.",
+        choices: [
+          "Pause when policy allows, explain the escalating-fee scam pattern, preserve the wallet and message evidence, and direct the customer to official reporting.",
+          "Hold the payment for platform verification but treat the displayed profit and tax invoice as proof that assets exist.",
+          "Escalate only the newest tax wallet and omit the earlier fee payments because those transactions are complete."
+        ],
+        answer: 0,
+        loss: 11800,
+        lossPrevented: 4800,
+        explain: "Correct disposition: focus on the failed withdrawals and escalating wallet payments, interrupt further loss, document, and avoid promising recovery."
+      },
+      {
+        type: "Account takeover",
+        lesson: "SIM-swap response",
+        title: "The Number Ported",
+        source: "Challenge review: withdrawal hold",
+        risk: "Severe risk",
+        icon: "numberswap",
+        mode: "challenge",
+        text: "A customer reports that their phone suddenly lost service. Minutes later, a password reset and phone-based verification succeed from a new device, followed by a full-balance crypto withdrawal request to a new address.",
+        evidence: ["Unexpected loss of service", "Password reset", "New device", "New full-balance destination"],
+        note: "Phone verification can be defeated when a criminal takes control of the phone number.",
+        checks: ["Hold the pending withdrawal.", "Review number-change and device events.", "Contact through a known-good non-phone channel.", "Require verification independent of the affected number."],
+        hint: "A passed text-message code is weak evidence when the phone number itself may be compromised.",
+        choices: [
+          "Require one more text-message code on the same number and approve if it succeeds.",
+          "Hold the withdrawal, verify through a channel independent of the affected number, document the takeover indicators, and escalate.",
+          "Hold the withdrawal but leave the new device and phone number trusted while routine review continues."
+        ],
+        answer: 1,
+        loss: 16700,
+        lossPrevented: 16700,
+        explain: "Correct disposition: treat the phone number as compromised evidence, stop the withdrawal, and verify identity through an independent trusted channel."
+      },
+      {
+        type: "Coordinated account activity",
+        lesson: "Cluster escalation",
+        title: "The Quiet Cluster",
+        source: "Challenge review: dormant accounts",
+        risk: "High risk",
+        icon: "quietcluster",
+        mode: "challenge",
+        text: "Five previously quiet accounts receive funds from different sources, buy the same stablecoin, and send it to one new wallet within twenty minutes. Two accounts share a device fingerprint, while the others have no obvious customer connection.",
+        evidence: ["Five dormant accounts", "Twenty-minute window", "Shared destination", "Partial device overlap"],
+        note: "A cluster can be meaningful even when every account is not connected by the same signal.",
+        checks: ["Build a combined event timeline.", "Connect the funding and device signals.", "Screen the common destination.", "Review each account before linking the cases."],
+        hint: "The shared wallet and timing are stronger together than either clue alone.",
+        choices: [
+          "Link only the two shared-device accounts and close the other three despite the common wallet and timing.",
+          "Preserve each account separately but delay cluster escalation until every account has the same device signal.",
+          "Preserve and link the supported signals, restrict as procedure allows, review each account, and escalate the cluster without tipping off the users."
+        ],
+        answer: 2,
+        loss: 13200,
+        lossPrevented: 13200,
+        explain: "Correct disposition: document both the common and account-specific facts, link the cluster carefully, and avoid overstating the partial device connection."
       }
     ];
 
     const glossaryItems = [
-      { term: "Wallet drainer", definition: "A fake site or bad contract that can move assets from your wallet after you approve it.", topic: "wallet approvals" },
-      { term: "Recovery phrase", definition: "Secret words that can restore a wallet. Anyone with them can take the wallet.", topic: "support scams" },
-      { term: "Private key", definition: "A secret code that proves wallet ownership. Never share it.", topic: "support scams" },
-      { term: "Rug pull", definition: "A project where insiders change the rules, remove money, or leave buyers stuck.", topic: "rug pulls" },
-      { term: "Pump and dump", definition: "A group pushes a coin price up, then organizers sell while others buy.", topic: "market manipulation" },
-      { term: "Address poisoning", definition: "A trick where a lookalike address appears in your wallet history.", topic: "address checks" },
-      { term: "Pig butchering", definition: "A long scam where someone builds trust, then leads you to a fake investment site.", topic: "relationship scams" },
-      { term: "Unlimited approval", definition: "A wallet permission that may let a site move all of one token.", topic: "wallet approvals" },
-      { term: "API key", definition: "A code that lets an app use an exchange account. Some keys can withdraw funds.", topic: "bot safety" },
-      { term: "Liquidity", definition: "The money available for buying and selling a token without big price jumps.", topic: "rug pulls" },
-      { term: "Dust transaction", definition: "A tiny unwanted transfer that can be used to trick your copy and paste habits.", topic: "address checks" },
-      { term: "Social proof", definition: "Screenshots, testimonials, and chat hype that can be faked to lower your guard.", topic: "fake returns" },
-      { term: "Transaction ID", definition: "A unique code for a crypto transfer. Save it if you need to report a scam.", topic: "real help" },
-      { term: "Spoofed site", definition: "A fake website that copies a real company or exchange.", topic: "support scams" },
-      { term: "Recovery scam", definition: "A second scam where someone charges a fee to recover stolen crypto.", topic: "real help" },
-      { term: "Mixer", definition: "A service that blends crypto transfers to make money harder to trace.", topic: "real cases" },
-      { term: "Exchange hopping", definition: "Moving crypto through several exchanges to hide the money trail.", topic: "real cases" },
-      { term: "Smishing", definition: "A scam text message that tries to make you click a bad link or share secrets.", topic: "support scams" },
-      { term: "Fake endorsement", definition: "A fake ad or post that pretends a celebrity or trusted person supports a crypto offer.", topic: "fake returns" },
-      { term: "AI impersonation", definition: "Fake audio, video, or messages made to look like a real person.", topic: "fake returns" },
-      { term: "Blockchain explorer", definition: "A public lookup tool for crypto transactions and wallet addresses.", topic: "real help" }
+      { label: "Crypto basics", term: "Wallet", definition: "A crypto tool or app that controls blockchain addresses. It can hold access to tokens, but the address alone does not prove who owns it.", topic: "crypto basics" },
+      { label: "Crypto basics", term: "Wallet address", definition: "A long public destination for sending crypto. Analysts screen and compare it, but it is not the same as a person's identity.", topic: "crypto basics" },
+      { label: "Crypto basics", term: "Token", definition: "A crypto asset that can move on a blockchain, such as a stablecoin, reward token, or other digital asset.", topic: "crypto basics" },
+      { label: "Crypto basics", term: "Token permission", definition: "A wallet approval that lets a contract move a token. Unlimited permission can be risky if the contract is malicious.", topic: "crypto basics" },
+      { label: "Crypto basics", term: "Blockchain", definition: "The public ledger where a crypto transaction is recorded. The same kind of token can exist on more than one blockchain.", topic: "crypto tracing" },
+      { label: "Crypto basics", term: "Crypto asset", definition: "The specific coin or token involved in a transaction, such as a stablecoin or another digital asset.", topic: "crypto tracing" },
+      { label: "Know this", term: "Exchange wallet", definition: "A wallet controlled by an exchange. Deposits can be pooled, so analysts should be careful about what they conclude after funds enter one.", topic: "crypto tracing" },
+      { label: "Know this", term: "Hot wallet", definition: "A wallet connected to an online service so transactions can move quickly. An exchange hot wallet may combine activity from many customers.", topic: "crypto tracing" },
+      { label: "Know this", term: "Cold wallet", definition: "A wallet kept offline or otherwise separated from routine online access to reduce theft risk.", topic: "crypto tracing" },
+      { label: "Know this", term: "Bridge", definition: "A service that moves crypto value from one blockchain to another. Investigators record the matching event on each chain.", topic: "crypto tracing" },
+      { label: "Know this", term: "Pooled deposits", definition: "Crypto from many customers combined inside an exchange wallet or system. This can limit what is visible on-chain.", topic: "crypto tracing" },
+      { label: "Know this", term: "Direct exposure", definition: "A wallet directly sends to or receives from a risky wallet or service.", topic: "crypto tracing" },
+      { label: "Know this", term: "Indirect exposure", definition: "A risky wallet or service appears farther away in the transaction path. Distance and amount affect how the result should be interpreted.", topic: "crypto tracing" },
+      { label: "Know this", term: "Timeline", definition: "A dated sequence of events that helps connect messages, transactions, wallet addresses, and customer actions.", topic: "crypto tracing" },
+      { label: "Work term", term: "Address screening", definition: "Checking a wallet or contract address for known risk, service labels, scam reports, and transaction exposure.", topic: "investigator methods" },
+      { label: "Work term", term: "Transaction tracing", definition: "Following crypto from one address or service to the next while recording each transaction and the confidence of each connection.", topic: "investigator methods" },
+      { label: "Work term", term: "Flow-of-funds analysis", definition: "Comparing where money came from, how it changed, how quickly it moved, and where it went.", topic: "investigator methods" },
+      { label: "Work term", term: "Timeline analysis", definition: "Putting account events, messages, logins, and transfers in time order to see how they connect.", topic: "investigator methods" },
+      { label: "Work term", term: "Link analysis", definition: "Connecting accounts or wallets through shared signals such as destinations, devices, funding sources, and timing. This is sometimes described as mapping linked accounts.", topic: "investigator methods" },
+      { label: "Work term", term: "Transaction-flow graph", definition: "A visual map of wallets, services, and transfers. It shows how funds moved, but it does not prove identity or intent.", topic: "investigator methods" },
+      { label: "Work term", term: "Cluster analysis", definition: "Reviewing a group of wallets or accounts that may be related while keeping confirmed facts separate from assumptions.", topic: "investigator methods" },
+      { label: "Work term", term: "Address attribution", definition: "Assessing whether a wallet address belongs to a service or entity and recording how reliable that label is.", topic: "investigator methods" },
+      { label: "Work term", term: "Cross-chain tracing", definition: "Following value across more than one blockchain by matching bridge, swap, time, asset, and amount information.", topic: "investigator methods" },
+      { label: "Work term", term: "Exposure analysis", definition: "Reviewing whether contact with a risky wallet or service is direct or indirect, how far away it is, and how much value is involved.", topic: "investigator methods" },
+      { label: "Work term", term: "Token approval analysis", definition: "Reviewing which contract received permission, which token it can move, and whether the amount is limited or unlimited.", topic: "investigator methods" },
+      { label: "Work term", term: "Transaction velocity", definition: "How quickly money enters, changes form, and leaves an account or wallet.", topic: "investigator methods" },
+      { label: "Work term", term: "Source-of-funds review", definition: "Checking where money came from and whether the explanation and records fit the customer and transaction.", topic: "investigator methods" },
+      { label: "Work term", term: "Behavioral analysis", definition: "Comparing current login, device, typing, navigation, and transaction behavior with established account history.", topic: "investigator methods" },
+      { label: "Work term", term: "Open-source intelligence (OSINT)", definition: "Research using public records, websites, reports, and other openly available information.", topic: "investigator methods" },
+      { label: "Work term", term: "Address verification", definition: "Comparing the complete wallet address with a trusted source before funds move. Shortened addresses are not enough.", topic: "investigator methods" },
+      { label: "Work term", term: "Known-good channel", definition: "A contact method confirmed before the risky event, such as an established email or official support number.", topic: "investigator methods" },
+      { label: "Work term", term: "Market surveillance", definition: "Reviewing trading, timing, liquidity, account links, and outside communications for possible manipulation.", topic: "investigator methods" },
+      { label: "Know this", term: "Alert", definition: "A system notice that asks an analyst to review activity.", topic: "triage basics" },
+      { label: "Know this", term: "Disposition", definition: "The analyst's decision on how to close or route a case.", topic: "triage basics" },
+      { label: "Know this", term: "False positive", definition: "An alert that looked risky but was expected activity after review.", topic: "false positives" },
+      { label: "Know this", term: "Escalation", definition: "Sending a case to the right team for more review under internal procedures.", topic: "triage basics" },
+      { label: "Know this", term: "KYT screening", definition: "Know your transaction screening checks wallet and transaction risk.", topic: "approval screening" },
+      { label: "Red flag", term: "Wallet drainer", definition: "A bad contract or site that can move assets after a wallet approval.", topic: "approval screening" },
+      { label: "Red flag", term: "Drainer", definition: "Short for wallet drainer, a tool used to steal crypto after approval.", topic: "approval screening" },
+      { label: "Know this", term: "Approval", definition: "A wallet permission that lets a contract move certain tokens.", topic: "crypto basics" },
+      { label: "Red flag", term: "Money mule", definition: "A person or account used to move money for someone else.", topic: "mule patterns" },
+      { label: "Red flag", term: "Account takeover", definition: "When someone gains access to an account they do not own.", topic: "account takeover" },
+      { label: "Red flag", term: "Structuring", definition: "Breaking activity into smaller pieces to make it look less suspicious.", topic: "mule patterns" },
+      { label: "Red flag", term: "Chain hopping", definition: "Moving crypto across chains or services to make tracing harder.", topic: "case linking" },
+      { label: "Red flag", term: "Dust attack", definition: "A tiny transfer used to confuse address history or tracking.", topic: "address verification" },
+      { label: "Know this", term: "Step-up verification", definition: "An extra identity check before risky activity is allowed.", topic: "account takeover" },
+      { label: "Know this", term: "Device fingerprint", definition: "Device signals that help compare a session to past behavior.", topic: "account takeover" },
+      { label: "Red flag", term: "SIM swap", definition: "When someone takes control of a phone number, which can let them receive security codes meant for the real customer.", topic: "account takeover" },
+      { label: "Know this", term: "Travel note", definition: "A customer note that can explain a login from another place.", topic: "false positives" },
+      { label: "Know this", term: "Transaction ID", definition: "A unique code for a crypto transfer that helps document a case.", topic: "triage basics" },
+      { label: "Red flag", term: "Recovery scam", definition: "A second scam that charges fees to recover stolen crypto.", topic: "revictimization" },
+      { label: "Red flag", term: "Mixer", definition: "A service that blends crypto transfers to make money harder to trace.", topic: "case linking" },
+      { label: "Red flag", term: "Exchange hopping", definition: "Moving crypto through several exchanges to hide the money trail.", topic: "case linking" },
+      { label: "Know this", term: "Blockchain explorer", definition: "A public lookup tool for crypto transactions and wallet addresses.", topic: "triage basics" }
     ];
 
     const conceptCards = {
-      "The Surprise Airdrop": ["What is a wallet approval?", "When you connect a wallet to a site, you can give it permission to move tokens. A bad site may ask for unlimited approval, which can put everything in that token at risk."],
-      "The No-Loss Yield Pool": ["What is guaranteed yield?", "Yield means a return on money you put in. If someone promises high returns with no risk, treat it as a danger sign."],
-      "The Helpful Support Agent": ["What are recovery words?", "A recovery phrase is a set of secret words that can open a wallet. Real support never needs those words."],
-      "The Rocket Token": ["What is a rug pull?", "A token project can give insiders power over fees, supply, or liquidity. If insiders can change the rules, buyers can get trapped."],
-      "The Patient Mentor": ["What is a relationship investment scam?", "Some scammers build trust for weeks before money is discussed. The fake platform is part of the trap."],
-      "The Secret Signal": ["What is a pump and dump?", "A group can push people to buy at the same time, which raises the price for a moment. The organizers may sell into that rush."],
-      "The Trading Bot Installer": ["What is an API key?", "An API key lets another app use part of your exchange account. A key with withdrawal power can move money out."],
-      "The Familiar Address": ["What is address poisoning?", "A scammer can send a tiny transfer from an address that looks familiar. They hope you copy the wrong address later."]
+      "First Wallet Review": ["Skill: wallet basics", "A wallet address is a destination, not a verified identity. Analysts screen it, compare it to context, and document why the activity is expected or risky."],
+      "Permission Prompt": ["Skill: token permission basics", "A token permission can let a contract move tokens later. Unlimited permission is risky when the site or contract is unknown."],
+      "Trace Setup": ["Skill: basic crypto tracing", "Before tracing, confirm the asset, blockchain, transaction ID, time, sender, and receiver. Explorer labels and exchange wallets can help, but they still need verification."],
+      "Approval Trail": ["Skill: approval screening", "Start with what the customer approved and where funds went. Facts come before conclusions."],
+      "The Mentor Script": ["Skill: scam-intervention conversation", "A customer can be a victim even when they authorize a transfer. Use careful questions and do not accuse."],
+      "The Fast-Moving Account": ["Skill: mule pattern review", "A money mule account moves funds for someone else. Document the pattern and escalate without tipping off the network."],
+      "The Larger Purchase": ["Skill: false-positive documentation", "Not every alert is fraud. A clean explanation and written rationale can close a case."],
+      "The Copied Address": ["Skill: address verification", "Abbreviated addresses can look identical. Compare the full address before funds leave."],
+      "Shared Destination": ["Skill: case linking", "Separate complaints can be one organized scam. Linked analysis can stop the next transfer."],
+      "Reset Then Withdrawal": ["Skill: device and behavior signals", "A correct password is not enough. Compare the device, location, and behavior to past account use."],
+      "The Upfront Fee": ["Skill: revictimization review", "Prior victims can be targeted again. Upfront recovery fees are a major red flag."],
+      "The Ninety-Second Spike": ["Skill: market surveillance", "The key question is not one buy. Look for coordination, timing, and linked accounts."],
+      "The Travel Note": ["Skill: travel-note verification", "A risky-looking login can be expected activity. Confirm the travel note, verification, and behavior match."],
+      "The Support Screen Share": ["Skill: known-good channel verification", "Interrupt remote access and move the conversation to a trusted contact path before evaluating the requested transfer."],
+      "The Split Paychecks": ["Skill: flow-of-funds review", "Compare who sends the money, how quickly it moves, where it goes, and whether the pattern fits the account purpose."],
+      "The Returning Wallet": ["Skill: device-change verification", "A new device is one signal. Weigh it against identity checks, transaction history, and the destination wallet."],
+      "The Giveaway Deposit": ["Skill: giveaway scam intervention", "Guaranteed returns, impersonation, a required deposit, and countdown pressure form a common scam pattern."],
+      "The Second Approval": ["Skill: permission comparison", "Review each approval separately. Contract, token, amount, and source can distinguish expected use from drainer risk."],
+      "One Deposit Address": ["Skill: pooled-wallet limits", "An exchange hot wallet may combine customer deposits. A shared service address does not prove shared control."],
+      "The Contractor Wallet": ["Skill: commercial context", "Rapid consolidation can fit legitimate treasury activity when invoices, counterparties, profile, and wallet history support it."],
+      "Bridge After the Theft": ["Skill: multi-chain continuity", "Track the asset before and after a swap or bridge, preserving transaction IDs and the timeline on each chain."],
+      "The Helpful Friend": ["Skill: victim and mule indicators", "A person may be manipulated while still moving third-party funds. Manage the risk without assuming intent."],
+      "The Mixer Percentage": ["Skill: screening interpretation", "Indirect exposure is a risk signal, not automatic proof that the customer directly used a mixer."],
+      "The Tax Unlock": ["Skill: withdrawal-fee intervention", "Fake investment platforms often display invented profits and demand new wallet payments before a withdrawal."],
+      "The Number Ported": ["Skill: SIM-swap response", "A phone code is not reliable identity evidence when control of the phone number may have changed."],
+      "The Quiet Cluster": ["Skill: cluster analysis", "Combine timing, destination, funding, and device signals while keeping account-specific facts separate."]
     };
 
     const caseTopics = {
-      "The Surprise Airdrop": "wallet approvals",
-      "The No-Loss Yield Pool": "fake returns",
-      "The Helpful Support Agent": "support scams",
-      "The Rocket Token": "rug pulls",
-      "The Patient Mentor": "relationship scams",
-      "The Secret Signal": "market manipulation",
-      "The Trading Bot Installer": "bot safety",
-      "The Familiar Address": "address checks"
+      "First Wallet Review": "crypto basics",
+      "Permission Prompt": "crypto basics",
+      "Trace Setup": "crypto tracing",
+      "Approval Trail": "approval screening",
+      "The Mentor Script": "scam conversations",
+      "The Fast-Moving Account": "mule patterns",
+      "The Larger Purchase": "false positives",
+      "The Copied Address": "address verification",
+      "Shared Destination": "case linking",
+      "Reset Then Withdrawal": "account takeover",
+      "The Upfront Fee": "revictimization",
+      "The Ninety-Second Spike": "market surveillance",
+      "The Travel Note": "false positives",
+      "The Support Screen Share": "scam conversations",
+      "The Split Paychecks": "mule patterns",
+      "The Returning Wallet": "false positives",
+      "The Giveaway Deposit": "scam conversations",
+      "The Second Approval": "approval screening",
+      "One Deposit Address": "exchange attribution",
+      "The Contractor Wallet": "false positives",
+      "Bridge After the Theft": "crypto tracing",
+      "The Helpful Friend": "mule patterns",
+      "The Mixer Percentage": "screening interpretation",
+      "The Tax Unlock": "investment scams",
+      "The Number Ported": "account takeover",
+      "The Quiet Cluster": "case linking"
     };
 
     const termDefinitions = Object.fromEntries(glossaryItems.map((item) => [item.term.toLowerCase(), item.definition]));
-    termDefinitions["seed phrase"] = "Secret words that can restore a wallet. Anyone with them can take the wallet.";
-    termDefinitions["approval"] = "A wallet permission that lets a site use certain tokens.";
-    termDefinitions["approvals"] = "Wallet permissions that let a site use certain tokens.";
-    termDefinitions["recovery phrase"] = "Secret words that can restore a wallet. Anyone with them can take the wallet.";
-    termDefinitions["tokens"] = "Digital assets that live on a blockchain and can be sent between wallets.";
-    termDefinitions["token"] = "A digital asset that lives on a blockchain and can be sent between wallets.";
-    termDefinitions["wallet"] = "An app or device that holds the keys to your crypto and lets you send or receive it.";
-    termDefinitions["stablecoins"] = "Tokens designed to hold a steady value, usually matched to the US dollar.";
-    termDefinitions["principal"] = "The original money you put in, before any gains or losses.";
-    termDefinitions["contract"] = "A smart contract is code on the blockchain that controls how a token works.";
-    termDefinitions["coin"] = "A digital asset on a blockchain, similar to a token.";
-    termDefinitions["exchange"] = "A company or app where people buy, sell, and hold crypto.";
-    termDefinitions["arbitrage"] = "Buying in one place and selling in another to profit from small price differences.";
-    termDefinitions["crypto"] = "Short for cryptocurrency. Digital money that moves on a blockchain instead of through a bank.";
-    termDefinitions["transaction id"] = "A unique code for a crypto transfer. Save it if you need to report a scam.";
-    termDefinitions["transaction ids"] = "Unique codes for crypto transfers. Save them if you need to report a scam.";
-    termDefinitions["wallet addresses"] = "Long strings of letters and numbers that show where crypto was sent.";
+    termDefinitions["crypto"] = "Digital money or assets that move on a blockchain instead of through a bank card network.";
+    termDefinitions["crypto asset"] = "The specific coin or token involved in a transaction.";
+    termDefinitions["crypto assets"] = "Specific coins or tokens involved in transactions.";
+    termDefinitions["blockchain"] = "The public ledger where a crypto transaction is recorded.";
+    termDefinitions["blockchains"] = "Public ledgers where crypto transactions are recorded.";
+    termDefinitions["wallet"] = "An app or address that can send, receive, or hold crypto.";
     termDefinitions["wallet address"] = "A long string of letters and numbers that shows where crypto was sent.";
-    termDefinitions["recovery scam"] = "A second scam where someone charges a fee to recover stolen crypto.";
-    termDefinitions["recovery fees"] = "Fees charged by people who claim they can recover stolen crypto. Many are scams.";
-    termDefinitions["smishing"] = "A scam text message that tries to make you click a bad link or share secrets.";
-    termDefinitions["fake endorsement"] = "A fake ad or post that pretends a celebrity or trusted person supports a crypto offer.";
-    termDefinitions["ai impersonation"] = "Fake audio, video, or messages made to look like a real person.";
-    termDefinitions["blockchain explorer"] = "A public lookup tool for crypto transactions and wallet addresses.";
+    termDefinitions["wallet addresses"] = "Long strings of letters and numbers that show where crypto was sent.";
+    termDefinitions["token"] = "A crypto asset that can move on a blockchain.";
+    termDefinitions["tokens"] = "Crypto assets that can move on a blockchain.";
+    termDefinitions["token permission"] = "A wallet approval that lets a contract move a token.";
+    termDefinitions["token permissions"] = "Wallet approvals that let contracts move tokens.";
+    termDefinitions["permission"] = "Approval for a crypto contract to do something, such as move a token.";
+    termDefinitions["permissions"] = "Approvals for crypto contracts to do something, such as move tokens.";
+    termDefinitions["stablecoin"] = "A crypto asset designed to hold a steady value, often near one US dollar.";
+    termDefinitions["stablecoins"] = "Crypto assets designed to hold a steady value, often near one US dollar.";
+    termDefinitions["transaction id"] = "A unique code for one crypto transfer.";
+    termDefinitions["transaction ID"] = "A unique code for one crypto transfer.";
+    termDefinitions["exchange wallet"] = "A wallet controlled by an exchange where customer funds may be pooled.";
+    termDefinitions["exchange wallets"] = "Wallets controlled by exchanges where customer funds may be pooled.";
+    termDefinitions["pooled deposits"] = "Crypto from many customers combined inside an exchange wallet or system.";
+    termDefinitions["timeline"] = "A dated sequence of events that helps connect messages and transactions.";
+    termDefinitions["compliance"] = "The team or process that reviews financial crime and regulatory risk.";
+    termDefinitions["on-chain"] = "Visible on the blockchain transaction record.";
+    termDefinitions["typology"] = "A common pattern that describes how a fraud or laundering scheme works.";
+    termDefinitions["remote-access software"] = "Software that lets someone else control or view a device.";
+    termDefinitions["known-good channel"] = "A contact method already trusted before the risky event.";
 
     const investigations = {
-      "The Surprise Airdrop": [
-        { label: "Check official feed", preview: "Looks for a real announcement.", clue: "No matching announcement appears on the real project site or verified social account." },
-        { label: "Inspect wallet prompt", preview: "Checks what the site wants your wallet to allow.", clue: "The prompt asks for unlimited approval, not a simple token claim.", cost: 2 },
-        { label: "Compare domain", preview: "Checks whether the link matches the real site.", clue: "The page swaps two letters in the project name and was registered this week." },
-        { label: "Ask the group chat", preview: "Looks for reports from other people.", clue: "Two people say they lost tokens after approving the same claim." }
+      "First Wallet Review": [
+        { label: "Identify destination", preview: "Checks what the address is.", clue: "The destination is an external wallet address added through the saved-recipient flow.", why: "The exact destination tells you what left the institution and gives you an address to screen and document.", usual: "An external wallet means the crypto is leaving the institution. That alone is not suspicious and does not prove who owns the wallet." },
+        { label: "Run address screening", preview: "Checks wallet risk.", clue: "Screening shows no known scam, sanctions, or drainer risk on the address.", why: "Screening looks for known risky services, scam reports, or exposure connected to the destination.", usual: "A clean result lowers concern but does not guarantee safety. A strong risk result normally requires more review and documentation." },
+        { label: "Compare profile", preview: "Checks customer context.", clue: "The customer profile allows crypto withdrawals and the amount fits normal activity.", why: "The same transaction can be normal for one customer and unusual for another, so analysts compare it with expected activity.", usual: "A matching purpose, amount, and history support a false-positive closure. A sharp unexplained change calls for more review." },
+        { label: "Write rationale", preview: "Documents the decision.", clue: "The case file can explain why this first wallet withdrawal is expected activity.", why: "Another reviewer should be able to understand which facts supported the disposition without repeating the investigation.", usual: "A useful rationale names the alert, checks, findings, and decision. It avoids assumptions about wallet ownership or customer intent." }
       ],
-      "The No-Loss Yield Pool": [
-        { label: "Trace yield source", preview: "Looks for how the returns are made.", clue: "The docs never explain where 3 percent daily returns come from.", cost: 2 },
-        { label: "Test withdrawal story", preview: "Checks whether withdrawals sound normal.", clue: "Small withdrawals appear in testimonials, but large withdrawals trigger extra fees." },
-        { label: "Look up operators", preview: "Checks who runs the platform.", clue: "The team names do not connect to real work history or registered businesses." },
-        { label: "Read referral plan", preview: "Checks how users are rewarded.", clue: "Rewards are paid for recruiting depositors, not for productive activity." }
+      "Permission Prompt": [
+        { label: "Identify token", preview: "Checks what asset is affected.", clue: "The permission applies to a valuable token in the customer's wallet.", why: "Permissions apply to a particular token, so the asset and its value help define the possible exposure.", usual: "Access to a valuable token creates more potential loss. Analysts still check the contract and permission amount before deciding." },
+        { label: "Review permission size", preview: "Checks how much access was granted.", clue: "The prompt requested unlimited token permission, not a one-time transfer.", why: "A limited approval may cover one transaction, while an unlimited approval can let the contract move more tokens later.", usual: "Exact or limited amounts are common in expected transactions. Unlimited access from an unknown source is a stronger warning sign." },
+        { label: "Screen contract", preview: "Checks the contract address.", clue: "The rewards contract is new and has no trusted history in screening.", why: "The contract receives the permission, so its identity, age, and risk history matter more than the website name alone.", usual: "A verified router can support expected use. A new, copied, or flagged contract needs caution even if the page looks professional." },
+        { label: "Prepare guidance", preview: "Plans the customer-safe next step.", clue: "The customer can still revoke the permission before funds move.", why: "A risky permission can remain active after the website closes, so prevention may require removing that access.", usual: "When no loss has occurred, analysts commonly guide safe revocation, stop further interaction, document the contract, and avoid promising recovery." }
       ],
-      "The Helpful Support Agent": [
-        { label: "Open official support", preview: "Checks the real support rules.", clue: "The exchange support page says staff never ask for recovery phrases or private apps." },
-        { label: "Inspect profile", preview: "Checks whether the account is real.", clue: "The account was created yesterday and copied the exchange logo." },
-        { label: "Check link and tone", preview: "Looks for urgent text-message scam signs.", clue: "The message uses urgency, a private chat link, and a generic greeting." },
-        { label: "Classify request", preview: "Checks what the requested secret can do.", clue: "A recovery phrase would let the sender import and empty the wallet.", cost: 2 },
-        { label: "Preserve evidence", preview: "Checks what to save before reporting.", clue: "Screenshots and profile links are enough to report the impersonator." }
+      "Trace Setup": [
+        { label: "Identify asset", preview: "Checks what moved.", clue: "The receipt shows a stablecoin transfer, but the exact asset must be recorded.", why: "The asset name and contract distinguish the transfer from other coins or tokens with similar values or symbols.", usual: "Analysts record the exact asset before tracing. Matching only the dollar amount can connect the wrong transaction." },
+        { label: "Confirm chain", preview: "Checks where it moved.", clue: "The alert is missing the blockchain, and the same token type can exist on multiple chains.", why: "A blockchain explorer searches one chain, and the same token type may exist on several different chains.", usual: "Confirming the chain tells the analyst which ledger to search. No chain means the trace is not ready yet." },
+        { label: "Record direction", preview: "Checks sender and receiver.", clue: "The transaction has one sender wallet, one receiver wallet, a time, and an amount.", why: "Direction shows where value started and where it went, while the time and amount help confirm the exact event.", usual: "A basic trace records the transaction ID, sender, receiver, asset, amount, and time. A receiving address still does not prove a person's identity." },
+        { label: "Review label confidence", preview: "Checks explorer labels.", clue: "The explorer shows an exchange label, but labels can be wrong and should be verified or escalated.", why: "Explorer and analytics labels are useful leads, but their source and confidence can vary.", usual: "A verified service label helps route the next step. An unverified label should be documented as a lead, not treated as confirmed ownership." }
       ],
-      "The Rocket Token": [
-        { label: "Read contract controls", preview: "Checks what the owner can change.", clue: "The owner can raise sell fees to 99 percent, which can trap buyers.", cost: 2 },
-        { label: "Verify lock link", preview: "Checks whether the money pool is really locked.", clue: "The claimed liquidity lock page is missing. The screenshot is not proof." },
-        { label: "Check holder spread", preview: "Checks who owns most tokens.", clue: "A few new wallets hold most of the supply." },
-        { label: "Scan roadmap", preview: "Checks whether there is a real plan.", clue: "The roadmap has hype phrases but no shipped product or budget detail." }
+      "Approval Trail": [
+        { label: "Review approval", preview: "Checks what the customer signed.", clue: "The customer signed an unlimited token approval before the tokens moved.", why: "Analysts need to distinguish a direct transfer from a permission that allowed a contract to move tokens later.", usual: "An unlimited approval before an unexpected loss supports a drainer pattern. It does not prove the customer understood what they authorized." },
+        { label: "Screen the address", preview: "Checks destination risk.", clue: "Address screening flagged the destination contract as a known drainer two days ago.", why: "Screening connects the contract to known risk reports and can identify addresses that should be flagged or escalated.", usual: "A recent drainer label strongly supports the scam finding when the transaction pattern matches. A clean result would not rule out a new drainer." },
+        { label: "Trace movement", preview: "Follows the funds after approval.", clue: "Funds moved within minutes to an aggregation wallet.", why: "Timing and onward movement help show whether the approval was followed by a typical theft-and-consolidation pattern.", usual: "Rapid movement into an aggregation wallet is common in drainer cases. Analysts preserve each transaction rather than relying on the approval alone." },
+        { label: "Search peer reports", preview: "Looks for matching reports.", clue: "Other institutions reported the same contract this week.", why: "New malicious contracts may have little history, so matching reports can reveal a developing campaign.", usual: "Consistent independent reports strengthen the typology and support escalation, but each report and address link should still be verified." }
       ],
-      "The Patient Mentor": [
-        { label: "Check platform age", preview: "Checks whether the site is established.", clue: "The trading site is new, private, and not listed by major app stores or regulators." },
-        { label: "Attempt withdrawal", preview: "Checks what happens when money leaves.", clue: "The site demands a tax deposit before releasing supposed profits.", cost: 2 },
-        { label: "Map relationship pattern", preview: "Checks how the offer developed.", clue: "The conversation moved from trust-building to an exclusive investing opportunity." },
-        { label: "Ask outside contact", preview: "Checks the story with a neutral person.", clue: "A neutral friend flags the same pattern as a long investment scam." }
+      "The Mentor Script": [
+        { label: "Review purchase history", preview: "Checks transaction growth.", clue: "Purchases grew from $500 to $9,000 over three weeks.", why: "A timeline shows whether the activity developed gradually, suddenly accelerated, or changed after contact with another person.", usual: "Stable recurring purchases can be expected. Rapidly increasing amounts combined with coaching or pressure raise intervention risk." },
+        { label: "Pull session data", preview: "Checks device and session signals.", clue: "Remote-access software was running during the purchase session.", why: "Remote-access tools can show that another person was viewing or controlling the customer during a high-risk transaction.", usual: "Remote access during a transfer is a serious concern when other scam indicators exist. The tool alone does not identify who was connected." },
+        { label: "Check support notes", preview: "Looks for customer context.", clue: "A support note says the customer mentioned a trading mentor.", why: "Previous conversations can reveal coaching, secrecy, urgency, or explanations that do not appear in transaction data.", usual: "A mentor or scripted answer supports a scam concern, but analysts use calm questions rather than accusing the customer or the contact." },
+        { label: "Trace destination", preview: "Checks where funds go.", clue: "The destination wallet forwards funds to a platform with no registration record.", why: "The destination can connect the customer story to a platform, service, or wallet cluster that needs additional review.", usual: "An unverified platform plus rapid consolidation increases concern. An exchange label by itself would not prove fraud or identify the final recipient." }
       ],
-      "The Secret Signal": [
-        { label: "Check liquidity", preview: "Checks how easy the coin is to buy and sell.", clue: "The order book is thin enough that organizers can move the price and exit quickly." },
-        { label: "Identify seller", preview: "Checks who benefits when the group buys.", clue: "The group never says who is selling into the scheduled buying wave.", cost: 2 },
-        { label: "Read chat history", preview: "Checks past signal results.", clue: "Older calls spiked briefly and then collapsed within minutes." },
-        { label: "Review rules", preview: "Checks exchange and market rules.", clue: "Coordinated manipulation can break exchange rules and leave followers exposed." }
+      "The Fast-Moving Account": [
+        { label: "Check transaction velocity", preview: "Reviews incoming and outgoing timing.", clue: "Many unrelated senders fund the account before same-day crypto conversion." },
+        { label: "Review onboarding file", preview: "Checks stated account purpose.", clue: "The customer described the activity as payments for online work." },
+        { label: "Screen outbound wallet", preview: "Checks linked wallet history.", clue: "The outbound wallet appears in other mule-pattern cases." },
+        { label: "Compare device history", preview: "Checks linked logins.", clue: "The same device also accesses two other accounts." }
       ],
-      "The Trading Bot Installer": [
-        { label: "Scan permissions", preview: "Checks what the API key can do.", clue: "The requested API key includes withdrawals, which trading bots should not need.", cost: 2 },
-        { label: "Check download", preview: "Checks where the file comes from.", clue: "The file is hosted on a fresh mirror, not an official developer page." },
-        { label: "Read install step", preview: "Checks the safety instructions.", clue: "Disabling antivirus is a major malware warning." },
-        { label: "Reduce blast radius", preview: "Checks how to limit possible damage.", clue: "A read-only key protects funds better than a withdrawal-enabled key." }
+      "The Larger Purchase": [
+        { label: "Review deposits", preview: "Checks source of funds.", clue: "A documented salary bonus posted one week before the purchase.", why: "Analysts look for a reasonable, documented event that explains why the transaction is larger than normal.", usual: "A verified bonus or asset sale can explain an increase. An unexplained deposit needs more review but is not automatically fraud." },
+        { label: "Verify destination", preview: "Checks withdrawal history.", clue: "The destination is the customer's saved withdrawal address used for two years.", why: "A long-used destination can distinguish an expected investment pattern from a new recipient introduced during a scam or takeover.", usual: "A known clean address lowers concern. A newly added or risky destination would receive more scrutiny." },
+        { label: "Run KYT screening", preview: "Checks address risk.", clue: "Screening on the saved address is clean.", why: "Transaction screening checks whether the destination has identified links to risky wallets, services, or scam reports.", usual: "A clean result supports the other expected-activity facts but does not guarantee safety. Direct high-risk exposure would change the review." },
+        { label: "Compare profile", preview: "Checks customer history.", clue: "The purchase fits the customer's stated profile and prior activity.", why: "The final disposition should consider the whole pattern rather than treating a larger amount as proof of risk.", usual: "When source, destination, screening, and profile all fit, analysts normally document the rationale and close the false positive." }
       ],
-      "The Familiar Address": [
-        { label: "Compare full address", preview: "Checks more than the first and last characters.", clue: "The first and last characters match, but the middle is different.", cost: 2 },
-        { label: "Inspect dust transfer", preview: "Checks the tiny incoming transfer.", clue: "The lookalike address sent a tiny unsolicited transaction minutes ago." },
-        { label: "Use saved contact", preview: "Checks against the known recipient.", clue: "Your saved recipient address does not match the recent dust sender." },
-        { label: "Plan transfer", preview: "Checks how to reduce transfer risk.", clue: "For a large send, a small test transfer can catch mistakes before the full amount moves." }
+      "The Copied Address": [
+        { label: "Review source of address", preview: "Checks how the address was copied.", clue: "The customer copied the address from transaction history.", why: "Address-poisoning attacks rely on people copying a lookalike address from recent history instead of a trusted saved source.", usual: "An address copied from unsolicited history needs full verification. A saved recipient can be safer, but it should still be checked for changes." },
+        { label: "Inspect dust transfer", preview: "Checks recent small transfers.", clue: "A dust transfer arrived days ago from an address with the same first and last characters.", why: "A tiny incoming transfer can place a lookalike address where the customer is likely to copy it later.", usual: "A matching dust pattern is a warning sign, not the final proof. Analysts compare the complete addresses and transaction history." },
+        { label: "Compare full address", preview: "Checks the entire address.", clue: "The full address does not match the saved contact.", why: "Wallet interfaces often shorten addresses, so two different addresses can appear identical at a glance.", usual: "A full-address mismatch means the transfer should remain held until the intended destination is independently verified." },
+        { label: "Confirm recipient", preview: "Checks through an official path.", clue: "The intended recipient confirms a different address.", why: "Independent confirmation separates the real recipient from an address inserted into the customer's transaction history.", usual: "Analysts use a known-good contact path and document the confirmed address. They never request passwords or wallet recovery phrases." }
+      ],
+      "Shared Destination": [
+        { label: "Link the cases", preview: "Checks whether complaints connect.", clue: "All three customer deposit addresses consolidate into one wallet." },
+        { label: "Trace the cluster", preview: "Follows funds after consolidation.", clue: "Funds hop across several exchanges after consolidation." },
+        { label: "Search open sources", preview: "Checks the platform record.", clue: "No company registration record appears for Solstice Yield." },
+        { label: "Check pending activity", preview: "Looks for preventable loss.", clue: "A fourth customer has a pending transfer to the same platform." }
+      ],
+      "Reset Then Withdrawal": [
+        { label: "Review network data", preview: "Checks login source.", clue: "The login used a VPN exit node from another country." },
+        { label: "Compare behavior", preview: "Checks how the session feels.", clue: "Typing cadence and navigation do not match the owner's history." },
+        { label: "Screen destination", preview: "Checks the withdrawal address.", clue: "The destination address was created today." },
+        { label: "Check known device", preview: "Compares trusted signals.", clue: "The real owner's phone still shows the old location." }
+      ],
+      "The Upfront Fee": [
+        { label: "Screen recipient", preview: "Checks recipient risk.", clue: "The recovery firm's address links to a cluster tied to prior recovery scams.", why: "Screening can connect the new recipient to earlier complaints or wallets used to target previous fraud victims.", usual: "A recovery-scam cluster is strong supporting evidence. A clean or unknown address would not prove that the service is legitimate." },
+        { label: "Review contact origin", preview: "Checks how contact began.", clue: "The specialist contacted the victim after they posted about the loss online.", why: "Recovery scammers often find victims through public posts, stolen victim lists, or follow-up contact after the first scam.", usual: "Unsolicited contact that references a recent loss is a common revictimization pattern and should be handled with care rather than blame." },
+        { label: "Check payment pattern", preview: "Reviews fee behavior.", clue: "Payments are structured as escalating case fees.", why: "Repeated taxes, retainers, unlock charges, or case fees can show an advance-fee scheme rather than real recovery work.", usual: "Each new payment producing another required fee is a major warning sign. Analysts focus on stopping additional loss when procedure allows." },
+        { label: "Trace promised action", preview: "Looks for recovery activity.", clue: "No legitimate recovery action appears on-chain.", why: "The service's claims should be compared with observable transactions and evidence, not accepted from screenshots or promises.", usual: "No recovery activity plus escalating fees supports a scam finding. Analysts document and use official reporting channels without promising recovery." }
+      ],
+      "The Ninety-Second Spike": [
+        { label: "Connect related accounts", preview: "Checks account relationships.", clue: "Many accounts share device fingerprints or funding sources." },
+        { label: "Review liquidity", preview: "Checks market depth.", clue: "The token's liquidity is thin." },
+        { label: "Analyze sell timing", preview: "Checks who exited.", clue: "Early wallets sold into the spike within minutes." },
+        { label: "Preserve chat evidence", preview: "Checks outside coordination.", clue: "Chat screenshots show a coordinated countdown." }
+      ],
+      "The Travel Note": [
+        { label: "Check travel note", preview: "Looks for expected context.", clue: "The customer set a travel note last week." },
+        { label: "Review verification", preview: "Checks identity step result.", clue: "Step-up verification passed on the first try." },
+        { label: "Compare behavior", preview: "Checks normal use.", clue: "Behavior matches the customer's normal pattern." },
+        { label: "Verify destination", preview: "Checks withdrawal history.", clue: "The purchase goes to the customer's usual saved address." }
+      ],
+      "The Support Screen Share": [
+        { label: "Review contact origin", preview: "Checks how support contact began.", clue: "The caller contacted the customer without a requested support case." },
+        { label: "Check session tools", preview: "Checks remote access.", clue: "Screen-sharing software is active during the transfer setup." },
+        { label: "Screen destination", preview: "Checks the provided wallet.", clue: "The new safety wallet appears in recent impersonation reports." },
+        { label: "Use trusted contact", preview: "Verifies through an official path.", clue: "Official exchange support confirms it did not place the call or provide the wallet." }
+      ],
+      "The Split Paychecks": [
+        { label: "Compare senders", preview: "Reviews incoming sources.", clue: "Eight unrelated personal accounts sent transfers labeled as payroll." },
+        { label: "Build timeline", preview: "Puts the money movement in time order.", clue: "Most incoming funds became stablecoins and left within hours." },
+        { label: "Screen destination", preview: "Checks the outbound wallet.", clue: "The same external wallet appears in another rapid-flow account review." },
+        { label: "Review profile", preview: "Compares stated purpose.", clue: "The account lists freelance design, with no payroll-processing activity documented." }
+      ],
+      "The Returning Wallet": [
+        { label: "Review device event", preview: "Checks the new laptop.", clue: "The laptop was enrolled after successful identity verification." },
+        { label: "Check step-up", preview: "Confirms the identity result.", clue: "Step-up verification passed without retries or changed contact details." },
+        { label: "Compare purchase pattern", preview: "Reviews normal behavior.", clue: "The amount and timing match the customer's monthly purchase history." },
+        { label: "Verify wallet", preview: "Checks the destination.", clue: "The clean destination has been saved and used for eighteen months." }
+      ],
+      "The Giveaway Deposit": [
+        { label: "Verify promotion", preview: "Checks the official source.", clue: "The celebrity's official website lists no crypto giveaway." },
+        { label: "Screen wallet", preview: "Checks the payment address.", clue: "The destination has received many deposits but sent no doubled returns." },
+        { label: "Review media", preview: "Checks the livestream account.", clue: "The channel name imitates the celebrity and was recently renamed." },
+        { label: "Capture pressure", preview: "Documents the scam script.", clue: "The countdown repeatedly resets to six minutes." }
+      ],
+      "The Second Approval": [
+        { label: "Compare amounts", preview: "Checks permission size.", clue: "The known router approval is limited, while the second contract has unlimited access." },
+        { label: "Verify router", preview: "Confirms expected activity.", clue: "The limited approval matches the familiar swap site's published router address." },
+        { label: "Screen second contract", preview: "Checks the unknown permission.", clue: "The unlimited contract is newly created and linked to a sponsored copycat site." },
+        { label: "Plan revocation", preview: "Identifies the safe response.", clue: "No tokens have moved, so prompt revocation can still reduce the risk." }
+      ],
+      "One Deposit Address": [
+        { label: "Verify wallet label", preview: "Checks the service identity.", clue: "Multiple reliable sources identify the address as a NorthPeak Exchange hot wallet." },
+        { label: "Review wallet function", preview: "Checks whether funds are pooled.", clue: "Customer deposits are swept together after they reach the exchange." },
+        { label: "Compare transaction records", preview: "Separates each trace.", clue: "Each report has its own transaction ID, time, amount, and deposit path." },
+        { label: "Check attribution", preview: "Looks for account-level proof.", clue: "The current file contains no exchange account identifiers for the recipients." }
+      ],
+      "The Contractor Wallet": [
+        { label: "Verify invoices", preview: "Checks the business records.", clue: "Invoices match the stablecoin amounts and identified software clients." },
+        { label: "Compare schedule", preview: "Reviews transaction timing.", clue: "Treasury sweeps occur every Friday and match six months of history." },
+        { label: "Screen treasury", preview: "Checks the destination.", clue: "The corporate treasury wallet has clean history and no risky service exposure." },
+        { label: "Review profile", preview: "Checks expected business use.", clue: "The onboarding and tax profile disclose international stablecoin payments." }
+      ],
+      "Bridge After the Theft": [
+        { label: "Record first chain", preview: "Captures the theft transaction.", clue: "The compromised wallet sends the stolen tokens into a swap contract." },
+        { label: "Match bridge events", preview: "Connects both blockchains.", clue: "The bridge-out amount and time match a bridge-in event on the second chain after fees." },
+        { label: "Identify new asset", preview: "Tracks the conversion.", clue: "The second chain shows a different asset received by the linked wallet." },
+        { label: "Preserve exchange lead", preview: "Records the final destination.", clue: "The linked wallet sends the new asset to a verified exchange deposit address." }
+      ],
+      "The Helpful Friend": [
+        { label: "Build fund flow", preview: "Connects incoming and outgoing money.", clue: "Unknown senders fund the account before ninety percent is converted and forwarded." },
+        { label: "Review messages", preview: "Checks third-party direction.", clue: "The online friend provides daily instructions and tells the customer what to say if questioned." },
+        { label: "Screen wallets", preview: "Checks the changing destinations.", clue: "Two destinations appear in other fraud-payment traces." },
+        { label: "Compare purpose", preview: "Reviews expected activity.", clue: "Moving third-party funds is not part of the customer's stated account purpose." }
+      ],
+      "The Mixer Percentage": [
+        { label: "Check exposure type", preview: "Separates direct from indirect risk.", clue: "The two percent exposure is indirect and four transactions away." },
+        { label: "Review exposure amount", preview: "Checks material context.", clue: "Most wallet activity has no identified mixer connection." },
+        { label: "Verify destination", preview: "Checks customer history.", clue: "The destination is a long-used deposit address at a verified exchange." },
+        { label: "Compare account signals", preview: "Looks for supporting anomalies.", clue: "No unusual device, funding, velocity, or customer-contact signals appear." }
+      ],
+      "The Tax Unlock": [
+        { label: "Compare deposits and withdrawals", preview: "Checks actual fund movement.", clue: "The customer sent several deposits but has never completed a withdrawal." },
+        { label: "Screen fee wallets", preview: "Checks payment destinations.", clue: "Service, verification, and tax fees went to different personal wallets in one cluster." },
+        { label: "Review introduction", preview: "Checks how the platform was found.", clue: "An online romantic contact introduced the customer to the platform." },
+        { label: "Document promises", preview: "Builds the scam timeline.", clue: "Each payment produced a new reason that the displayed profits could not be released." }
+      ],
+      "The Number Ported": [
+        { label: "Review phone event", preview: "Checks the service loss.", clue: "The mobile carrier shows the number moved to a new SIM shortly before the reset." },
+        { label: "Compare device", preview: "Checks session history.", clue: "The reset and withdrawal originate from a device never used by the customer." },
+        { label: "Review destination", preview: "Checks withdrawal history.", clue: "The full balance is set to move to a newly added wallet address." },
+        { label: "Use independent contact", preview: "Checks identity safely.", clue: "A known email channel reaches the customer, who denies the reset and withdrawal." }
+      ],
+      "The Quiet Cluster": [
+        { label: "Build combined timeline", preview: "Compares the five accounts.", clue: "All five purchases and withdrawals occur inside the same twenty-minute window." },
+        { label: "Connect shared signals", preview: "Checks how the accounts relate.", clue: "Two accounts share a device, while all five share the same new destination." },
+        { label: "Screen destination", preview: "Checks wallet history.", clue: "The common wallet consolidates the stablecoins and forwards them shortly afterward." },
+        { label: "Review each account", preview: "Separates account-level facts.", clue: "The funding sources differ, but all five accounts were previously quiet and changed behavior at once." }
       ]
     };
+
+    const actionWorkTerms = {
+      "Run address screening": "Address screening",
+      "Screen contract": "Address screening",
+      "Screen the address": "Address screening",
+      "Run KYT screening": "KYT screening",
+      "Screen outbound wallet": "Address screening",
+      "Screen recipient": "Address screening",
+      "Screen destination": "Address screening",
+      "Screen wallet": "Address screening",
+      "Screen second contract": "Token approval analysis",
+      "Screen treasury": "Address screening",
+      "Screen wallets": "Address screening",
+      "Screen fee wallets": "Address screening",
+      "Review permission size": "Token approval analysis",
+      "Review approval": "Token approval analysis",
+      "Compare amounts": "Token approval analysis",
+      "Verify router": "Token approval analysis",
+      "Plan revocation": "Token approval analysis",
+      "Identify asset": "Transaction tracing",
+      "Confirm chain": "Transaction tracing",
+      "Record direction": "Transaction tracing",
+      "Trace movement": "Transaction tracing",
+      "Trace destination": "Transaction tracing",
+      "Trace the cluster": "Transaction tracing",
+      "Trace promised action": "Transaction tracing",
+      "Compare transaction records": "Transaction tracing",
+      "Record first chain": "Cross-chain tracing",
+      "Match bridge events": "Cross-chain tracing",
+      "Identify new asset": "Cross-chain tracing",
+      "Preserve exchange lead": "Transaction tracing",
+      "Review label confidence": "Address attribution",
+      "Verify wallet label": "Address attribution",
+      "Check attribution": "Address attribution",
+      "Review wallet function": "Pooled deposits",
+      "Review purchase history": "Timeline analysis",
+      "Build timeline": "Timeline analysis",
+      "Document promises": "Timeline analysis",
+      "Build combined timeline": "Timeline analysis",
+      "Check transaction velocity": "Transaction velocity",
+      "Compare senders": "Flow-of-funds analysis",
+      "Build fund flow": "Flow-of-funds analysis",
+      "Compare deposits and withdrawals": "Flow-of-funds analysis",
+      "Link the cases": "Link analysis",
+      "Connect related accounts": "Link analysis",
+      "Connect shared signals": "Link analysis",
+      "Compare device history": "Link analysis",
+      "Review network data": "Behavioral analysis",
+      "Compare behavior": "Behavioral analysis",
+      "Check known device": "Behavioral analysis",
+      "Review device event": "Behavioral analysis",
+      "Compare device": "Behavioral analysis",
+      "Pull session data": "Behavioral analysis",
+      "Check session tools": "Behavioral analysis",
+      "Review deposits": "Source-of-funds review",
+      "Review source of address": "Address verification",
+      "Inspect dust transfer": "Address verification",
+      "Compare full address": "Address verification",
+      "Confirm recipient": "Known-good channel",
+      "Use trusted contact": "Known-good channel",
+      "Use independent contact": "Known-good channel",
+      "Search open sources": "Open-source intelligence (OSINT)",
+      "Review liquidity": "Market surveillance",
+      "Analyze sell timing": "Market surveillance",
+      "Preserve chat evidence": "Market surveillance",
+      "Check exposure type": "Exposure analysis",
+      "Review exposure amount": "Exposure analysis",
+      "Write rationale": "Disposition"
+    };
+
+    function workTermFor(action) {
+      const term = actionWorkTerms[action.label];
+      if (!term) return null;
+      return {
+        term,
+        definition: termDefinitions[term.toLowerCase()] || "A professional investigation term for this check."
+      };
+    }
 
     const state = {
       order: [],
       index: 0,
       score: 0,
       streak: 0,
-      funds: 1000,
+      funds: 0,
+      missedLosses: 0,
       actionsLeft: 3,
       discovered: [],
       mastery: {},
@@ -1377,68 +2877,157 @@
     };
 
     const $ = (id) => document.getElementById(id);
+    let activeGlossaryFilter = "all";
 
     const modeSettings = {
-      guided: { actions: 4, concept: true, hintCost: 0, decision: 180, action: 8 },
-      practice: { actions: 3, concept: false, hintCost: 0, decision: 190, action: 8 },
-      challenge: { actions: 2, concept: false, hintCost: 25, decision: 210, action: 8 }
+      guided: { actions: 4, concept: true, hintCost: 0, decision: 180 },
+      practice: { actions: 3, concept: false, hintCost: 0, decision: 190 },
+      challenge: { actions: 2, concept: false, hintCost: 25, decision: 210 }
+    };
+
+    const keyEvidence = {
+      "The Fast-Moving Account": ["Check transaction velocity", "Screen outbound wallet"],
+      "Shared Destination": ["Link the cases", "Trace the cluster"],
+      "Reset Then Withdrawal": ["Compare behavior", "Check known device"],
+      "The Ninety-Second Spike": ["Connect related accounts", "Preserve chat evidence"],
+      "The Travel Note": ["Check travel note", "Review verification"],
+      "The Support Screen Share": ["Check session tools", "Use trusted contact"],
+      "The Split Paychecks": ["Build timeline", "Screen destination"],
+      "The Returning Wallet": ["Check step-up", "Verify wallet"],
+      "The Giveaway Deposit": ["Verify promotion", "Screen wallet"],
+      "The Second Approval": ["Compare amounts", "Screen second contract"],
+      "One Deposit Address": ["Review wallet function", "Check attribution"],
+      "The Contractor Wallet": ["Verify invoices", "Compare schedule"],
+      "Bridge After the Theft": ["Match bridge events", "Identify new asset"],
+      "The Helpful Friend": ["Build fund flow", "Review messages"],
+      "The Mixer Percentage": ["Check exposure type", "Verify destination"],
+      "The Tax Unlock": ["Compare deposits and withdrawals", "Screen fee wallets"],
+      "The Number Ported": ["Review phone event", "Use independent contact"],
+      "The Quiet Cluster": ["Build combined timeline", "Connect shared signals"]
     };
 
     const simPanels = {
-      airdrop: {
-        head: ["Wallet request", "claim-layerzero.net"],
-        rows: [["Request", "Approve token spending"], ["Permission", "Unlimited"], ["Deadline", "11:59 PM"], ["Button", "Claim reward"]]
+      walletbasics: {
+        head: ["Wallet review", "Beginner foundation"],
+        rows: [["Destination", "Wallet 01: 0x72e...9b4c", "External wallet address. This is outside the institution."], ["Address screening", "Clean"], ["Saved recipient", "Yes"], ["Profile fit", "Yes"]]
       },
-      yield: {
-        head: ["Yield dashboard", "No-loss pool"],
-        rows: [["Daily return", "3 percent"], ["Principal", "Guaranteed"], ["Withdrawals", "Fees before release"], ["Referral bonus", "20 percent"]]
+      permission: {
+        head: ["Permission review", "Beginner foundation"],
+        rows: [["Asset", "Valuable token"], ["Permission", "Unlimited"], ["Contract", "Unknown"], ["Funds moved", "No"]]
       },
-      support: {
-        head: ["Private support chat", "@ExchangeHelpDesk"],
-        chat: ["We can fix your withdrawal now. Move to private chat.", "Send your recovery phrase so we can verify ownership.", "Do not open another ticket. This expires soon."]
+      tracebasics: {
+        head: ["Trace setup", "Beginner foundation"],
+        rows: [["Asset", "Stablecoin"], ["Blockchain", "Not confirmed"], ["Transaction ID", "0x91a...14bf"], ["Explorer label", "Needs review"]]
       },
-      rocket: {
-        head: ["Token contract panel", "Rocket Token"],
-        rows: [["Owner control", "Can change fees"], ["Sell fee", "Up to 99 percent"], ["Liquidity lock", "Link not found"], ["Top holders", "Few wallets hold most supply"]]
+      drainer: {
+        head: ["Address screening", "Case A-1042"],
+        rows: [["Approval tx", "0x91a...14bf"], ["Token permission", "Unlimited"], ["Destination", "Wallet 02: 0xd42...881c", "External wallet address linked to the risky contract."], ["Risk result", "High"]]
       },
-      mentor: {
-        head: ["Trading platform", "MentorPro Exchange"],
-        rows: [["Balance", "$18,420"], ["Profit", "$6,800"], ["Withdrawal", "Blocked"], ["Required fee", "Tax deposit"]]
+      coached: {
+        head: ["Customer activity", "Outbound transfers"],
+        rows: [["Week 1 purchase", "$500"], ["Week 3 purchase", "$9,000"], ["Session note", "Long pauses"], ["Device signal", "Remote tool seen"]]
       },
-      signal: {
-        head: ["Signal room", "8 PM call"],
-        chat: ["Do not tell outsiders.", "Buy exactly at 8 PM.", "Admins exit after the first candle.", "Low supply means fast pump."]
+      mule: {
+        head: ["New account view", "Velocity alert"],
+        rows: [["Account age", "3 weeks"], ["Incoming senders", "Many unrelated"], ["Conversion", "Same day"], ["Outbound wallet", "Wallet 03: 0xf19...22aa", "External wallet used after conversion."]]
       },
-      bot: {
-        head: ["Bot installer", "ArbPilot Free"],
-        rows: [["Install step", "Disable antivirus"], ["API key", "Withdrawals enabled"], ["Source", "Fresh mirror link"], ["Promise", "Automatic profit"]]
+      bonus: {
+        head: ["Purchase review", "Higher than usual"],
+        rows: [["Deposit", "Salary bonus"], ["Destination", "Wallet 04: saved address", "External wallet address already saved by the customer."], ["Screening", "Clean"], ["Profile fit", "Yes"]]
       },
-      address: {
-        head: ["Wallet history", "Recent transfers"],
-        rows: [["Saved contact", "0x84b1...9F02"], ["Recent dust", "0x84b1...9F02"], ["Middle characters", "Do not match"], ["Transfer size", "Large send planned"]]
+      lookalike: {
+        head: ["Transfer review", "Pre-send hold"],
+        rows: [["Saved contact", "Wallet 05: 0x84b1...9F02", "External wallet address saved as the intended recipient."], ["Recent history", "Wallet 06: 0x84b1...9F02", "External wallet address from recent transaction history. The full address may still differ."], ["Amount", "2,500 stablecoins"], ["Status", "Pending"]]
+      },
+      cluster: {
+        head: ["Linked complaints", "Solstice Yield"],
+        rows: [["Customer disputes", "3"], ["Pending transfer", "1"], ["Daily return claim", "3 percent"], ["Shared platform", "Yes"]]
+      },
+      takeover: {
+        head: ["Login-risk alert", "Full-balance withdrawal"],
+        rows: [["Password reset", "00:12"], ["Withdrawal request", "00:16"], ["Destination", "Wallet 07: 0xb50...4c19", "New external wallet address on the withdrawal request."], ["Country", "Different"]]
+      },
+      recovery: {
+        head: ["Repeat-victim alert", "Recovery payments"],
+        rows: [["Prior loss", "Last month"], ["Recipient", "Wallet 08: recovery firm", "External wallet address used by the claimed recovery service."], ["Payment type", "Case fee"], ["Trend", "Increasing"]]
+      },
+      surveillance: {
+        head: ["Trading surveillance", "Tiny token spike"],
+        rows: [["Buy window", "90 seconds"], ["Accounts", "Dozens"], ["Social posts", "Same time"], ["Early sells", "Minutes later"]]
+      },
+      traveler: {
+        head: ["Login-risk review", "Travel activity"],
+        rows: [["Travel note", "On file"], ["Step-up", "Passed"], ["Behavior", "Normal"], ["Destination", "Saved address"]]
+      },
+      supportshare: {
+        head: ["Pending transfer", "Support call active"],
+        rows: [["Contact", "Inbound call"], ["Screen sharing", "Active"], ["Destination", "Wallet 09: 0xa61...03ce", "External wallet supplied by the caller."], ["Transfer", "$8,200 pending"]]
+      },
+      splitpay: {
+        head: ["Flow review", "New account"],
+        rows: [["Incoming senders", "8 unrelated"], ["Payment labels", "Payroll"], ["Conversion", "Within hours"], ["Destination", "Wallet 10: 0xc20...7d11", "External wallet receiving the converted stablecoins."]]
+      },
+      returningwallet: {
+        head: ["Device alert", "Monthly purchase"],
+        rows: [["Device", "New laptop"], ["Step-up", "Passed"], ["Amount", "Normal range"], ["Destination", "Wallet 11: saved 18 months", "External wallet with long customer history."]]
+      },
+      giveaway: {
+        head: ["Customer contact", "Giveaway countdown"],
+        rows: [["Deposit", "$1,200"], ["Promise", "Double return"], ["Countdown", "6 minutes"], ["Destination", "Wallet 12: 0xe92...a440", "External wallet shown in the impersonation livestream."]]
+      },
+      secondapproval: {
+        head: ["Permission review", "Two contracts"],
+        rows: [["Known router", "Limited amount"], ["Second contract", "Unlimited"], ["Source", "Sponsored result"], ["Funds moved", "No"]]
+      },
+      pooledaddress: {
+        head: ["Trace comparison", "Exchange endpoint"],
+        rows: [["Fraud reports", "3"], ["Final address", "Wallet 13: exchange hot wallet", "External service wallet where customer deposits may be pooled."], ["Pooling", "Confirmed"], ["Recipient accounts", "Unknown"]]
+      },
+      contractor: {
+        head: ["Business review", "Weekly treasury sweep"],
+        rows: [["Client senders", "Verified"], ["Invoices", "Match"], ["Schedule", "Every Friday"], ["Treasury wallet", "Clean"]]
+      },
+      bridgecase: {
+        head: ["Multi-chain trace", "Compromise confirmed"],
+        rows: [["Chain 1", "Token swapped"], ["Bridge", "Match found"], ["Chain 2", "New asset"], ["Endpoint", "Exchange deposit"]]
+      },
+      helpfulfriend: {
+        head: ["Third-party flow", "Customer keeps 10 percent"],
+        rows: [["Incoming", "Unknown senders"], ["Instructions", "Online friend"], ["Wallets", "Changing"], ["Account purpose", "Does not match"]]
+      },
+      mixerpercent: {
+        head: ["Wallet screening", "Indirect exposure"],
+        rows: [["Mixer exposure", "2 percent"], ["Distance", "4 transactions"], ["Destination", "Known exchange"], ["Other anomalies", "None"]]
+      },
+      taxunlock: {
+        head: ["Platform review", "Withdrawal blocked"],
+        rows: [["Displayed profits", "Large"], ["Completed withdrawals", "0"], ["New request", "Tax payment"], ["Fee wallets", "Personal addresses"]]
+      },
+      numberswap: {
+        head: ["Account takeover", "Full-balance request"],
+        rows: [["Phone service", "Lost"], ["Password reset", "Minutes later"], ["Device", "New"], ["Destination", "Wallet 14: new address", "External wallet added after the phone service loss."]]
+      },
+      quietcluster: {
+        head: ["Cluster review", "Twenty-minute window"],
+        rows: [["Accounts", "5 quiet"], ["Shared devices", "2 accounts"], ["Asset", "Same stablecoin"], ["Destination", "Wallet 15: shared", "External wallet receiving funds from all five accounts."]]
       }
     };
 
     const recoverySteps = {
-      "wallet approvals": "Recovery step: disconnect the site and revoke token approvals from a trusted wallet tool. Move remaining funds only if you understand the risk.",
-      "fake returns": "Recovery step: stop depositing, save the platform URL and transaction IDs, then report the fraud.",
-      "support scams": "Recovery step: stop the chat, block the account, save screenshots, and contact support through the official app or site.",
-      "rug pulls": "Recovery step: do not chase the token with more money. Save the contract address and review what permissions the owner had.",
-      "relationship scams": "Recovery step: stop sending money, preserve the conversation, and ask a trusted person outside the chat for help.",
-      "market manipulation": "Recovery step: leave the signal group and avoid coordinated buys. Save screenshots if you need to report market abuse.",
-      "bot safety": "Recovery step: revoke the API key immediately. Change passwords and turn on stronger account security.",
-      "address checks": "Recovery step: stop the transfer. Use a saved contact or confirm the full address through a trusted channel."
-    };
-
-    const icons = {
-      airdrop: `<svg viewBox="0 0 420 210" aria-hidden="true"><rect x="62" y="86" width="296" height="92" rx="18" fill="#fffaf0" stroke="#17212b" stroke-width="5"/><path d="M102 86c13-35 51-55 88-43 18-25 58-27 78-2 39-3 70 16 78 45" fill="#eaf3ee" stroke="#17212b" stroke-width="5"/><path d="M134 135h132M134 155h72" stroke="#66717d" stroke-width="8" stroke-linecap="round"/><path d="m306 112 15 28 31 5-22 21 5 31-29-15-28 15 5-31-23-21 31-5 15-28z" fill="#d8951b" stroke="#17212b" stroke-width="5"/></svg>`,
-      yield: `<svg viewBox="0 0 420 210" aria-hidden="true"><path d="M58 164h304" stroke="#17212b" stroke-width="6" stroke-linecap="round"/><path d="M90 144c42-68 72-24 106-56 27-25 55-65 132-20" fill="none" stroke="#198754" stroke-width="11" stroke-linecap="round"/><path d="M310 50h50v50" fill="none" stroke="#198754" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="144" r="23" fill="#ffd56e" stroke="#17212b" stroke-width="5"/><path d="M96 144h20M106 132v24" stroke="#17212b" stroke-width="5" stroke-linecap="round"/></svg>`,
-      support: `<svg viewBox="0 0 420 210" aria-hidden="true"><circle cx="210" cy="92" r="52" fill="#eaf3ee" stroke="#17212b" stroke-width="5"/><path d="M136 184c9-38 39-58 74-58s65 20 74 58" fill="#fffaf0" stroke="#17212b" stroke-width="5"/><path d="M159 82c7-33 27-52 51-52s44 19 51 52" fill="none" stroke="#0f7f7a" stroke-width="8" stroke-linecap="round"/><path d="M144 91h30v38h-30zM246 91h30v38h-30z" fill="#d8951b" stroke="#17212b" stroke-width="5"/><path d="M254 132c-9 16-25 24-44 24" stroke="#17212b" stroke-width="5" stroke-linecap="round"/></svg>`,
-      rocket: `<svg viewBox="0 0 420 210" aria-hidden="true"><path d="M164 146c38-91 85-113 168-121-8 82-31 129-121 167l-47-46z" fill="#fffaf0" stroke="#17212b" stroke-width="5" stroke-linejoin="round"/><circle cx="266" cy="90" r="22" fill="#8bd1ca" stroke="#17212b" stroke-width="5"/><path d="m153 151-52 7 38-38M207 195l7-52 31 31" fill="#d8951b" stroke="#17212b" stroke-width="5" stroke-linejoin="round"/><path d="M141 165c-24 8-44 22-58 45 23-14 38-17 53-14" fill="#c43d4b" stroke="#17212b" stroke-width="5" stroke-linejoin="round"/></svg>`,
-      mentor: `<svg viewBox="0 0 420 210" aria-hidden="true"><rect x="64" y="44" width="292" height="128" rx="24" fill="#fffaf0" stroke="#17212b" stroke-width="5"/><path d="M106 91h122M106 118h170M106 145h92" stroke="#66717d" stroke-width="8" stroke-linecap="round"/><path d="M292 78c20-20 56-8 56 22 0 36-56 62-56 62s-56-26-56-62c0-30 36-42 56-22z" fill="#c43d4b" stroke="#17212b" stroke-width="5"/></svg>`,
-      signal: `<svg viewBox="0 0 420 210" aria-hidden="true"><rect x="84" y="42" width="252" height="132" rx="18" fill="#fffaf0" stroke="#17212b" stroke-width="5"/><path d="M126 132h38l27-44 34 63 29-46 17 27h25" fill="none" stroke="#0f7f7a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 67h44M108 88h24" stroke="#66717d" stroke-width="7" stroke-linecap="round"/><path d="m318 48 14-28M346 65l28-15M348 96h32" stroke="#d8951b" stroke-width="7" stroke-linecap="round"/></svg>`,
-      bot: `<svg viewBox="0 0 420 210" aria-hidden="true"><rect x="112" y="62" width="196" height="112" rx="22" fill="#eaf3ee" stroke="#17212b" stroke-width="5"/><path d="M210 62V28M184 28h52" stroke="#17212b" stroke-width="6" stroke-linecap="round"/><circle cx="172" cy="117" r="16" fill="#d8951b" stroke="#17212b" stroke-width="5"/><circle cx="248" cy="117" r="16" fill="#d8951b" stroke="#17212b" stroke-width="5"/><path d="M184 151h52" stroke="#17212b" stroke-width="7" stroke-linecap="round"/><path d="M88 104h24M308 104h24" stroke="#17212b" stroke-width="7" stroke-linecap="round"/></svg>`,
-      address: `<svg viewBox="0 0 420 210" aria-hidden="true"><rect x="62" y="52" width="296" height="106" rx="18" fill="#fffaf0" stroke="#17212b" stroke-width="5"/><path d="M102 89h78M102 121h166M102 145h114" stroke="#66717d" stroke-width="8" stroke-linecap="round"/><path d="M273 73h48v48h-48z" fill="#8bd1ca" stroke="#17212b" stroke-width="5"/><path d="M276 159c25-36 56-36 82 0" fill="none" stroke="#c43d4b" stroke-width="7" stroke-linecap="round"/><path d="m352 145 10 18-21-2" fill="none" stroke="#c43d4b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      "crypto basics": "Right disposition: slow down, define the crypto object, screen the address or permission, and document the facts. Beginners should not guess from the word wallet alone.",
+      "crypto tracing": "Right disposition: confirm the asset, blockchain, transaction ID, timing, sender, and receiver before tracing. Treat explorer labels as leads to verify, not final proof.",
+      "approval screening": "Right disposition: document the chain of events and escalate per procedure. No analyst should promise recovery.",
+      "scam conversations": "Right disposition: pause when policy allows and use a trained conversation. Accusations can push victims toward scammers.",
+      "mule patterns": "Right disposition: restrict per procedure and escalate for compliance review. Warning the customer can tip off a network.",
+      "false positives": "Right disposition: document the clean facts and close. Unneeded escalation makes real risk harder to find.",
+      "address verification": "Right disposition: hold and verify the full address through an official channel. A test send to the wrong address still loses funds.",
+      "case linking": "Right disposition: link the cases, document the cluster, and escalate per procedure. Customer privacy stays protected.",
+      "account takeover": "Right disposition: hold the withdrawal and verify through a known-good channel. A password alone is not identity.",
+      "revictimization": "Right disposition: pause and explain the upfront-fee recovery scam risk. Do not refer the customer to recovery services.",
+      "market surveillance": "Right disposition: preserve evidence and escalate to the market-abuse team. Do not notify accounts under review.",
+      "exchange attribution": "Right disposition: preserve each trace, document pooled-wallet limits, and seek account attribution through approved channels without assuming shared ownership.",
+      "screening interpretation": "Right disposition: describe directness, distance, and amount accurately. A risk score or exposure percentage is evidence to interpret, not proof of identity or intent.",
+      "investment scams": "Right disposition: interrupt additional payments when procedure allows, preserve the wallet and message evidence, and never promise that displayed profits or lost funds can be recovered."
     };
 
     function shuffle(list) {
@@ -1446,18 +3035,22 @@
     }
 
     function newGame() {
-      state.order = shuffle(cases.map((_, index) => index));
+      const modeCases = cases
+        .map((item, index) => ({ item, index }))
+        .filter((entry) => entry.item.mode === state.mode)
+        .map((entry) => entry.index);
+      state.order = state.mode === "guided" ? modeCases : shuffle(modeCases);
       state.index = 0;
       state.score = 0;
       state.streak = 0;
-      state.funds = 1000;
+      state.funds = 0;
+      state.missedLosses = 0;
       state.actionsLeft = modeSettings[state.mode].actions;
       state.discovered = [];
       state.mastery = {};
       state.answered = false;
       state.hintUsed = false;
       state.missed = [];
-      showScreen("play");
       renderCase();
     }
 
@@ -1466,7 +3059,15 @@
     }
 
     function modeLimit() {
-      return cases.length;
+      return state.order.length || cases.length;
+    }
+
+    function jumpToScreenTop() {
+      requestAnimationFrame(() => {
+        const activeScreen = document.querySelector(".screen.active");
+        if (activeScreen) activeScreen.scrollIntoView({ block: "start" });
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      });
     }
 
     function renderScenario(text) {
@@ -1495,14 +3096,52 @@
       return modeSettings[state.mode].actions;
     }
 
+    function evidenceScore(actions) {
+      if (state.mode === "guided") return actions.length * 10;
+      const strongest = keyEvidence[currentCase().title] || [];
+      return actions.reduce((total, action) => total + (strongest.includes(action.label) ? 20 : 5), 0);
+    }
+
+    function keyEvidenceCount(actions) {
+      const strongest = keyEvidence[currentCase().title] || [];
+      return actions.filter((action) => strongest.includes(action.label)).length;
+    }
+
+    function evidenceCeiling() {
+      if (state.mode === "practice") return 45;
+      return 40;
+    }
+
+    function requiredCluesForChoices() {
+      if (state.mode === "guided") return investigations[currentCase().title].length;
+      return actionBudget();
+    }
+
+    function renderChoices() {
+      const item = currentCase();
+      const required = requiredCluesForChoices();
+      const remaining = Math.max(0, required - state.discovered.length);
+      const stepTitle = `<div class="step-title">Step 3 <span>Make your call</span></div>`;
+      if (!state.answered && remaining > 0) {
+        const noun = remaining === 1 ? "clue" : "clues";
+        const modeNote = state.mode === "guided"
+          ? "Guided mode walks you through every check before the decision."
+          : `${state.mode === "practice" ? "Practice" : "Challenge"} requires you to use the available checks before answering.`;
+        $("choices").innerHTML = `${stepTitle}<div class="choice-lock"><b>Decision locked</b><span>Run ${remaining} more ${noun}. ${modeNote}</span></div>`;
+        return;
+      }
+      $("choices").innerHTML = stepTitle + item.choices.map((choice, index) => `<button class="choice" data-choice="${index}">${choice}</button>`).join("");
+    }
+
     function maxScore() {
       const settings = modeSettings[state.mode];
-      const evidenceMax = Math.min(settings.actions * 10, 40);
+      const evidenceMax = evidenceCeiling();
+      const total = modeLimit();
       let streakMax = 0;
-      for (let i = 1; i <= cases.length; i += 1) {
+      for (let i = 1; i <= total; i += 1) {
         streakMax += Math.min(i * 10, 40);
       }
-      return cases.length * (settings.decision + settings.actions * settings.action + evidenceMax) + streakMax;
+      return total * (settings.decision + evidenceMax) + streakMax;
     }
 
     function renderCase() {
@@ -1517,44 +3156,54 @@
       state.conceptOpen = settings.concept;
       $("case-title").textContent = item.title;
       $("case-source").textContent = item.source;
-      $("case-type").textContent = item.type;
-      $("lesson").textContent = item.lesson;
-      $("risk").textContent = "Verdict hidden";
+      $("case-type").classList.add("hidden");
+      $("lesson").classList.add("hidden");
+      $("case-type").textContent = "Typology";
+      $("lesson").textContent = "Skill";
+      $("risk").textContent = "Under review";
       $("risk").classList.add("waiting");
       $("concept-title").textContent = concept[0];
       $("concept-copy").textContent = concept[1];
       $("concept-card").classList.toggle("hidden", !state.conceptOpen);
-      $("concept-toggle").classList.toggle("hidden", state.conceptOpen || state.mode === "guided");
+      $("concept-toggle").classList.add("hidden");
       $("concept-toggle").textContent = "Show concept";
       $("scenario").innerHTML = state.mode === "challenge" ? item.text : renderScenario(item.text);
       $("term-pop").classList.add("hidden");
       $("term-pop").textContent = "";
-      $("case-note").textContent = "Use your action budget to uncover clues. The verdict appears after your decision.";
-      $("art").innerHTML = icons[item.icon];
+      $("case-note").textContent = state.mode === "guided"
+        ? "You are the analyst. Each check explains what it found, why it matters, and how investigators usually interpret the result."
+        : "Use your checks like an analyst. The answer appears after your decision.";
       $("sim-panel").innerHTML = renderSim(item.icon);
       $("evidence").innerHTML = "<span>Red flags appear after your decision.</span>";
       $("checklist").innerHTML = "";
       $("actions").innerHTML = investigations[item.title].map((action, index) => {
-        const cost = action.cost || 1;
-        return `<button class="action" data-action="${index}"><b>${action.label}</b><span>${action.preview} Costs ${cost} ${cost === 1 ? "action" : "actions"}.</span></button>`;
+        const detail = state.mode === "guided" ? action.preview : `${action.preview} Uses 1 check.`;
+        const workTerm = workTermFor(action);
+        const termBadge = workTerm
+          ? `<span class="work-term" title="Investigators call this ${workTerm.term}. ${workTerm.definition}">${workTerm.term}</span>`
+          : "";
+        const accessibleTerm = workTerm ? ` Investigator term: ${workTerm.term}. ${workTerm.definition}` : "";
+        return `<button class="action" data-action="${index}" aria-label="${action.label}. ${detail}${accessibleTerm}"><span class="action-heading"><b>${action.label}</b>${termBadge}</span><span class="action-detail">${detail}</span></button>`;
       }).join("");
       renderIntel();
       $("hint-box").textContent = settings.hintCost ? `Hint costs ${settings.hintCost} score in Challenge mode.` : "Hints are available if you get stuck.";
-      $("feedback").innerHTML = "<b>Awaiting decision</b><span>Investigate first, then choose the safest move.</span>";
+      $("feedback").innerHTML = "<b>Waiting for your disposition</b><span>Check the clues first, then decide how to handle the alert.</span>";
       $("next").disabled = true;
       $("next").textContent = state.index + 1 >= total ? "Finish Investigation" : "Next Case";
-      $("choices").innerHTML = item.choices.map((choice, index) => `<button class="choice" data-choice="${index}">${choice}</button>`).join("");
+      renderChoices();
       updateStats();
     }
 
     function updateStats() {
       const total = modeLimit();
       $("score").textContent = state.score;
-      $("round").textContent = `${Math.min(state.index + 1, total)}/${total}`;
+      $("round").textContent = `${Math.min(state.index + 1, total)} of ${total}`;
       $("funds").textContent = `$${state.funds.toLocaleString()}`;
-      $("level").textContent = state.score >= maxScore() * .72 ? "Analyst" : state.score >= maxScore() * .45 ? "Agent" : "Rookie";
+      $("level").textContent = state.score >= maxScore() * .72 ? "Senior Analyst" : state.score >= maxScore() * .45 ? "Analyst" : "Trainee";
       $("progress").style.width = `${(state.index / total) * 100}%`;
-      $("actions-left").textContent = `${state.actionsLeft} ${state.actionsLeft === 1 ? "action" : "actions"} left`;
+      $("actions-left").textContent = `${state.actionsLeft} ${state.actionsLeft === 1 ? "check" : "checks"} left`;
+      $("actions-left").classList.toggle("hidden", state.mode === "guided");
+      document.querySelectorAll(".full-stat").forEach((item) => item.classList.toggle("hidden", state.mode === "guided"));
       $("hint").title = modeSettings[state.mode].hintCost ? `Reveal hint, costs ${modeSettings[state.mode].hintCost} score` : "Reveal hint";
       $("hint").setAttribute("aria-label", $("hint").title);
       $("hint-cost").textContent = modeSettings[state.mode].hintCost ? `Hint costs ${modeSettings[state.mode].hintCost}` : "Free hint";
@@ -1564,48 +3213,60 @@
       const sim = simPanels[icon];
       const body = sim.chat
         ? sim.chat.map((line, index) => `<div class="sim-chat ${index % 2 ? "alt" : ""}">${line}</div>`).join("")
-        : sim.rows.map((row) => `<div class="sim-row"><b>${row[0]}</b><span>${row[1]}</span></div>`).join("");
+        : sim.rows.map((row) => {
+          const value = row[2]
+            ? `<span class="wallet-code" tabindex="0" title="${row[2]}" aria-label="${row[1]}. ${row[2]}">${row[1]}</span>`
+            : `<span>${row[1]}</span>`;
+          return `<div class="sim-row"><b>${row[0]}</b>${value}</div>`;
+        }).join("");
       return `<div class="sim-head"><b>${sim.head[0]}</b><span>${sim.head[1]}</span></div><div class="sim-body">${body}</div>`;
     }
 
     function renderIntel() {
       if (!state.discovered.length) {
-        $("intel-log").innerHTML = "<b>Evidence Log</b><span>Use investigation actions before making the final call.</span>";
+        $("intel-log").innerHTML = state.mode === "guided"
+          ? "<b>Guided Check Notes</b><span>Select a check to see what it found, why investigators use it, and how the result is usually interpreted.</span>"
+          : "<b>Clue Log</b><span>Use checks before making the final call.</span>";
         return;
       }
-      $("intel-log").innerHTML = `<b>Evidence Log</b>${state.discovered.map((item) => `<span class="intel-item">${item}</span>`).join("")}`;
+      if (state.mode === "guided") {
+        $("intel-log").innerHTML = `<b>Guided Check Notes</b>${state.discovered.map((item, index) => `
+          <details class="guided-clue" ${index === state.discovered.length - 1 ? "open" : ""}>
+            <summary><b>${item.label}</b><span>${item.clue}</span></summary>
+            <div class="guided-clue-body">
+              <span><strong>Why check it:</strong> ${item.why}</span>
+              <span><strong>How analysts usually read it:</strong> ${item.usual}</span>
+            </div>
+          </details>
+        `).join("")}`;
+        return;
+      }
+      $("intel-log").innerHTML = `<b>Clue Log</b>${state.discovered.map((item) => `<span class="intel-item">${item.clue}</span>`).join("")}`;
     }
 
     function investigate(index) {
-      if (state.answered || state.actionsLeft <= 0) return;
+      if (state.answered) return;
+      if (state.mode !== "guided" && state.actionsLeft <= 0) return;
       const action = investigations[currentCase().title][index];
-      const cost = action.cost || 1;
-      if (cost > state.actionsLeft) return;
-      state.actionsLeft -= cost;
-      state.score += modeSettings[state.mode].action * cost;
-      state.discovered.push(action.clue);
+      if (state.mode !== "guided") {
+        state.actionsLeft -= 1;
+      }
+      state.discovered.push(action);
       document.querySelectorAll(".action").forEach((button) => {
         if (Number(button.dataset.action) === index) {
           button.disabled = true;
           button.classList.add("used");
-          button.querySelector("span").textContent = "Added to evidence log";
+          button.querySelector(".action-detail").textContent = state.mode === "guided" ? "Explanation added to Investigator Notes" : "Added to clue log";
         }
       });
-      if (state.actionsLeft <= 0) {
+      if (state.mode !== "guided" && state.actionsLeft <= 0) {
         document.querySelectorAll(".action:not(.used)").forEach((button) => {
           button.disabled = true;
-          button.querySelector("span").textContent = "Action budget spent";
-        });
-      } else {
-        document.querySelectorAll(".action:not(.used)").forEach((button) => {
-          const candidate = investigations[currentCase().title][Number(button.dataset.action)];
-          if ((candidate.cost || 1) > state.actionsLeft) {
-            button.disabled = true;
-            button.querySelector("span").textContent = "Not enough actions left";
-          }
+          button.querySelector(".action-detail").textContent = "No checks left";
         });
       }
       renderIntel();
+      renderChoices();
       updateStats();
     }
 
@@ -1615,7 +3276,10 @@
       const item = currentCase();
       const correct = index === item.answer;
       const settings = modeSettings[state.mode];
-      const evidenceBonus = Math.min(state.discovered.length * 10, 40);
+      const evidenceBonus = evidenceScore(state.discovered);
+      const keyHits = keyEvidenceCount(state.discovered);
+      const strongestChecks = keyEvidence[item.title] || [];
+      const strongestText = strongestChecks.length ? ` Strongest checks: ${strongestChecks.join(" and ")}.` : "";
       document.querySelectorAll(".choice").forEach((button) => {
         const choice = Number(button.dataset.choice);
         button.disabled = true;
@@ -1628,15 +3292,18 @@
       if (correct) {
         state.streak += 1;
         state.score += settings.decision + evidenceBonus + Math.min(state.streak * 10, 40);
-        state.funds += item.risk === "Severe risk" ? 175 : item.risk === "High risk" ? 140 : 100;
-        $("feedback").innerHTML = `<b>Case contained.</b><span>${item.explain} Evidence bonus: ${evidenceBonus}. Funds protected grew.</span>`;
+        state.funds += item.lossPrevented;
+        const bonusText = state.mode === "guided" ? "" : ` Evidence bonus: ${evidenceBonus} points. Strong checks used: ${keyHits} of 2.${strongestText}`;
+        const prevented = item.lossPrevented ? ` Potential loss protected: $${item.lossPrevented.toLocaleString()}.` : "";
+        $("feedback").innerHTML = `<b>You chose the right disposition.</b><span>${item.explain}${prevented}${bonusText}</span>`;
       } else {
         state.streak = 0;
-        const loss = item.risk === "Severe risk" ? 300 : item.risk === "High risk" ? 200 : 125;
-        state.funds = Math.max(0, state.funds - loss);
-        state.score = Math.max(0, state.score - 90 + evidenceBonus);
+        const loss = item.loss;
+        state.missedLosses += loss;
+        state.score = Math.max(0, state.score - 90);
         state.missed.push(item.title);
-        $("feedback").innerHTML = `<b>Funds exposed.</b><span>${item.explain} Simulated loss: $${loss}. ${recoverySteps[caseTopics[item.title]]}</span><button class="review-link" data-review="${caseTopics[item.title]}">Review this topic</button>`;
+        const evidenceNote = state.mode === "guided" ? "" : ` Strong checks used: ${keyHits} of 2.${strongestText} Evidence points are awarded only when the disposition is correct.`;
+        $("feedback").innerHTML = `<b>That disposition missed the risk.</b><span>${item.explain} Potential missed loss: $${loss.toLocaleString()}.${evidenceNote} ${recoverySteps[caseTopics[item.title]]}</span><button class="review-link" data-review="${caseTopics[item.title]}">Review this topic</button>`;
       }
       $("next").disabled = false;
       updateStats();
@@ -1645,6 +3312,10 @@
     function revealCase(item) {
       $("risk").textContent = item.risk;
       $("risk").classList.remove("waiting");
+      $("case-type").classList.remove("hidden");
+      $("lesson").classList.remove("hidden");
+      $("case-type").textContent = item.type;
+      $("lesson").textContent = item.lesson;
       $("evidence").innerHTML = item.evidence.map((flag) => `<span>${flag}</span>`).join("");
       $("checklist").innerHTML = item.checks.map((check) => `<div class="check"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${check}</span></div>`).join("");
       $("case-note").textContent = item.note;
@@ -1666,6 +3337,7 @@
         finishGame();
       } else {
         renderCase();
+        jumpToScreenTop();
       }
     }
 
@@ -1674,48 +3346,85 @@
       $("progress").style.width = "100%";
       const ceiling = maxScore();
       const pct = Math.min(100, Math.max(0, Math.round((state.score / ceiling) * 100)));
-      const rank = pct >= 75 && state.funds >= 900 ? "A" : pct >= 60 && state.funds >= 700 ? "B" : pct >= 42 ? "C" : "D";
+      const rank = pct >= 75 && state.missedLosses <= 3600 ? "A" : pct >= 60 && state.missedLosses <= 12400 ? "B" : pct >= 42 ? "C" : "D";
       $("final-rank").textContent = rank;
+      $("final-rank").classList.toggle("hidden", state.mode === "guided");
       $("final-copy").textContent = rank === "A" || rank === "B"
-        ? "You investigated before acting, protected most of the wallet, and built a sharper fraud radar."
-        : "You spotted some danger, but the costly moments show where the habit needs tightening: verify outside the pitch before money or permissions move.";
+        ? "You checked facts before deciding. That is the analyst habit."
+        : "Keep practicing the analyst habit: facts first, then disposition.";
       const reviewTopics = [...new Set(state.missed.map((title) => caseTopics[title]))];
       const masteryRows = Object.entries(state.mastery).map(([topic, stats]) => {
         const strong = stats.correct === stats.total;
-        return `<span class="mastery-pill">${topic}: ${strong ? "strong" : "needs review"}</span>`;
+        return `<span class="mastery-pill">${topic}: ${strong ? "correct this run" : "review"}</span>`;
       }).join("");
+      const scoreLine = state.mode === "guided" ? "" : `<div><b>Score:</b> ${state.score} of ${ceiling} (${pct} percent)</div>`;
+      const streakLine = state.mode === "guided" ? "" : `<div><b>Final streak:</b> ${state.streak}</div>`;
       $("summary").innerHTML = [
-        `<div><b>Score:</b> ${state.score} of ${ceiling} (${pct} percent)</div>`,
-        `<div><b>Funds protected:</b> $${state.funds.toLocaleString()}</div>`,
-        `<div><b>Final streak:</b> ${state.streak}</div>`,
-        `<div><b>Mastery:</b><span class="mastery-pills">${masteryRows || "Keep playing to build a profile."}</span></div>`,
+        scoreLine,
+        `<div><b>Potential funds protected:</b> $${state.funds.toLocaleString()}</div>`,
+        `<div><b>Potential losses missed:</b> $${state.missedLosses.toLocaleString()}</div>`,
+        streakLine,
+        `<div><b>Investigator skills:</b><span class="mastery-pills">${masteryRows || "Keep playing to build a profile."}</span></div>`,
         `<div><b>Review:</b> ${reviewTopics.length ? reviewTopics.map((topic) => `<button class="review-link" data-review="${topic}">${topic}</button>`).join("") : "No missed cases."}</div>`
-      ].join("");
+      ].filter(Boolean).join("");
       showScreen("result");
+      jumpToScreenTop();
     }
 
     function showScreen(name) {
       document.querySelectorAll(".screen").forEach((screen) => screen.classList.remove("active"));
       document.querySelectorAll(".tabs button").forEach((button) => button.classList.toggle("active", button.dataset.screen === name));
+      document.body.classList.toggle("home-view", !["play", "result"].includes(name));
       $(`${name}-screen`).classList.add("active");
+    }
+
+    function startMode(modeName) {
+      state.mode = modeName;
+      document.querySelectorAll(".difficulty button").forEach((button) => button.classList.toggle("active", button.dataset.mode === modeName));
+      newGame();
+      showScreen("play");
+      jumpToScreenTop();
+    }
+
+    function glossaryGroup(item) {
+      if (item.label === "Red flag") return "scams";
+      if (["crypto basics", "crypto tracing"].includes(item.topic)) return "crypto";
+      return "investigation";
     }
 
     function renderGlossary() {
       $("glossary").innerHTML = glossaryItems.map((item) => `
-        <article class="glossary-card" data-topic="${item.topic}">
-          <strong>Red flag</strong>
+        <article class="glossary-card" data-topic="${item.topic}" data-group="${glossaryGroup(item)}">
+          <strong class="${item.label === "Know this" ? "know-this" : ""}">${item.label}</strong>
           <h2>${item.term}</h2>
           <p>${item.definition}</p>
         </article>
       `).join("");
     }
 
+    function filterGlossary() {
+      const query = $("glossary-search").value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll("#glossary .glossary-card").forEach((card) => {
+        const groupMatch = activeGlossaryFilter === "all" || card.dataset.group === activeGlossaryFilter;
+        const textMatch = !query || card.textContent.toLowerCase().includes(query);
+        const show = groupMatch && textMatch;
+        card.classList.toggle("hidden", !show);
+        if (show) visible += 1;
+      });
+      $("glossary-empty").classList.toggle("hidden", visible > 0);
+    }
+
     function reviewTopic(topic) {
       showScreen("glossary");
+      activeGlossaryFilter = "all";
+      $("glossary-search").value = "";
+      document.querySelectorAll("[data-glossary-filter]").forEach((button) => button.classList.toggle("active", button.dataset.glossaryFilter === "all"));
+      filterGlossary();
       document.querySelectorAll(".glossary-card").forEach((card) => {
         const match = card.dataset.topic === topic;
-        card.style.borderColor = match ? "var(--teal)" : "rgba(23, 33, 43, .15)";
-        card.style.boxShadow = match ? "0 0 0 3px rgba(15,127,122,.16)" : "none";
+        card.style.borderColor = match ? "var(--purple)" : "rgba(23, 33, 43, .15)";
+        card.style.boxShadow = match ? "0 0 0 3px rgba(117,85,143,.16)" : "none";
       });
     }
 
@@ -1744,14 +3453,31 @@
       const review = event.target.closest("[data-review]");
       if (review) reviewTopic(review.dataset.review);
 
+      const glossaryControl = event.target.closest("[data-glossary-filter]");
+      if (glossaryControl) {
+        activeGlossaryFilter = glossaryControl.dataset.glossaryFilter;
+        document.querySelectorAll("[data-glossary-filter]").forEach((button) => button.classList.toggle("active", button === glossaryControl));
+        filterGlossary();
+      }
+
+      const start = event.target.closest("[data-start-mode]");
+      if (start) startMode(start.dataset.startMode);
+
+      const go = event.target.closest("[data-go-screen]");
+      if (go) {
+        showScreen(go.dataset.goScreen);
+        jumpToScreenTop();
+      }
+
       const tab = event.target.closest(".tabs button");
-      if (tab) showScreen(tab.dataset.screen);
+      if (tab) {
+        showScreen(tab.dataset.screen);
+        jumpToScreenTop();
+      }
 
       const mode = event.target.closest(".difficulty button");
       if (mode) {
-        state.mode = mode.dataset.mode;
-        document.querySelectorAll(".difficulty button").forEach((button) => button.classList.toggle("active", button === mode));
-        newGame();
+        startMode(mode.dataset.mode);
       }
     });
 
@@ -1773,7 +3499,8 @@
     });
 
     $("primer-open").addEventListener("click", showPrimer);
-    $("primer-skip").addEventListener("click", hidePrimer);
+    $("glossary-search").addEventListener("input", filterGlossary);
+    $("home-primer").addEventListener("click", showPrimer);
     $("primer-start").addEventListener("click", hidePrimer);
     $("next").addEventListener("click", nextCase);
     $("restart").addEventListener("click", newGame);
@@ -1781,7 +3508,11 @@
 
     renderGlossary();
     newGame();
-    showPrimer();
   </script>
 </body>
 </html>
+
+
+
+
+
